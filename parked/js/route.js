@@ -113,6 +113,7 @@ function initStops(section, dots) {
     current = i;
     mark(i, true);
     body.replaceChildren(section.querySelector(`[data-stop-template="${i}"]`).content.cloneNode(true));
+    document.dispatchEvent(new CustomEvent('trip:sync'));
     // Put the card on the side of the screen away from the stop.
     const r = items[i].getBoundingClientRect();
     card.dataset.side = r.left + r.width / 2 > innerWidth / 2 ? 'left' : 'right';

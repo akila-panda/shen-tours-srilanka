@@ -8,7 +8,28 @@
       "alt": "Sunset light on Sigiriya, seen from Pidurangala",
       "placeholder": "Sunset light on Sigiriya, seen from Pidurangala",
       "key": "sigiriyaSunset"
-    }
+    },
+    "tagline": "The Lion Rock fortress",
+    "text": "A 5th-century palace on top of a 200 m rock, with frescoes, a mirror wall and water gardens at its base.",
+    "days": "1–2 days",
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sights": [
+      "Sigiriya Rock Fortress",
+      "Ancient frescoes"
+    ],
+    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "area": "culture",
+    "loop": "sig8"
   },
   {
     "slug": "polonnaruwa",
@@ -19,7 +40,10 @@
       "alt": "Ancient stone ruins with a Buddha statue at Polonnaruwa",
       "placeholder": "Ancient stone ruins with a Buddha statue at Polonnaruwa",
       "key": "wmGalVihara"
-    }
+    },
+    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "area": "culture",
+    "loop": null
   },
   {
     "slug": "minneriya",
@@ -30,7 +54,10 @@
       "alt": "Two elephants on the grassland at Minneriya",
       "placeholder": "Two elephants on the grassland at Minneriya",
       "key": "wmGathering"
-    }
+    },
+    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "area": "wildlife",
+    "loop": "minneriyaHerd"
   },
   {
     "slug": "kandy",
@@ -41,7 +68,51 @@
       "alt": "Temple of the Tooth beside the lake in Kandy",
       "placeholder": "Temple of the Tooth beside the lake in Kandy",
       "key": "wmTooth"
-    }
+    },
+    "tagline": "The last royal capital",
+    "text": "Home to the Temple of the Sacred Tooth Relic, and a good base between the Cultural Triangle and the tea country.",
+    "days": "2–4 days",
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sights": [
+      "Temple of the Sacred Tooth Relic",
+      "Kandy Lake"
+    ],
+    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "area": "hills",
+    "loop": "kandy3"
+  },
+  {
+    "slug": "ella",
+    "name": "Ella",
+    "region": "Hill Country",
+    "tagline": "Tea country, hikes and the famous train",
+    "text": "A small hill town in the tea estates, known for the Nine Arch Bridge, Little Adam's Peak and the train ride from Kandy.",
+    "days": "2–3 days",
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "sights": [
+      "Nine Arch Bridge",
+      "Little Adam's Peak"
+    ],
+    "photo": {
+      "src": null,
+      "alt": "Blue train crossing the Nine Arch Bridge near Ella",
+      "placeholder": "Nine Arch Bridge, Ella",
+      "key": "wmNineArch"
+    },
+    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "area": "hills",
+    "loop": "nineArchPx"
   },
   {
     "slug": "udawalawe",
@@ -52,7 +123,10 @@
       "alt": "A herd of elephants crossing green grassland at Udawalawe",
       "placeholder": "A herd of elephants crossing green grassland at Udawalawe",
       "key": "wmUdaElephant"
-    }
+    },
+    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "area": "wildlife",
+    "loop": null
   },
   {
     "slug": "yala",
@@ -63,7 +137,10 @@
       "alt": "A leopard walking along a dirt track in Yala",
       "placeholder": "A leopard walking along a dirt track in Yala",
       "key": "wmLeopard"
-    }
+    },
+    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "area": "wildlife",
+    "loop": null
   },
   {
     "slug": "galle",
@@ -74,6 +151,53 @@
       "alt": "People sitting on the Galle Fort walls beside the clock tower",
       "placeholder": "People sitting on the Galle Fort walls beside the clock tower",
       "key": "wmGalle"
-    }
+    },
+    "tagline": "Dutch fort town on the south coast",
+    "text": "A 17th-century fort town and UNESCO World Heritage Site, with beaches like Unawatuna a few minutes away.",
+    "days": "2–3 days",
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sights": [
+      "Galle Fort",
+      "Dutch Reformed Church"
+    ],
+    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "area": "coast",
+    "loop": "galle2"
+  },
+  {
+    "slug": "mirissa",
+    "name": "Mirissa",
+    "region": "South coast",
+    "tagline": "Whale watching and a quiet bay",
+    "text": "A small beach town and the main base for blue whale and dolphin watching between November and April.",
+    "days": "2–3 days",
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sights": [
+      "Blue whale watching",
+      "Mirissa Beach"
+    ],
+    "photo": {
+      "src": null,
+      "alt": "Goyambokka Beach near Tangalle on the south coast",
+      "placeholder": "South coast beach",
+      "key": "wmTangalle"
+    },
+    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "area": "coast",
+    "loop": "bch2"
   }
 ]

@@ -6,6 +6,8 @@ export function init(header) {
   initChromeState();
   initCounter();
   initMenu();
+  initNav(header);
+  initJumps();
 
   const mm = gsap.matchMedia();
   mm.add(`${MQ.desktop}, ${MQ.mobile}`, () => {
@@ -122,5 +124,56 @@ function initMenu() {
       if (lenis) lenis.scrollTo(target, { offset: -72 });
       else target.scrollIntoView();
     });
+  });
+}
+
+// Smooth scroll to a section, below the fixed header.
+export function scrollToEl(target) {
+  if (!target) return;
+  if (lenis) lenis.scrollTo(target, { offset: -72 });
+  else target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+// Tours panel in the header (desktop): opens on click, closes on Esc, outside click or a choice.
+function initNav(header) {
+  const btn = header.querySelector('[data-nav-tours]');
+  const panel = header.querySelector('[data-nav-panel]');
+  if (!btn || !panel) return;
+  const set = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  };
+  btn.addEventListener('click', () => set(panel.hidden));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.hidden) {
+      set(false);
+      btn.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) set(false);
+  });
+  panel.addEventListener('click', (e) => {
+    if (e.target.closest('a')) set(false);
+  });
+}
+
+// Links that open a part of the page in a given state:
+//   data-nav-filter="culture" → filter the tour grid
+//   data-need-open="airport"  → open that tab of the booking board
+//   data-dest-tours="kandy"   → tours that stop at a place (label = the link's data-label)
+function initJumps() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-nav-filter], [data-need-open], [data-dest-tours]');
+    if (!a) return;
+    const menu = document.querySelector('[data-menu].is-open');
+    if (a.dataset.navFilter) document.dispatchEvent(new CustomEvent('tours:filter', { detail: { key: a.dataset.navFilter } }));
+    if (a.dataset.destTours) document.dispatchEvent(new CustomEvent('tours:filter', { detail: { key: `stop-${a.dataset.destTours}`, label: a.dataset.label } }));
+    if (a.dataset.needOpen) document.dispatchEvent(new CustomEvent('need:open', { detail: { key: a.dataset.needOpen } }));
+    const href = a.getAttribute('href');
+    if (href?.startsWith('#') && !menu) {
+      e.preventDefault();
+      scrollToEl(document.querySelector(href));
+    }
   });
 }

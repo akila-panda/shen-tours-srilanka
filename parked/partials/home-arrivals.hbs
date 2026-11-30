@@ -1,0 +1,54 @@
+{{#if transfers.rows.length}}
+<!-- 2b. Airport transfers: flip-letter arrivals board + transfer slip (doc 11, R3.5 step 3) -->
+<section id="transfers" class="arrivals" data-section="arrivals" aria-labelledby="arrivals-title">
+  <div class="wrap">
+    <div class="arrivals-head">
+      <h2 id="arrivals-title">{{t 'arr.title'}}</h2>
+      <p class="hand">{{t 'arr.lead' price=(money business.transfersFrom business.currency)}}</p>
+    </div>
+
+    <div class="arrivals-grid">
+      <div class="board" data-board>
+        <p class="board-title"><span>{{t 'arr.board'}}</span><span>{{t 'arr.boardFrom'}}</span></p>
+        <div class="board-cols" aria-hidden="true"><span>{{t 'arr.colTo'}}</span><span>{{t 'arr.colTime'}}</span><span>{{t 'arr.colPrice'}}</span></div>
+        <ul class="board-rows">
+          {{#each transfers.rows}}
+          <li>
+            <button type="button" class="board-row" aria-pressed="false" data-arrival-pick data-route="{{slug}}" data-to="{{to}}" data-car="{{carCents}}" data-van="{{vanCents}}">
+              <span class="board-to" data-flap>{{to}}</span>
+              <span class="board-time" data-flap data-time-label="{{t 'arr.colTime'}}">{{driveText}}</span>
+              <span class="board-price" data-flap>{{priceText}}</span>
+            </button>
+          </li>
+          {{/each}}
+        </ul>
+        <p class="board-foot">{{t 'arr.boardFoot'}}</p>
+      </div>
+
+      <form class="transfer-slip" data-transfer-form data-car-max="{{business.vehicles.car.max}}" novalidate aria-labelledby="slip-title">
+        <h3 id="slip-title">{{t 'arr.slipTitle'}}</h3>
+        <fieldset class="slip-dir">
+          <legend class="label">{{t 'arr.direction'}}</legend>
+          <label class="slip-stamp"><input type="radio" name="dir" value="arrival" class="sr-only" checked /><span>{{t 'arr.arrival'}}</span></label>
+          <label class="slip-stamp"><input type="radio" name="dir" value="departure" class="sr-only" /><span>{{t 'arr.departure'}}</span></label>
+        </fieldset>
+        <p class="slip-route hand" data-slip-route aria-live="polite">{{t 'arr.pick'}}</p>
+        <div class="trip-form">
+          <label class="trip-field trip-field-wide"><span class="label" data-label-hotel>{{t 'arr.hotelArr'}}</span><input type="text" name="hotel" maxlength="100" autocomplete="off" /></label>
+          <label class="trip-field"><span class="label">{{t 'trip.date'}}</span><input type="date" name="date" autocomplete="off" /></label>
+          <label class="trip-field"><span class="label" data-label-time>{{t 'arr.timeArr'}}</span><input type="time" name="time" autocomplete="off" /></label>
+          <label class="trip-field"><span class="label">{{t 'trip.flight'}}</span><input type="text" name="flight" maxlength="20" autocomplete="off" /></label>
+          <label class="trip-field"><span class="label">{{t 'trip.people'}}</span><input type="number" name="people" min="1" max="50" inputmode="numeric" value="1" /></label>
+          <label class="trip-field"><span class="label">{{t 'arr.bags'}}</span><input type="number" name="bags" min="0" max="30" inputmode="numeric" value="1" /></label>
+        </div>
+        <p class="slip-hint">{{t 'arr.hint' carMax=business.vehicles.car.max vanMin=business.vehicles.van.min vanMax=business.vehicles.van.max}}</p>
+        <button type="submit" class="btn-ticket" data-slip-add>{{t 'arr.add'}}</button>
+        <p class="slip-status" role="status" data-slip-status></p>
+        <button type="button" class="trip-clear" data-trip-open data-slip-open hidden>{{t 'arr.open'}}</button>
+      </form>
+
+      {{#if quoteUrl}}<p class="arrivals-nojs"><a class="btn-ticket" href="{{quoteUrl}}">{{t 'arr.ask'}}</a></p>{{/if}}
+    </div>
+  </div>
+</section>
+{{/if}}

@@ -1,0 +1,11 @@
+{
+  "source": "faqs.json, answer to \"When is the best time to visit Sri Lanka?\" (December to April: west and south coasts, Colombo, Kandy, hill country; May to September: east coast; Cultural Triangle dry most of the year apart from October to December). Owner to confirm or refine.",
+  "regions": [
+    { "name": "West and south coasts", "months": [12, 1, 2, 3, 4] },
+    { "name": "Colombo", "months": [12, 1, 2, 3, 4] },
+    { "name": "Kandy", "months": [12, 1, 2, 3, 4] },
+    { "name": "Hill Country", "months": [12, 1, 2, 3, 4] },
+    { "name": "East coast (Trincomalee, Arugam Bay)", "months": [5, 6, 7, 8, 9] },
+    { "name": "Cultural Triangle", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9] }
+  ]
+}

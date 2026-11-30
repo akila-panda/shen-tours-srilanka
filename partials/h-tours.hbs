@@ -1,0 +1,96 @@
+<!-- Tour packages: familiar photo cards with the basics on the card, filters, and an itinerary quick view. -->
+<section id="tours" class="tours2" data-section="tours" aria-labelledby="tours-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="tours-title"><span class="hand">{{t 'tours2.hand'}}</span>{{t 'tours2.title'}}</h2>
+      <p>{{t 'tours2.lead'}}</p>
+    </div>
+
+    <div class="tours2-bar">
+      <div class="tour-chips" data-tour-filters role="group" aria-label="{{t 'tours.filter'}}">
+        <button type="button" class="chip" data-tour-filter="all" aria-pressed="true">{{t 'tours.all'}} <span>{{tours.length}}</span></button>
+        {{#each tourFilters}}<button type="button" class="chip" data-tour-filter="{{key}}" aria-pressed="false">{{label}} <span>{{count}}</span></button>{{/each}}
+      </div>
+      <p class="tours2-count" data-tour-count role="status">{{tn 'tours.count' tours.length}}</p>
+    </div>
+
+    <ul class="tours2-grid" data-tours-list>
+      {{#each tours}}
+      <li class="tcard" data-tour-item data-filters="{{filterKeys}}" data-slug="{{slug}}">
+        <article class="tcard-in">
+          <a class="tcard-media" href="{{itineraryUrl}}" data-qv-open="{{slug}}" tabindex="-1" aria-hidden="true">
+            {{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" alt="{{alt}}" loading="lazy" width="1280" height="853" />{{/with}}
+            {{#if loop}}<video class="loop" muted loop playsinline preload="none" poster="/media/loops/{{loop}}.webp" data-loop="card" aria-hidden="true"><source src="/media/loops/{{loop}}.mp4" type="video/mp4" /></video>{{/if}}
+            <span class="tcard-pills"><span class="pill is-yellow">{{tn 'tours.days' durationDays}} · {{tn 'tours.nights' nights}}</span>{{#if badge}}<span class="pill">{{tr badge}}</span>{{/if}}</span>
+            {{#if stopNames.length}}<span class="tcard-where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" fill="currentColor" /></svg>{{#each stopNames}}{{#unless @first}} · {{/unless}}{{tr this}}{{/each}}</span>{{/if}}
+          </a>
+          <div class="tcard-body">
+            <h3 class="tcard-title">{{tr title}}</h3>
+            {{#if summary}}<p class="tcard-sum">{{tr summary}}</p>{{/if}}
+            {{#if topHighlights.length}}<ul class="ticks tcard-hl">{{#each topHighlights}}<li>{{tr this}}</li>{{/each}}</ul>{{/if}}
+            <ul class="tcard-meta">
+              {{#if group}}<li>{{t 'tours2.group' min=group.min max=group.max}}</li>{{/if}}
+              {{#if difficulty}}<li>{{tr difficulty}}</li>{{/if}}
+              <li>{{t 'tours2.best' months=(tr bestMonths)}}</li>
+            </ul>
+            <div class="tcard-foot">
+              <p class="tcard-price"><small>{{t 'tours2.from'}}</small><b>{{money pricing.from pricing.currency}}</b><span>{{t 'tours2.pp'}}</span></p>
+              {{#if startPoint}}<p class="tcard-start">{{t 'tours2.starts' place=(tr startPoint)}}</p>{{/if}}
+            </div>
+            <div class="tcard-actions">
+              <a class="btn-line" href="{{itineraryUrl}}" data-qv-open="{{slug}}" aria-haspopup="dialog">{{t 'tours.itinerary'}}</a>
+              {{#if quoteUrl}}<a class="btn-solid" href="{{quoteUrl}}">{{t 'tours2.inquire'}}</a>{{/if}}
+            </div>
+          </div>
+        </article>
+      </li>
+      {{/each}}
+    </ul>
+
+    <div class="tours2-foot">
+      {{#if offers.length}}
+      <ul class="tours2-offers" aria-label="{{t 'tours2.offers'}}">
+        {{#each offers}}<li><b>−{{discountPercent}}%</b><span>{{tr title}}{{#if terms}} · {{tr terms}}{{/if}}</span></li>{{/each}}
+      </ul>
+      {{/if}}
+      <p class="tours2-tailor">{{t 'tours2.tailor'}} {{#if quoteUrl}}<a class="link-hand" href="{{quoteUrl}}" data-trip-open>{{t 'tours2.tailorLink'}}</a>{{/if}}</p>
+    </div>
+  </div>
+
+  {{#each tours}}
+  <dialog class="qv" id="qv-{{slug}}" aria-labelledby="qv-{{slug}}-title" data-qv="{{slug}}" data-lenis-prevent>
+    <div class="qv-sheet">
+      <button type="button" class="qv-close" data-qv-close aria-label="{{t 'header.close'}}"><span class="menu-icon is-close" aria-hidden="true"><i></i><i></i></span></button>
+      <div class="qv-media">
+        {{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 900px) 40vw, 100vw" alt="{{alt}}" loading="lazy" width="1280" height="853" />{{/with}}
+      </div>
+      <div class="qv-body">
+        <p class="qv-kicker">{{tn 'tours.days' durationDays}} · {{tn 'tours.nights' nights}}{{#if group}} · {{t 'tours2.group' min=group.min max=group.max}}{{/if}}</p>
+        <h2 id="qv-{{slug}}-title" class="qv-title">{{tr title}}</h2>
+        {{#if intro}}<p>{{tr intro}}</p>{{/if}}
+        {{#if suits}}<p class="qv-suits"><b>{{t 'tours2.suits'}}</b> {{tr suits}}</p>{{/if}}
+        {{#if itinerary.length}}
+        <h3 class="qv-h">{{t 'tours2.dayByDay'}}</h3>
+        <ol class="qv-days">{{#each itinerary}}<li><span>{{t 'tours2.day' n=day}}</span>{{tr title}}</li>{{/each}}</ol>
+        {{/if}}
+        {{#if highlights.length}}
+        <h3 class="qv-h">{{t 'tours2.see'}}</h3>
+        <ul class="ticks">{{#each highlights}}<li>{{tr this}}</li>{{/each}}</ul>
+        {{/if}}
+        <div class="qv-inc">
+          <div><h3 class="qv-h">{{t 'how.inH'}}</h3><ul class="ticks">{{#each @root.business.included}}<li>{{tr this}}</li>{{/each}}</ul></div>
+          <div><h3 class="qv-h">{{t 'how.outH'}}</h3><ul class="ticks is-cross">{{#each @root.business.excluded}}<li>{{tr this}}</li>{{/each}}</ul></div>
+        </div>
+        <div class="qv-foot">
+          <p class="tcard-price"><small>{{t 'tours2.from'}}</small><b>{{money pricing.from pricing.currency}}</b><span>{{t 'tours2.pp'}}</span></p>
+          <p class="qv-tiers">{{t 'tours.for1'}}: {{#if tier1}}{{money tier1 pricing.currency}}{{else}}{{t 'common.askPrice'}}{{/if}} · {{t 'tours.for2'}}: {{#if tier2}}{{money tier2 pricing.currency}}{{else}}{{t 'common.askPrice'}}{{/if}}</p>
+          <div class="tcard-actions">
+            {{#if quoteUrl}}<a class="btn-solid is-laterite" href="{{quoteUrl}}">{{t 'tours2.inquire'}}</a>{{/if}}
+            <button type="button" class="btn-line trip-add" data-trip-add aria-pressed="false" data-trip-id="tour:{{slug}}" data-trip-kind="tour" data-trip-title="{{title}}" data-trip-ui-title="{{tr title}}" data-trip-detail="{{durationDays}} days, {{nights}} nights" data-trip-ui-detail="{{tn 'tours.days' durationDays}}, {{tn 'tours.nights' nights}}" data-trip-price="{{pricing.from}}" data-trip-basis="per_person" data-trip-tier-1="{{tier1}}" data-trip-tier-2="{{tier2}}">{{t 'common.add'}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  {{/each}}
+</section>

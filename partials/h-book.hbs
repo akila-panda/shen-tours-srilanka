@@ -1,0 +1,80 @@
+<!-- Booking board: airport transfers, a car and driver for the day, and town-to-town rides. One WhatsApp message each. -->
+<section id="book" class="book2" data-section="book" aria-labelledby="book-title">
+  <span id="transfers" class="anchor" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="book-title"><span class="hand">{{t 'book.hand'}}</span>{{t 'book.title'}}</h2>
+      <p>{{t 'book.lead'}}</p>
+    </div>
+
+    <div class="book2-grid">
+      <form class="book2-form" data-enquiry data-book-form data-hints="{{bboxHints}}" action="https://wa.me/{{digits business.whatsapp}}" method="get" target="_blank" aria-label="{{t 'book.formLabel'}}">
+        <div class="seg" role="tablist" aria-label="{{t 'book.formLabel'}}">
+          <button type="button" role="tab" id="book-t-airport" aria-controls="book-airport" aria-selected="true" data-tab="airport">{{t 'book.tAirport'}}</button>
+          <button type="button" role="tab" id="book-t-day" aria-controls="book-day" aria-selected="false" data-tab="day" tabindex="-1">{{t 'book.tDay'}}</button>
+          <button type="button" role="tab" id="book-t-city" aria-controls="book-city" aria-selected="false" data-tab="city" tabindex="-1">{{t 'book.tCity'}}</button>
+        </div>
+
+        <div class="book2-panel" role="tabpanel" id="book-airport" aria-labelledby="book-t-airport" data-panel="airport">
+          <label class="field f-wide"><span>{{t 'form.direction'}}</span><select name="direction"><option value="arrival">{{t 'form.arrival'}}</option><option value="departure">{{t 'form.departure'}}</option></select></label>
+          <label class="field f-wide"><span>{{t 'form.hotel'}}</span><input name="place" type="text" autocomplete="off" placeholder="{{t 'form.hotelPh'}}" data-book-place /></label>
+          <label class="field"><span>{{t 'form.date'}}</span><input name="date" type="date" /></label>
+          <label class="field"><span>{{t 'form.time'}}</span><input name="time" type="time" /></label>
+          <label class="field f-wide"><span>{{t 'form.flight'}}</span><input name="flight" type="text" autocomplete="off" placeholder="{{t 'form.flightPh'}}" /></label>
+          <div class="book2-pair f-wide">
+            <label class="field"><span>{{t 'form.people'}}</span><select name="people" data-book-people>{{#each peopleOptions}}<option{{#if (eq this 2)}} selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+            <label class="field"><span>{{t 'form.bags'}}</span><select name="bags">{{#each peopleOptions}}<option{{#if (eq this 2)}} selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+          </div>
+        </div>
+        <div class="book2-panel" role="tabpanel" id="book-day" aria-labelledby="book-t-day" data-panel="day" hidden>
+          <label class="field f-wide"><span>{{t 'form.where'}}</span><select name="place">{{#each dayPlaces}}<option value="{{this}}">{{tr this}}</option>{{/each}}<option value="">{{t 'form.elsewhere'}}</option></select></label>
+          <label class="field f-wide"><span>{{t 'form.pickup'}}</span><input name="from" type="text" autocomplete="off" placeholder="{{t 'form.hotelPh'}}" /></label>
+          <label class="field"><span>{{t 'form.date'}}</span><input name="date" type="date" /></label>
+          <label class="field"><span>{{t 'form.people'}}</span><select name="people" data-book-people>{{#each peopleOptions}}<option{{#if (eq this 2)}} selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+        </div>
+        <div class="book2-panel" role="tabpanel" id="book-city" aria-labelledby="book-t-city" data-panel="city" hidden>
+          <label class="field"><span>{{t 'form.from'}}</span><input name="from" type="text" autocomplete="off" placeholder="{{t 'form.fromPh'}}" /></label>
+          <label class="field"><span>{{t 'form.to'}}</span><input name="to" type="text" autocomplete="off" placeholder="{{t 'form.toPh'}}" /></label>
+          <label class="field"><span>{{t 'form.date'}}</span><input name="date" type="date" /></label>
+          <label class="field"><span>{{t 'form.people'}}</span><select name="people" data-book-people>{{#each peopleOptions}}<option{{#if (eq this 2)}} selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+        </div>
+
+        <p class="book2-vehicle" data-book-vehicle data-car="{{t 'book.vehicleCar'}}" data-van="{{t 'book.vehicleVan'}}" data-big="{{t 'book.vehicleBig'}}" aria-live="polite">{{t 'book.vehicleCar'}}</p>
+        <div class="bbox-foot">
+          <p class="bbox-hint" data-enquiry-hint>{{t 'bbox.hintAirport' price=(money business.transfersFrom business.currency)}}</p>
+          <button type="submit" class="btn-solid is-laterite">{{t 'form.send'}}</button>
+        </div>
+      </form>
+
+      <div class="book2-side">
+        <div class="book2-block">
+          <h3 class="book2-h">{{t 'book.promiseH'}}</h3>
+          <ul class="ticks book2-promises">
+            {{#if transfers.extras.meetAndGreet}}<li>{{t 'book.meet'}}</li>{{/if}}
+            {{#if transfers.extras.flightTracking}}<li>{{t 'book.flight'}}</li>{{/if}}
+            {{#if transfers.extras.freeWaiting}}<li>{{t 'book.wait'}}</li>{{/if}}
+            <li>{{t 'book.fuel'}}</li>
+            <li>{{t 'book.insurance'}}</li>
+          </ul>
+        </div>
+        <div class="book2-block">
+          <h3 class="book2-h">{{t 'book.routesH'}}</h3>
+          <ul class="book2-routes">
+            {{#each transfers.rows}}
+            <li><button type="button" class="book2-route" data-book-route="{{to}}"><span>{{tr to}}</span><small>{{#if driveTime}}{{tr driveTime}}{{else}}{{t 'book.askTime'}}{{/if}}</small></button></li>
+            {{/each}}
+          </ul>
+          <p class="book2-note">{{t 'book.routesNote'}}</p>
+        </div>
+        <div class="book2-block">
+          <h3 class="book2-h">{{t 'book.fleetH'}}</h3>
+          <ul class="book2-fleet">
+            {{#each transfers.vehicles}}
+            <li><b>{{name}}</b><span>{{tr kind}} · {{tn 'book.seats' seats}} · {{t 'book.bags' n=bags}}</span></li>
+            {{/each}}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

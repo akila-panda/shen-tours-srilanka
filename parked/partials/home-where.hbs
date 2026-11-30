@@ -2,24 +2,25 @@
 <section id="where" class="where" data-section="where" aria-labelledby="where-title">
   <div class="wrap where-head">
     <h2 id="where-title" class="where-title">
-      <span class="where-line" data-where-line="0">Where</span>
-      <span class="where-line" data-where-line="1"><span class="hand">to go</span> in</span>
-      <span class="where-line" data-where-line="2">Sri Lanka</span>
+      <span class="where-line" data-where-line="0">{{t 'where.l0'}}</span>
+      <span class="where-line" data-where-line="1"><span class="hand">{{t 'where.l1a'}}</span> {{t 'where.l1b'}}</span>
+      <span class="where-line" data-where-line="2">{{t 'where.l2'}}</span>
     </h2>
-    <figure class="print where-flower" data-where-flower><img src="{{photos.plumeria.src}}" alt="{{photos.plumeria.alt}}" loading="lazy" width="900" height="1125" /><figcaption>frangipani</figcaption></figure>
-    <p class="where-intro">From the rock fortress at Sigiriya to the elephants of Minneriya and Udawalawe, the leopards of Yala and the fort walls of Galle, your driver-guide plans the route around the places you want to see.</p>
+    <figure class="print where-flower" data-where-flower><img src="{{photos.plumeria.src}}" alt="{{tr photos.plumeria.alt}}" loading="lazy" width="900" height="1125" /><figcaption>{{t 'where.flower'}}</figcaption></figure>
+    <p class="where-intro">{{t 'where.intro'}}</p>
   </div>
 
   <div class="where-strip" data-where-strip>
-    <div class="where-viewport" tabindex="0" role="region" aria-label="Destinations in Sri Lanka" data-where-viewport>
+    <div class="where-viewport" tabindex="0" role="region" aria-label="{{t 'where.region'}}" data-where-viewport>
       <ol class="where-track" data-where-track>
         {{#each destinations}}
         <li class="dest-card">
           <figure class="print">
-            {{#with (photo @root.photos photo.key)}}<img src="{{src}}" alt="{{alt}}" loading="lazy" width="900" height="1125" />{{else}}<div class="ph" role="img" aria-label="{{photo.alt}}"><span class="label">Photo to come</span></div>{{/with}}
-            <figcaption>{{region}}</figcaption>
+            {{#with (photo @root.photos photo.key)}}<img src="{{src}}" alt="{{alt}}" loading="lazy" width="900" height="1125" />{{else}}<div class="ph" role="img" aria-label="{{tr photo.alt}}"><span class="label">{{t 'common.photoToCome'}}</span></div>{{/with}}
+            <figcaption>{{tr region}}</figcaption>
           </figure>
           <p class="meta"><b>{{name}}</b><span class="label text-ink-soft">{{index}}</span></p>
+          {{#if tourCount}}<button type="button" class="dest-tours" data-dest-tours="{{slug}}" data-dest-name="{{name}}">{{tourLabel}}</button>{{/if}}
         </li>
         {{/each}}
       </ol>

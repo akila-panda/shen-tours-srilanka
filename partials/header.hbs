@@ -1,61 +1,101 @@
-<a href="#main" class="label sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-paper focus:px-4 focus:py-3 focus:text-ink">Skip to content</a>
+<a href="#main" class="label sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-paper focus:px-4 focus:py-3 focus:text-ink">{{t 'skip'}}</a>
 
 <header class="site-header" data-section="header">
   <div class="wrap flex h-header items-center justify-between gap-4">
-    <a href="/" class="badge" aria-label="{{business.name}}, home">
+    <a href="/" class="badge">
+      <span class="sr-only">{{t 'header.home' name=business.name}}</span>
       <svg class="badge-ring" viewBox="0 0 100 100" aria-hidden="true">
         <defs><path id="badge-path" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" /></defs>
         <circle cx="50" cy="50" r="48" stroke-width="2" />
         <circle cx="50" cy="50" r="29" stroke-width="1.2" />
-        <text><textPath href="#badge-path" textLength="228" lengthAdjust="spacing">{{business.name}} · since {{business.foundedYear}} ·</textPath></text>
+        <text><textPath href="#badge-path" textLength="228" lengthAdjust="spacing">{{t 'header.badge' name=business.name year=business.foundedYear}}</textPath></text>
       </svg>
       <span class="badge-mark" aria-hidden="true">Shen<br />Tours</span>
     </a>
 
-    <nav class="flex items-center gap-3 md:gap-6" aria-label="Quick links">
+    <nav class="site-nav" aria-label="{{t 'header.main'}}">
+      <ul>
+        <li class="nav-tours">
+          <button type="button" class="nav-link" aria-expanded="false" aria-controls="tours-panel" data-nav-tours>{{t 'nav.tours'}} <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></button>
+          <div id="tours-panel" class="nav-panel" data-nav-panel hidden>
+            <div class="wrap nav-panel-grid">
+              <div>
+                <p class="label nav-panel-kicker">{{t 'nav.byType'}}</p>
+                <ul class="nav-panel-types">
+                  <li><a href="#tours" data-nav-filter="all">{{t 'nav.allTours'}} <span>{{tours.length}}</span></a></li>
+                  {{#each tourFilters}}<li><a href="#tours" data-nav-filter="{{key}}">{{label}} <span>{{count}}</span></a></li>{{/each}}
+                  <li><a href="#book" data-need-open="day">{{t 'nav.dayCar'}}</a></li>
+                </ul>
+              </div>
+              <ul class="nav-panel-cards">
+                {{#each navTours}}
+                <li>
+                  <a href="#tours" class="nav-card" data-nav-tour="{{slug}}">
+                    {{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="220px" alt="" loading="lazy" width="440" height="300" />{{/with}}
+                    <span class="nav-card-meta">{{tn 'tours.days' durationDays}} · {{t 'tours.fromPrice' price=(money pricing.from pricing.currency)}}</span>
+                    <span class="nav-card-title">{{tr title}}</span>
+                  </a>
+                </li>
+                {{/each}}
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#book" data-need-open="airport">{{t 'nav.transfers'}}</a></li>
+        <li><a class="nav-link" href="#destinations">{{t 'nav.destinations'}}</a></li>
+        <li><a class="nav-link" href="{{quoteUrl}}" data-trip-open>{{t 'nav.plan'}}</a></li>
+        <li><a class="nav-link" href="#before">{{t 'nav.info'}}</a></li>
+        <li><a class="nav-link" href="#guide">{{t 'nav.about'}}</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
       {{#if business.whatsapp}}
-      <a class="label hidden items-center gap-2 lg:inline-flex" href="https://wa.me/{{digits business.whatsapp}}">WhatsApp {{business.whatsapp}}</a>
+      <a class="header-wa" href="https://wa.me/{{digits business.whatsapp}}" aria-label="WhatsApp {{business.whatsapp}}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z" /></svg>
+        <span class="header-wa-num">{{business.whatsapp}}</span>
+      </a>
       {{/if}}
-      {{#if quoteUrl}}<a class="btn-ticket max-[359px]:hidden" href="{{quoteUrl}}">Plan my tour →</a>{{/if}}
+      {{#if quoteUrl}}<a class="btn-ticket header-cta" href="{{quoteUrl}}" data-trip-open>{{t 'header.plan'}}</a>{{/if}}
+      <a class="label" href="{{langSwitch.href}}" hreflang="{{langSwitch.code}}" lang="{{langSwitch.code}}" aria-label="{{langSwitch.text}}, {{langSwitch.name}}">{{langSwitch.text}}</a>
       <a href="#menu" class="menu-btn" aria-controls="menu" aria-expanded="false" data-menu-open>
         <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
-        <span class="max-sm:sr-only">Menu</span>
+        <span class="max-sm:sr-only">{{t 'header.menu'}}</span>
       </a>
-    </nav>
+    </div>
   </div>
 </header>
 
 <!-- Full-screen menu. Without JavaScript it opens via :target (#menu). -->
-<div id="menu" class="site-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu>
+<div id="menu" class="site-menu" role="dialog" aria-modal="true" aria-label="{{t 'header.menu'}}" data-menu>
   <div class="wrap flex h-header items-center justify-between">
     <p class="label">{{business.name}}</p>
     <a href="#" class="menu-btn" data-menu-close>
       <span class="menu-icon is-close" aria-hidden="true"><i></i><i></i></span>
-      Close
+      {{t 'header.close'}}
     </a>
   </div>
-  <nav class="wrap pt-6 pb-12 md:pt-10" aria-label="Main">
+  <nav class="wrap pt-6 pb-12 md:pt-10" aria-label="{{t 'header.main'}}">
     <ul class="menu-links">
-      <li><a href="#tours">Tours <span class="hand">five routes</span></a></li>
-      <li><a href="#where">Where to go <span class="hand">the island</span></a></li>
-      <li><a href="#guides">Your guides <span class="hand">meet Shen</span></a></li>
-      <li><a href="#how">How it works <span class="hand">three steps</span></a></li>
-      <li><a href="#faq">FAQ <span class="hand">questions</span></a></li>
-      <li><a href="#contact">Contact <span class="hand">WhatsApp</span></a></li>
+      <li><a href="#tours">{{t 'nav.tours'}} <span class="hand">{{t 'menu.tours.hand'}}</span></a></li>
+      <li><a href="#book" data-need-open="airport">{{t 'nav.transfers'}} <span class="hand">{{t 'menu.transfers.hand'}}</span></a></li>
+      <li><a href="#destinations">{{t 'nav.destinations'}} <span class="hand">{{t 'menu.where.hand'}}</span></a></li>
+      <li><a href="#how">{{t 'nav.how'}} <span class="hand">{{t 'menu.price.hand'}}</span></a></li>
+      <li><a href="#before">{{t 'nav.info'}} <span class="hand">{{t 'menu.info.hand'}}</span></a></li>
+      <li><a href="#guide">{{t 'nav.about'}} <span class="hand">{{t 'menu.guides.hand'}}</span></a></li>
+      <li><a href="#faq">{{t 'menu.faq'}} <span class="hand">{{t 'menu.faq.hand'}}</span></a></li>
     </ul>
   </nav>
   <div class="wrap grid gap-6 border-t border-line-light py-8 sm:grid-cols-2">
     {{#if business.whatsapp}}<p><span class="label block">WhatsApp</span><a class="mt-2 inline-block font-display text-display-sm font-black" href="https://wa.me/{{digits business.whatsapp}}">{{business.whatsapp}}</a></p>{{/if}}
-    {{#if business.phone}}<p><span class="label block">Phone</span><a class="mt-2 inline-block font-display text-display-sm font-black" href="tel:+{{digits business.phone}}">{{business.phone}}</a></p>{{/if}}
+    {{#if business.phone}}<p><span class="label block">{{t 'menu.phone'}}</span><a class="mt-2 inline-block font-display text-display-sm font-black" href="tel:+{{digits business.phone}}">{{business.phone}}</a></p>{{/if}}
   </div>
 </div>
 
-<!-- Odometer on the left edge (decorative): rolls up as you go down the page. -->
-<div class="odometer" aria-hidden="true">
-  <span class="hand">journey</span>
-  <span class="odometer-digits" data-odometer>
-    <span class="odometer-digit"><span>0</span></span>
-    <span class="odometer-digit"><span>0</span></span>
-    <span class="odometer-digit"><span>0</span></span>
-  </span>
-</div>
+<!-- Phone action bar: the four things a visitor comes for, in thumb reach. -->
+<nav class="action-bar" aria-label="{{t 'bar.label'}}">
+  <a href="#tours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM9 7V5h6v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>{{t 'bar.tours'}}</a>
+  <a href="#book" data-need-open="airport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18M5 15l2-6h10l2 6v4H5zM8 19v1.5M16 19v1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>{{t 'bar.transfer'}}</a>
+  <a href="{{quoteUrl}}" data-trip-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>{{t 'bar.plan'}}</a>
+  {{#if business.whatsapp}}<a class="is-wa" href="https://wa.me/{{digits business.whatsapp}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z" /></svg>WhatsApp</a>{{/if}}
+</nav>

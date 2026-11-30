@@ -1,0 +1,11 @@
+[
+  { "slug": "tea", "caption": "tea country", "photoKey": "tea", "tag": "hills", "loop": null },
+  { "slug": "nine-arch", "caption": "the train over Nine Arch Bridge", "photoKey": "nineArch", "tag": "hills", "loop": null },
+  { "slug": "waterfall", "caption": "a waterfall in the hills", "photoKey": "waterfall", "tag": "hills", "loop": null },
+  { "slug": "stilt", "caption": "stilt fishermen", "photoKey": "stilt", "tag": "beach", "loop": null },
+  { "slug": "galle", "caption": "Galle Fort", "photoKey": "galleFort", "tag": "beach", "loop": null },
+  { "slug": "elephants", "caption": "elephants on the grassland", "photoKey": "minneriya", "tag": "wildlife", "loop": null },
+  { "slug": "leopard", "caption": "a leopard on the track", "photoKey": "yala", "tag": "wildlife", "loop": null },
+  { "slug": "tooth", "caption": "the Temple of the Tooth", "photoKey": "tooth", "tag": "culture", "loop": null },
+  { "slug": "sigiriya", "caption": "Sigiriya at sunset", "photoKey": "sigiriyaSunset", "tag": "culture", "loop": null }
+]

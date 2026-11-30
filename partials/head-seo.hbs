@@ -8,6 +8,9 @@
 <meta property="og:url" content="https://{{business.domain}}{{page.path}}" />
 {{/if}}
 <meta property="og:type" content="website" />
+<meta property="og:locale" content="{{ogLocale}}" />
+{{#if business.domain}}{{#each alternates}}<link rel="alternate" hreflang="{{hreflang}}" href="https://{{../business.domain}}{{path}}" />
+{{/each}}{{/if}}
 <meta property="og:site_name" content="{{business.name}}" />
 <meta property="og:title" content="{{page.title}}" />
 <meta property="og:description" content="{{page.description}}" />
@@ -16,9 +19,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Text:wght@500;700&family=Kalam:wght@400;700&family=Noto+Sans+Sinhala:wght@500&family=Noto+Sans+Tamil:wght@500&family=Schibsted+Grotesk:wght@400;500;600&display=swap"
-/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Text:wght@500;700&family=Kalam:wght@400;700&family=Schibsted+Grotesk:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Text:wght@500;700&family=Kalam:wght@400;700&family=Schibsted+Grotesk:wght@400;500;600&display=swap" /></noscript>
 {{#if jsonLd}}<script type="application/ld+json">{{{jsonLd}}}</script>{{/if}}
 <script>document.documentElement.classList.add('js')</script>

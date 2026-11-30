@@ -1,0 +1,15 @@
+<!-- Trust strip: confirmed facts only, as one slow line. Static and wrapped without JS or with reduced motion. -->
+<section class="trust" aria-label="{{t 'trust.label'}}" data-section="trust">
+  <div class="trust-track" data-trust-track>
+    <ul class="trust-list">
+      <li>{{t 'trust.since' year=business.foundedYear}}</li>
+      <li>{{t 'trust.private'}}</li>
+      <li>{{t 'trust.group' min=business.groupSize.min max=business.groupSize.max}}</li>
+      {{#if business.stats.travellers}}<li>{{t 'trust.travellers' n=business.stats.travellers}}</li>{{/if}}
+      {{#if business.booking.replyTime}}<li>{{t 'trust.reply' time=(tr business.booking.replyTime)}}</li>{{/if}}
+      <li>{{t 'trust.insurance'}}</li>
+      {{#if business.sltdaNumber}}<li>{{t 'trust.sltda' n=business.sltdaNumber}}</li>{{/if}}
+      {{#if business.socials.tripadvisor}}<li><a href="{{business.socials.tripadvisor}}" rel="noopener">{{t 'trust.ta'}}</a></li>{{/if}}
+    </ul>
+  </div>
+</section>

@@ -17,40 +17,41 @@
       </svg>
 
       <header class="herd-head">
-        <p class="hand">follow the tracks</p>
+        <p class="hand">{{t 'safari.hand'}}</p>
         <h2 id="herd-title">Udawalawe</h2>
-        <p class="herd-lede">Elephants out on the open grassland of Udawalawe National Park, seen from a safari jeep. Scroll along their tracks.</p>
+        <p class="herd-lede">{{t 'safari.lede'}}</p>
       </header>
 
       <figure class="herd-photo" style="--hx: 26%; --hy: 54%; --w: 31vw; --ratio: 3 / 2; --r: -3deg" data-herd-photo data-p="0.25">
         <div class="herd-card" data-herd-card>
-          <div class="herd-photo-inner"><img src="{{photos.udaHerd.src}}" alt="{{photos.udaHerd.alt}}" loading="lazy" width="1600" height="1067" /></div>
-          <figcaption class="hand">the herd crossing</figcaption>
+          <div class="herd-photo-inner"><img src="{{photos.udaHerd.src}}" alt="{{tr photos.udaHerd.alt}}" loading="lazy" width="1600" height="1067" /></div>
+          <figcaption class="hand">{{t 'safari.c1'}}</figcaption>
         </div>
       </figure>
       <figure class="herd-photo" style="--hx: 46%; --hy: 36%; --w: 27vw; --ratio: 3 / 2; --r: 2.5deg" data-herd-photo data-p="0.45">
         <div class="herd-card" data-herd-card>
-          <div class="herd-photo-inner"><img src="{{photos.wmUdaCalf.src}}" alt="{{photos.wmUdaCalf.alt}}" loading="lazy" width="1280" height="853" /></div>
-          <figcaption class="hand">a mother and her calf</figcaption>
+          <div class="herd-photo-inner"><img src="{{photos.wmUdaCalf.src}}" alt="{{tr photos.wmUdaCalf.alt}}" loading="lazy" width="1280" height="853" /></div>
+          <figcaption class="hand">{{t 'safari.c2'}}</figcaption>
         </div>
       </figure>
       <figure class="herd-photo" style="--hx: 64%; --hy: 58%; --w: 20vw; --ratio: 4 / 5; --r: -2deg" data-herd-photo data-p="0.65">
         <div class="herd-card" data-herd-card>
-          <div class="herd-photo-inner"><img src="{{photos.udaGrass.src}}" alt="{{photos.udaGrass.alt}}" loading="lazy" width="1200" height="1500" /></div>
-          <figcaption class="hand">in the tall grass</figcaption>
+          <div class="herd-photo-inner"><img src="{{photos.udaGrass.src}}" alt="{{tr photos.udaGrass.alt}}" loading="lazy" width="1200" height="1500" /></div>
+          <figcaption class="hand">{{t 'safari.c3'}}</figcaption>
         </div>
       </figure>
       <figure class="herd-photo" style="--hx: 80%; --hy: 40%; --w: 27vw; --ratio: 3 / 2; --r: 3deg" data-herd-photo data-p="0.82">
         <div class="herd-card" data-herd-card>
-          <div class="herd-photo-inner"><img src="{{photos.udaGrazing.src}}" alt="{{photos.udaGrazing.alt}}" loading="lazy" width="1600" height="1067" /></div>
-          <figcaption class="hand">grazing on the open plain</figcaption>
+          <div class="herd-photo-inner"><img src="{{photos.udaGrazing.src}}" alt="{{tr photos.udaGrazing.alt}}" loading="lazy" width="1600" height="1067" /></div>
+          <figcaption class="hand">{{t 'safari.c4'}}</figcaption>
         </div>
       </figure>
 
       <div class="herd-end" data-herd-end>
-        <p class="hand">the tracks end here</p>
-        <p class="herd-end-title">Add an Udawalawe safari to your route</p>
-        {{#if safariUrl}}<a class="btn-ticket" href="{{safariUrl}}">Ask Shen →</a>{{/if}}
+        <p class="hand">{{t 'safari.endHand'}}</p>
+        <p class="herd-end-title">{{t 'safari.endTitle'}}</p>
+        <button type="button" class="btn-ticket" data-trip-add aria-pressed="false" data-trip-id="safari:udawalawe" data-trip-kind="safari" data-trip-title="Udawalawe elephant safari" data-trip-ui-title="{{t 'safari.itemTitle'}}" data-trip-detail="Jeep safari added to your route" data-trip-ui-detail="{{t 'safari.itemDetail'}}">{{t 'common.add'}}</button>
+        {{#if safariUrl}}<a class="link-hand" href="{{safariUrl}}">{{t 'safari.ask'}}</a>{{/if}}
       </div>
     </div>
   </div>

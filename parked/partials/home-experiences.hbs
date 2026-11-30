@@ -1,0 +1,20 @@
+<!-- Pages from the road (R5.3): a sideways run of photo prints, each tied to the tour it belongs to.
+     A print can carry a short muted loop (experiences.json "loop"); none are made yet. -->
+<section id="experiences" class="exp" data-section="exp" aria-labelledby="exp-title">
+  <div class="wrap exp-head">
+    <h2 id="exp-title">{{t 'exp.title'}}</h2>
+    <p class="hand">{{t 'exp.hand'}}</p>
+  </div>
+  <ul class="exp-strip" data-exp-strip role="list" tabindex="0" aria-label="{{t 'exp.title'}}">
+    {{#each experiences}}
+    <li class="exp-item">
+      <figure class="print" style="--r: {{tilt}}deg; --ratio: 4 / 5" data-exp-print>
+        <img src="{{photo.src}}" alt="{{tr photo.alt}}" width="900" height="1125" loading="lazy" />
+        {{#if loop}}<video class="exp-loop" muted loop playsinline preload="none" data-src="{{loop}}" aria-hidden="true"></video>{{/if}}
+        <figcaption class="hand">{{tr caption}}</figcaption>
+      </figure>
+      {{#if tourTitle}}<a class="link-hand exp-tour" href="#tours" data-exp-filter="{{tag}}">{{t 'exp.tour' tour=(tr tourTitle)}}</a>{{/if}}
+    </li>
+    {{/each}}
+  </ul>
+</section>

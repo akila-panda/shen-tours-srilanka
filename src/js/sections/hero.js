@@ -11,7 +11,7 @@ import { createFrameSequence, canLoadFrames } from '../lib/frames.js';
 
 const SETS = {
   desktop: { base: '/media/road/d/', count: 120, pin: '+=240%' },
-  mobile: { base: '/media/road/m/', count: 80, pin: '+=170%' },
+  mobile: { base: '/media/road/m/', count: 56, pin: '+=170%' },
 };
 
 export function init(hero) {
@@ -19,11 +19,12 @@ export function init(hero) {
   const title = q('[data-hero-title]');
   const note = q('[data-hero-note]');
   const slab = q('.hero-slab');
-  const foot = q('.hero-foot');
+  const foot = [q('.hero-foot'), q('.bbox')].filter(Boolean);
   const frame = q('[data-hero-frame]');
   const canvas = q('[data-hero-canvas]');
   const cue = q('[data-hero-cue]');
-  const caption = q('[data-hero-caption] span');
+  const captions = [...hero.querySelectorAll('[data-hero-caption] span')];
+  const road = q('[data-hero-road]');
 
   const mm = gsap.matchMedia();
 
@@ -49,7 +50,7 @@ export function init(hero) {
     const seq = createFrameSequence(canvas, { base: set.base, count: set.count });
     seq.focus(0.4, 0.5); // matches the poster's object-position
 
-    gsap.set(caption, { autoAlpha: 0, y: 24 });
+    gsap.set(captions, { autoAlpha: 0, y: 24 });
     const film = { p: 0 };
 
     const tl = gsap.timeline({
@@ -65,6 +66,7 @@ export function init(hero) {
     });
 
     tl.to(film, { p: 1, duration: 1, ease: 'none', onUpdate: () => seq.seek(film.p) }, 0)
+      .fromTo(road, { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'none', immediateRender: false }, 0)
       // The scroll cue and the paper note leave first; the note lifts like it was peeled off.
       // fromTo with immediateRender off: the load-in owns the cue until the visitor scrolls.
       .fromTo(cue, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 12, duration: 0.08, immediateRender: false }, 0)
@@ -73,9 +75,13 @@ export function init(hero) {
       .to(title, { yPercent: -40, opacity: 0, duration: 0.14, ease: 'power2.in' }, 0.12)
       .to(foot, { y: -16, opacity: 0, duration: 0.12, ease: 'power2.in' }, 0.14)
       .fromTo(slab, { clipPath: 'inset(0% 0 0 0)' }, { clipPath: 'inset(100% 0 0 0)', duration: 0.16, ease: 'power3.inOut' }, 0.2)
-      // Mid-climb: one handwritten line over the footage.
-      .to(caption, { autoAlpha: 1, y: 0, duration: 0.1, ease: 'power2.out' }, 0.44)
-      .to(caption, { autoAlpha: 0, y: -18, duration: 0.08, ease: 'power2.in' }, 0.66)
+      ;
+    // Mid-climb: three short facts take turns over the footage.
+    captions.forEach((c, i) => {
+      const at = 0.38 + i * 0.13;
+      tl.to(c, { autoAlpha: 1, y: 0, duration: 0.05, ease: 'power2.out' }, at).to(c, { autoAlpha: 0, y: -18, duration: 0.04, ease: 'power2.in' }, at + 0.09);
+    });
+    tl
       // Hills wide: the title card comes back up from the bottom with the quote button.
       .to(slab, { clipPath: 'inset(0% 0 0 0)', duration: 0.14, ease: 'power3.out' }, 0.8)
       .to(title, { yPercent: 0, opacity: 1, duration: 0.12, ease: 'power2.out' }, 0.86)

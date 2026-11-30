@@ -3,35 +3,33 @@
   <div class="wrap">
     <div class="guide-grid">
       <figure class="print guide-portrait" data-guide-portrait>
-        <div class="ph" role="img" aria-label="Portrait of {{founder.name}}, founder and driver-guide" data-guide-img><span class="label">Photo to come</span></div>
+        <div class="ph" role="img" aria-label="{{t 'guide.portrait' name=founder.name}}" data-guide-img><span class="label">{{t 'common.photoToCome'}}</span></div>
         <figcaption>{{founder.name}}</figcaption>
       </figure>
 
       <div class="guide-copy">
-        <h2 id="guide-title">Meet your guide<span class="hand">{{founder.name}}, “Shen”</span></h2>
+        <h2 id="guide-title">{{t 'guide.title'}}<span class="hand">{{founder.name}}, “Shen”</span></h2>
         <p class="mt-6 max-w-prose text-body-lg">
-          {{firstName founder.name}} founded {{business.name}} in {{business.foundedYear}} and brings
-          {{founder.years}} years of guiding. The whole team are English-speaking driver-guides from Sri
-          Lanka, and one of them stays with your group for the whole trip.
+          {{t 'guide.body' first=(firstName founder.name) name=business.name year=business.foundedYear years=(tn 'guide.years' founder.years)}}
         </p>
         {{#if founder.quote}}
         <blockquote class="guide-letter ruled">
           <p class="hand" style="font-size: var(--text-hand-lg)">“{{founder.quote}}”</p>
-          <footer class="label mt-4">{{founder.name}}, founder</footer>
+          <footer class="label mt-4">{{t 'guide.founder' name=founder.name}}</footer>
         </blockquote>
         {{/if}}
       </div>
     </div>
 
-    <ul class="guide-cards" aria-label="The driver-guides">
+    <ul class="guide-cards" aria-label="{{t 'guide.cards'}}">
       {{#each guides}}
       <li class="guide-card" data-guide-card>
         <figure class="print">
-          <div class="ph" role="img" aria-label="Portrait of {{name}}"><span>{{initials name}}</span></div>
-          <figcaption>{{years}} years guiding</figcaption>
+          <div class="ph" role="img" aria-label="{{t 'guide.portraitN' name=name}}"><span>{{initials name}}</span></div>
+          <figcaption>{{tn 'guide.yearsGuiding' years}}</figcaption>
         </figure>
         <p class="font-display text-display-sm font-extrabold uppercase">{{name}}</p>
-        <p class="text-small text-ink-soft">{{role}}</p>
+        <p class="text-small text-ink-soft">{{tr role}}</p>
       </li>
       {{/each}}
     </ul>

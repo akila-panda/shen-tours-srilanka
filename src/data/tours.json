@@ -6,6 +6,37 @@
     "durationDays": 5,
     "bestMonths": "January to September",
     "destinations": [],
+    "tags": [
+      "culture"
+    ],
+    "startTime": null,
+    "hotelsIncluded": null,
+    "stops": [
+      "sigiriya",
+      "polonnaruwa"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Airport to Sigiriya"
+      },
+      {
+        "day": 2,
+        "title": "Sigiriya Rock and village safari"
+      },
+      {
+        "day": 3,
+        "title": "Polonnaruwa"
+      },
+      {
+        "day": 4,
+        "title": "Anuradhapura and Dambulla"
+      },
+      {
+        "day": 5,
+        "title": "Return to the airport"
+      }
+    ],
     "pricing": {
       "currency": "USD",
       "basis": "per_person",
@@ -20,7 +51,25 @@
       "alt": "Sigiriya rock fortress above the forest",
       "placeholder": "Sigiriya from the air",
       "key": "sigiriya"
-    }
+    },
+    "summary": "Sigiriya, Polonnaruwa, Anuradhapura and Dambulla in 5 days",
+    "intro": "A 5-day private tour of Sri Lanka's ancient capitals: climb Sigiriya, cycle around Polonnaruwa, see the sacred Bodhi tree in Anuradhapura and the painted caves of Dambulla. Airport pickup and drop-off included.",
+    "suits": "History lovers and first-time visitors. Expect early starts (Sigiriya is best climbed before 9am) and plenty of walking in the heat.",
+    "difficulty": "Moderate",
+    "group": {
+      "min": 1,
+      "max": 12
+    },
+    "highlights": [
+      "Sigiriya Rock Fortress (about 1,200 steps)",
+      "Polonnaruwa ancient city by bicycle or vehicle",
+      "Sri Maha Bodhi and the stupas of Anuradhapura",
+      "Dambulla Cave Temple",
+      "Village safari: bullock cart, lake canoe and a home-cooked lunch"
+    ],
+    "startPoint": "Colombo airport (CMB)",
+    "_source": "ceylonshentours.com/packages, read 2026-11-30",
+    "loop": "sig8"
   },
   {
     "slug": "hill-country",
@@ -29,6 +78,41 @@
     "durationDays": 6,
     "bestMonths": "January to April",
     "destinations": [],
+    "tags": [
+      "hills"
+    ],
+    "startTime": null,
+    "hotelsIncluded": null,
+    "stops": [
+      "kandy",
+      "ella"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Airport to Kandy"
+      },
+      {
+        "day": 2,
+        "title": "Peradeniya Gardens to Nuwara Eliya"
+      },
+      {
+        "day": 3,
+        "title": "Nuwara Eliya"
+      },
+      {
+        "day": 4,
+        "title": "Horton Plains and the train to Ella"
+      },
+      {
+        "day": 5,
+        "title": "Ella"
+      },
+      {
+        "day": 6,
+        "title": "Return to the airport"
+      }
+    ],
     "pricing": {
       "currency": "USD",
       "basis": "per_person",
@@ -43,7 +127,25 @@
       "alt": "Tea plantation on a misty hillside in the hill country",
       "placeholder": "Tea country, Nuwara Eliya",
       "key": "tea"
-    }
+    },
+    "summary": "Kandy, Nuwara Eliya, Horton Plains and Ella in 6 days",
+    "intro": "A 6-day private tour of Sri Lanka's tea country: Kandy's Temple of the Tooth, tea estates around Nuwara Eliya, the World's End walk at Horton Plains, and the train ride into Ella.",
+    "suits": "Walkers, photographers and anyone who wants cooler weather. Nights in Nuwara Eliya can drop to around 10°C, so bring a warm layer.",
+    "difficulty": "Easy",
+    "group": {
+      "min": 1,
+      "max": 12
+    },
+    "highlights": [
+      "Temple of the Sacred Tooth Relic, Kandy",
+      "Tea factory tour and tasting",
+      "Horton Plains and World's End (9 km loop walk)",
+      "Train journey into Ella",
+      "Nine Arch Bridge and Little Adam's Peak"
+    ],
+    "startPoint": "Colombo airport (CMB)",
+    "_source": "ceylonshentours.com/packages, read 2026-11-30",
+    "loop": "tea2"
   },
   {
     "slug": "south-coast",
@@ -52,6 +154,33 @@
     "durationDays": 4,
     "bestMonths": "November to April",
     "destinations": [],
+    "tags": [
+      "beach"
+    ],
+    "startTime": null,
+    "hotelsIncluded": null,
+    "stops": [
+      "galle",
+      "mirissa"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Airport to Galle"
+      },
+      {
+        "day": 2,
+        "title": "Unawatuna beach"
+      },
+      {
+        "day": 3,
+        "title": "Koggala and Mirissa"
+      },
+      {
+        "day": 4,
+        "title": "Return to the airport"
+      }
+    ],
     "pricing": {
       "currency": "USD",
       "basis": "per_person",
@@ -66,7 +195,25 @@
       "alt": "Stilt fishermen on Sri Lanka's south coast",
       "placeholder": "Stilt fishermen, south coast",
       "key": "stilt"
-    }
+    },
+    "summary": "Galle Fort, Unawatuna and Mirissa in 4 days",
+    "intro": "A 4-day private tour of the south coast: Galle Fort, Unawatuna beach, stilt fishermen at Koggala and optional whale watching from Mirissa (November to April).",
+    "suits": "Travellers who want a short, easy trip with beach time. Good as an add-on at the end of a longer tour.",
+    "difficulty": "Easy",
+    "group": {
+      "min": 1,
+      "max": 12
+    },
+    "highlights": [
+      "Galle Fort (UNESCO World Heritage Site)",
+      "Unawatuna beach and snorkelling",
+      "Stilt fishermen at Koggala",
+      "Whale watching from Mirissa (November to April)",
+      "Sunset on the Galle Fort ramparts"
+    ],
+    "startPoint": "Colombo airport (CMB)",
+    "_source": "ceylonshentours.com/packages, read 2026-11-30",
+    "loop": "galle2"
   },
   {
     "slug": "wildlife-safari",
@@ -75,6 +222,37 @@
     "durationDays": 5,
     "bestMonths": "February to July",
     "destinations": [],
+    "tags": [
+      "wildlife"
+    ],
+    "startTime": null,
+    "hotelsIncluded": null,
+    "stops": [
+      "udawalawe",
+      "yala"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Airport to Udawalawe"
+      },
+      {
+        "day": 2,
+        "title": "Udawalawe"
+      },
+      {
+        "day": 3,
+        "title": "Udawalawe to Yala"
+      },
+      {
+        "day": 4,
+        "title": "Yala National Park"
+      },
+      {
+        "day": 5,
+        "title": "Return to the airport"
+      }
+    ],
     "pricing": {
       "currency": "USD",
       "basis": "per_person",
@@ -89,7 +267,25 @@
       "alt": "A Sri Lankan elephant with her calf in Udawalawe National Park",
       "placeholder": "Mother and calf, Udawalawe",
       "key": "wmUdaCalf"
-    }
+    },
+    "summary": "Udawalawe and Yala national parks in 5 days",
+    "intro": "A 5-day private safari tour: elephants at Udawalawe and leopards, sloth bears and birdlife at Yala, with a stop at the Elephant Transit Home where orphaned calves are fed.",
+    "suits": "Wildlife and bird lovers, and families. Game drives are in open 4x4 jeeps and start at dawn.",
+    "difficulty": "Easy",
+    "group": {
+      "min": 1,
+      "max": 12
+    },
+    "highlights": [
+      "Jeep safaris in Yala National Park",
+      "Elephant herds at Udawalawe National Park",
+      "Elephant Transit Home feeding time",
+      "Leopard and sloth bear sightings (not guaranteed)",
+      "Over 200 bird species recorded in Yala"
+    ],
+    "startPoint": "Colombo airport (CMB)",
+    "_source": "ceylonshentours.com/packages, read 2026-11-30",
+    "loop": "el1"
   },
   {
     "slug": "complete-sri-lanka",
@@ -98,6 +294,64 @@
     "durationDays": 10,
     "bestMonths": "December to April",
     "destinations": [],
+    "tags": [
+      "culture",
+      "hills",
+      "wildlife",
+      "beach"
+    ],
+    "startTime": null,
+    "hotelsIncluded": null,
+    "stops": [
+      "sigiriya",
+      "polonnaruwa",
+      "kandy",
+      "ella",
+      "yala",
+      "galle"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival and Colombo"
+      },
+      {
+        "day": 2,
+        "title": "Colombo to Sigiriya"
+      },
+      {
+        "day": 3,
+        "title": "Sigiriya and Polonnaruwa"
+      },
+      {
+        "day": 4,
+        "title": "Kandy"
+      },
+      {
+        "day": 5,
+        "title": "Kandy to Nuwara Eliya"
+      },
+      {
+        "day": 6,
+        "title": "Train to Ella"
+      },
+      {
+        "day": 7,
+        "title": "Ella to Yala"
+      },
+      {
+        "day": 8,
+        "title": "Yala to Galle"
+      },
+      {
+        "day": 9,
+        "title": "South coast"
+      },
+      {
+        "day": 10,
+        "title": "Departure"
+      }
+    ],
     "pricing": {
       "currency": "USD",
       "basis": "per_person",
@@ -112,6 +366,25 @@
       "alt": "Blue train crossing the Nine Arch Bridge near Ella",
       "placeholder": "Nine Arch Bridge, Ella",
       "key": "nineArch"
-    }
+    },
+    "summary": "Culture, tea country, safari and beaches in 10 days",
+    "intro": "A 10-day private round trip covering Sri Lanka's main sights: Sigiriya, Polonnaruwa and Dambulla, Kandy, the tea country and Ella train, a Yala safari, Galle Fort and the south coast beaches.",
+    "suits": "First-time visitors who want to see the whole island in one trip. This was the first tour Shashen ran and it is still one of our most popular.",
+    "difficulty": "Moderate",
+    "group": {
+      "min": 4,
+      "max": 12
+    },
+    "highlights": [
+      "Sigiriya Rock and Polonnaruwa",
+      "Dambulla Cave Temple",
+      "Temple of the Tooth, Kandy",
+      "Hill country train to Ella",
+      "Yala National Park jeep safari",
+      "Galle Fort and the south coast"
+    ],
+    "startPoint": "Colombo airport (CMB)",
+    "_source": "ceylonshentours.com/packages, read 2026-11-30",
+    "loop": "nineArchPx"
   }
 ]

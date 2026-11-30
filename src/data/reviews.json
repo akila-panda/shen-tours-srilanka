@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "author": "Samantha Allen",
+    "country": null,
+    "date": null,
+    "rating": null,
+    "source": "tripadvisor",
+    "sourceUrl": "https://www.tripadvisor.co.uk/Attraction_Review-g293962-d33357940-Reviews-Ceylon_Shen_Tours-Colombo_Western_Province.html",
+    "short": "My mum and I did a 16 day tour with Shen around Sri Lanka and he made our trip so memorable. … As two female tourists we always felt extremely safe with Shen.",
+    "text": null,
+    "_source": "Quoted on ceylonshentours.com (read 2026-11-30); \"short\" is an excerpt with cuts marked …"
+  },
+  {
+    "author": "Trish",
+    "country": null,
+    "date": null,
+    "rating": null,
+    "source": "tripadvisor",
+    "sourceUrl": "https://www.tripadvisor.co.uk/Attraction_Review-g293962-d33357940-Reviews-Ceylon_Shen_Tours-Colombo_Western_Province.html",
+    "short": "We hired Shashen for 15 days. He was fantastic. … He allowed us to change our days itinerary when we wanted to. … I would definitely use him again if given the chance to return.",
+    "text": null,
+    "_source": "Quoted on ceylonshentours.com (read 2026-11-30); \"short\" is an excerpt with cuts marked …"
+  }
+]

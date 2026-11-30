@@ -1,0 +1,51 @@
+<!-- Trip slip: one shared list for the whole page (doc 11, R3.5). Needs JS; without it the header link opens WhatsApp. -->
+<div class="trip" data-section="trip">
+  <script type="application/json" data-i18n>{{{i18nJs}}}</script>
+  <script type="application/json" data-trip-config>{"whatsapp":"{{digits business.whatsapp}}","currency":"{{business.currency}}"}</script>
+
+  <button type="button" class="trip-tab" data-trip-open data-trip-tab hidden aria-haspopup="dialog">
+    <span>{{t 'trip.tab'}}</span>
+    <span class="trip-tab-count" data-trip-count aria-hidden="true">0</span>
+    <span class="trip-tab-from" data-trip-from aria-hidden="true"></span>
+  </button>
+  <p class="sr-only" role="status" aria-live="polite" data-trip-status></p>
+
+  <dialog class="trip-slip" aria-labelledby="trip-title" data-trip-dialog data-lenis-prevent>
+    <div class="trip-sheet">
+      <div class="trip-head">
+        <h2 id="trip-title">{{t 'trip.tab'}}</h2>
+        <button type="button" class="menu-btn" data-trip-close>
+          <span class="menu-icon is-close" aria-hidden="true"><i></i><i></i></span>
+          {{t 'header.close'}}
+        </button>
+      </div>
+      <p class="hand trip-note">{{t 'trip.note'}}</p>
+
+      <div data-trip-empty>
+        <ol class="trip-steps">
+          <li><span><b>{{t 'trip.s1.h'}}</b>{{t 'trip.s1.p'}}</span></li>
+          <li><span><b>{{t 'trip.s2.h'}}</b>{{t 'trip.s2.p'}}</span></li>
+          <li><span><b>{{t 'trip.s3.h'}}</b>{{t 'trip.s3.p'}}</span></li>
+        </ol>
+        <p class="trip-empty">{{t 'trip.empty'}}</p>
+        {{#if quoteUrl}}<a class="btn-ticket" href="{{quoteUrl}}" data-trip-ask>{{t 'trip.ask'}}</a>{{/if}}
+      </div>
+
+      <div data-trip-filled hidden>
+        <ol class="trip-items" data-trip-items></ol>
+        <p class="trip-total" data-trip-total hidden></p>
+
+        <form class="trip-form" data-trip-form novalidate>
+          <label class="trip-field"><span class="label">{{t 'trip.date'}}</span><input type="date" name="date" autocomplete="off" /></label>
+          <label class="trip-field"><span class="label">{{t 'trip.people'}}</span><input type="number" name="people" min="1" max="50" inputmode="numeric" value="1" /></label>
+          <label class="trip-field trip-field-wide"><span class="label">{{t 'trip.hotel'}}</span><input type="text" name="hotel" maxlength="100" autocomplete="off" /></label>
+          <label class="trip-field"><span class="label">{{t 'trip.flight'}}</span><input type="text" name="flight" maxlength="20" autocomplete="off" /></label>
+          <label class="trip-field"><span class="label">{{t 'trip.name'}}</span><input type="text" name="name" maxlength="60" autocomplete="name" /></label>
+        </form>
+
+        <a class="btn-ticket trip-send" href="#" rel="noopener" data-trip-send>{{t 'trip.send'}}</a>
+        <button type="button" class="trip-clear" data-trip-clear>{{t 'trip.clear'}}</button>
+      </div>
+    </div>
+  </dialog>
+</div>

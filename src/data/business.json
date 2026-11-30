@@ -20,8 +20,26 @@
   },
   "geo": null,
   "hours": [
-    { "days": "Monday to Friday", "schema": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00" },
-    { "days": "Saturday", "schema": ["Saturday"], "opens": "09:00", "closes": "16:00" }
+    {
+      "days": "Monday to Friday",
+      "schema": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "days": "Saturday",
+      "schema": [
+        "Saturday"
+      ],
+      "opens": "09:00",
+      "closes": "16:00"
+    }
   ],
   "closed": "Sunday",
   "stats": {
@@ -48,10 +66,32 @@
     "Personal expenses and tips"
   ],
   "socials": {
-    "facebook": null,
+    "facebook": "https://facebook.com/profile.php?id=61557005558549",
     "instagram": "https://www.instagram.com/shashen_banuka/",
     "tiktok": "https://www.tiktok.com/@shashenbanuka",
-    "tripadvisor": null
+    "tripadvisor": "https://www.tripadvisor.co.uk/Attraction_Review-g293962-d33357940-Reviews-Ceylon_Shen_Tours-Colombo_Western_Province.html"
   },
-  "rating": null
+  "vehicles": {
+    "car": {
+      "min": 1,
+      "max": 3
+    },
+    "van": {
+      "min": 4,
+      "max": 12
+    }
+  },
+  "booking": {
+    "mode": "whatsapp",
+    "depositPercent": null,
+    "balanceDueDaysBefore": null,
+    "cancellation": null,
+    "replyTime": "within 2–3 hours"
+  },
+  "rating": null,
+  "groupSize": {
+    "min": 1,
+    "max": 12
+  },
+  "cityTransfersFrom": 1500
 }

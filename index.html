@@ -1,61 +1,14 @@
 <!doctype html>
-<html lang="en-GB" class="has-hero">
+<html lang="{{htmlLang}}" class="has-hero">
   <head>
     {{> head-seo}}
     <script type="module" src="/src/js/main.js"></script>
   </head>
   <body>
     {{> header}}
+    {{> trip-slip}}
     <main id="main">
-      <!-- 2. Hero (Moment 1 "the road" replaces the photo with a scroll sequence in R3) -->
-      <section class="hero" data-section="hero" aria-labelledby="hero-title">
-        <div class="hero-photo" data-hero-photo>
-          <div class="hero-frame" data-hero-frame>
-            <picture>
-              <source media="(max-width: 767.98px)" srcset="/media/road/poster-m.webp" width="540" height="960" />
-              <img src="/media/road/poster-d.webp" alt="A white car on a hill road through tea and forest in Sri Lanka's hill country" width="1280" height="720" fetchpriority="high" />
-            </picture>
-            <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
-          </div>
-        </div>
-        <p class="hero-cue hand" data-hero-cue aria-hidden="true">
-          keep scrolling, the road climbs
-          <svg viewBox="0 0 24 40"><path d="M12 3 C 9 14, 15 24, 12 36 M12 36 L 6 29 M12 36 L 18 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
-        </p>
-        <p class="hero-caption hand" data-hero-caption aria-hidden="true"><span>your own car, wherever you want to go</span></p>
-        <p class="note hero-note" data-hero-note>
-          We meet you at arrivals. The road starts there.
-          <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M74 4 C 60 30, 40 44, 8 50 M8 50 L 22 40 M8 50 L 20 58" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
-        </p>
-        <div class="hero-slab">
-          <div class="wrap">
-            <h1 id="hero-title" class="hero-title" data-hero-title><span>Private Sri Lanka tours</span><span>with a local driver-guide</span></h1>
-            <div class="hero-foot">
-              <p>Your own car or van and an English-speaking driver-guide, from the airport to wherever you want to go. From {{money business.fromPricePerPersonPerDay business.currency}} per person per day.</p>
-              <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-                {{#if quoteUrl}}<a href="{{quoteUrl}}" class="btn-ticket">Get a free quote →</a>{{/if}}
-                <a href="#tours" class="link-hand">or see the five routes</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {{> home-reasons}}
-      {{> home-route}}
-
-      {{> home-tours}}
-      {{> home-safari}}
-      {{> home-where}}
-
-      {{> home-guide}}
-      {{> home-numbers}}
-      {{> home-offers}}
-      {{> home-journal}}
-
-      {{> home-how}}
-      {{> home-basics}}
-      {{> home-faq}}
+{{> home-page}}
     </main>
     {{> footer}}
   </body>

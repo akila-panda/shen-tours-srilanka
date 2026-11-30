@@ -3,6 +3,7 @@
 //
 //   const seq = createFrameSequence(canvas, { base: '/media/road/d/', count: 120 });
 //   seq.seek(0.4);        // from a ScrollTrigger onUpdate
+//   createFrameSequence(canvas, { base, count, lazy: sectionEl }) // start loading only when near the viewport
 //   seq.destroy();        // from the gsap.matchMedia cleanup
 //
 // Loading is coarse-to-fine: every 16th frame first, then every 8th, 4th, 2nd and the rest, so the
@@ -13,7 +14,7 @@
 const PASSES = [16, 8, 4, 2, 1];
 const PARALLEL = 6;
 
-export function createFrameSequence(canvas, { base, count, ext = 'webp', onFirstFrame } = {}) {
+export function createFrameSequence(canvas, { base, count, ext = 'webp', onFirstFrame, lazy = null } = {}) {
   const ctx = canvas.getContext('2d', { alpha: false });
   const frames = new Array(count);
   const url = (i) => `${base}${String(i + 1).padStart(4, '0')}.${ext}`;
@@ -60,7 +61,20 @@ export function createFrameSequence(canvas, { base, count, ext = 'webp', onFirst
   const worker = async () => {
     while (!dead && queue.length) await loadOne(queue.shift());
   };
-  for (let w = 0; w < PARALLEL; w++) worker();
+  // `lazy: element` waits until that element is within 1.5 screens of the viewport, so sections
+  // far down the page don't compete with the hero for bandwidth on first load.
+  let io = null;
+  const begin = () => {
+    io?.disconnect();
+    io = null;
+    for (let w = 0; w < PARALLEL; w++) worker();
+  };
+  if (lazy && 'IntersectionObserver' in window) {
+    io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && begin(), { rootMargin: '150% 0px' });
+    io.observe(lazy);
+  } else {
+    begin();
+  }
 
   const nearest = (i) => {
     if (frames[i]) return i;
@@ -118,6 +132,7 @@ export function createFrameSequence(canvas, { base, count, ext = 'webp', onFirst
     },
     destroy() {
       dead = true;
+      io?.disconnect();
       queue.length = 0;
       cancelAnimationFrame(raf);
       ro.disconnect();

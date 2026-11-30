@@ -1,0 +1,20 @@
+<!-- When to go (R5): pick a month, see where the weather is good. Without JS: the plain month list. -->
+<section id="season" class="season ruled" data-section="season" aria-labelledby="season-title">
+  <div class="wrap season-grid">
+    <header class="season-head">
+      <h2 id="season-title">{{t 'season.title'}}</h2>
+      <p class="hand">{{t 'season.hand'}}</p>
+      <p class="season-lede">{{t 'season.lede'}}</p>
+    </header>
+    <div class="season-body" data-season-body>
+      <ol class="season-list" data-season-list>
+        {{#each seasons}}
+        <li data-month="{{n}}" data-short="{{short}}" data-x="{{x}}" data-y="{{y}}">
+          <strong>{{long}}</strong>
+          <span>{{#if regions.length}}{{regions}}{{else}}{{t 'season.none'}}{{#if askUrl}} <a class="link-hand" href="{{askUrl}}">{{t 'season.ask'}}</a>{{/if}}{{/if}}</span>
+        </li>
+        {{/each}}
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+<!-- Booking box (hero, desktop): three short forms that each open one filled-in WhatsApp message. -->
+<form class="bbox" data-enquiry data-enquiry-box data-hints="{{bboxHints}}" action="https://wa.me/{{digits business.whatsapp}}" method="get" target="_blank" aria-labelledby="bbox-title">
+  <p id="bbox-title" class="sr-only">{{t 'bbox.title'}}</p>
+  <div class="seg" role="tablist" aria-label="{{t 'bbox.title'}}">
+    <button type="button" role="tab" aria-selected="true" aria-controls="bbox-airport" id="bbox-t-airport" data-tab="airport">{{t 'bbox.airport'}}</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="bbox-tour" id="bbox-t-tour" data-tab="tour" tabindex="-1">{{t 'bbox.tour'}}</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="bbox-day" id="bbox-t-day" data-tab="day" tabindex="-1">{{t 'bbox.day'}}</button>
+  </div>
+
+  <div class="bbox-panel" role="tabpanel" id="bbox-airport" aria-labelledby="bbox-t-airport" data-panel="airport">
+    <label class="field"><span>{{t 'form.direction'}}</span>
+      <select name="direction"><option value="arrival">{{t 'form.arrival'}}</option><option value="departure">{{t 'form.departure'}}</option></select>
+    </label>
+    <label class="field"><span>{{t 'form.hotel'}}</span><input name="place" type="text" autocomplete="off" placeholder="{{t 'form.hotelPh'}}" /></label>
+    <label class="field"><span>{{t 'form.date'}}</span><input name="date" type="date" /></label>
+    <label class="field"><span>{{t 'form.people'}}</span><select name="people">{{#each peopleOptions}}<option{{#if (eq this 2)}} selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+  </div>
+  <div class="bbox-panel" role="tabpanel" id="bbox-tour" aria-labelledby="bbox-t-tour" data-panel="tour" hidden>
+    <label class="field bbox-wide"><span>{{t 'form.tour'}}</span>
+      <select name="tour">{{#each tours}}<option value="{{title}}">{{tr title}} · {{tn 'tours.days' durationDays}}</option>{{/each}}<option value="tailor-made">{{t 'form.tailor'}}</option></select>
+    </label>
+    <label class="field"><span>{{t 'form.start'}}</span><input name="date" type="date" /></label>
+    <label class="field"><span>{{t 'form.people'}}</span><select name="people">{{#each peopleOptions}}<option{{#if (eq this 2)}} selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+  </div>
+  <div class="bbox-panel" role="tabpanel" id="bbox-day" aria-labelledby="bbox-t-day" data-panel="day" hidden>
+    <label class="field bbox-wide"><span>{{t 'form.where'}}</span>
+      <select name="place">{{#each dayPlaces}}<option value="{{this}}">{{tr this}}</option>{{/each}}<option value="">{{t 'form.elsewhere'}}</option></select>
+    </label>
+    <label class="field"><span>{{t 'form.date'}}</span><input name="date" type="date" /></label>
+    <label class="field"><span>{{t 'form.people'}}</span><select name="people">{{#each peopleOptions}}<option{{#if (eq this 2)}} selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+  </div>
+
+  <div class="bbox-foot">
+    <p class="bbox-hint" data-enquiry-hint>{{t 'bbox.hintAirport' price=(money business.transfersFrom business.currency)}}</p>
+    <button type="submit" class="btn-solid is-laterite">{{t 'form.send'}}</button>
+  </div>
+</form>

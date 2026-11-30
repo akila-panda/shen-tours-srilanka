@@ -1,0 +1,54 @@
+<!-- Destinations: replaces "Where to go" and "Pages from the road". The timetable design (tickets
+     on the left, a sticky photo print on the right), now for places: area tabs, best months, days to
+     stay, and the tours that go there. -->
+<section id="destinations" class="tours dest on-dark" data-section="dest" aria-labelledby="dest-title">
+  <div class="wrap">
+    <div class="tours-head">
+      <h2 id="dest-title">{{t 'dest.h2a'}}<br />{{t 'dest.h2b'}}</h2>
+      <p class="hand">{{t 'dest.lead'}}</p>
+    </div>
+
+    <div class="tour-filters" data-dest-filters role="group" aria-label="{{t 'dest.filter'}}">
+      {{#each destAreas}}<button type="button" class="tag" data-dest-filter="{{key}}" aria-pressed="{{#if (eq key 'all')}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}
+    </div>
+
+    <div class="tours-grid">
+      <ol class="tours-list" data-dest-list>
+        {{#each destinations}}
+        <li class="tour-item{{#if @first}} is-active{{/if}}" data-dest-item data-area="{{area}}">
+          <article class="ticket">
+            <span class="t-top"><span>{{tr region}}</span><span>{{t 'tours.no' n=index}}</span></span>
+            <span class="t-route"><h3>{{tr name}}</h3>{{#if tagline}}<small>{{tr tagline}}</small>{{/if}}</span>
+            <span class="t-foot"><span>{{#if days}}{{t 'dest.stay' days=(tr days)}}{{/if}}{{#if bestText}}{{#if days}}<br />{{/if}}{{t 'dest.best' months=bestText}}{{/if}}</span><span class="t-fare">{{#if tourCount}}{{tourLabel}}{{/if}}</span></span>
+            <div class="t-stub">
+              {{#if text}}<p class="t-fact">{{tr text}}</p>{{/if}}
+              {{#if sights.length}}<p class="t-fact">{{t 'dest.sights'}} {{#each sights}}{{#unless @first}} · {{/unless}}{{tr this}}{{/each}}</p>{{/if}}
+              <div class="t-actions">
+                {{#if tourCount}}<a class="trip-add" href="#tours" data-dest-tours="{{slug}}" data-label="{{tr name}}">{{t 'dest.seeTours' n=tourCount}}</a>{{/if}}
+                {{#if askUrl}}<a class="t-link" href="{{askUrl}}">{{t 'dest.ask'}}</a>{{/if}}
+              </div>
+            </div>
+          </article>
+          <figure class="print tour-photo-inline" style="--r: 1deg">
+            {{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="92vw" alt="{{alt}}" loading="lazy" width="1280" height="853" />{{/with}}
+            <figcaption>{{tr name}}</figcaption>
+          </figure>
+        </li>
+        {{/each}}
+      </ol>
+
+      <div class="tours-panel" aria-hidden="true">
+        <div class="tours-frame">
+          {{#each destinations}}
+          <figure class="print tours-photo{{#if @first}} is-active{{/if}}" style="--r: {{#if (odd @index)}}2deg{{else}}-2deg{{/if}}" data-dest-photo>
+            {{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="40vw" alt="" loading="lazy" width="1280" height="853" />{{/with}}
+            {{#if loop}}<video class="loop" muted loop playsinline preload="none" poster="/media/loops/{{loop}}.webp" data-loop="panel" aria-hidden="true"><source src="/media/loops/{{loop}}.mp4" type="video/mp4" /></video>{{/if}}
+            <figcaption>{{tr name}}{{#if tagline}} · {{tr tagline}}{{/if}}</figcaption>
+            {{#if bestText}}<span class="stamp">{{t 'dest.stamp' months=bestText}}</span>{{/if}}
+          </figure>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

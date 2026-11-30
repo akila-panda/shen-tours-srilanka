@@ -1,0 +1,150 @@
+{
+  "_note": "Prices in minor units (cents), per vehicle. null renders as 'Ask for a price'. Routes are placeholders until the owner confirms them; confirmed:false rows are not shown as bookable prices.",
+  "currency": "USD",
+  "extras": {
+    "meetAndGreet": true,
+    "flightTracking": true,
+    "freeWaiting": true,
+    "tolls": null,
+    "childSeats": null
+  },
+  "routes": [
+    {
+      "slug": "cmb-sigiriya",
+      "from": "Colombo airport (CMB)",
+      "to": "Sigiriya",
+      "destination": "sigiriya",
+      "driveTime": "≈ 4 h",
+      "prices": {
+        "car": null,
+        "van": null
+      },
+      "confirmed": false
+    },
+    {
+      "slug": "cmb-polonnaruwa",
+      "from": "Colombo airport (CMB)",
+      "to": "Polonnaruwa",
+      "destination": "polonnaruwa",
+      "driveTime": null,
+      "prices": {
+        "car": null,
+        "van": null
+      },
+      "confirmed": false
+    },
+    {
+      "slug": "cmb-minneriya",
+      "from": "Colombo airport (CMB)",
+      "to": "Minneriya",
+      "destination": "minneriya",
+      "driveTime": null,
+      "prices": {
+        "car": null,
+        "van": null
+      },
+      "confirmed": false
+    },
+    {
+      "slug": "cmb-kandy",
+      "from": "Colombo airport (CMB)",
+      "to": "Kandy",
+      "destination": "kandy",
+      "driveTime": null,
+      "prices": {
+        "car": null,
+        "van": null
+      },
+      "confirmed": false
+    },
+    {
+      "slug": "cmb-udawalawe",
+      "from": "Colombo airport (CMB)",
+      "to": "Udawalawe",
+      "destination": "udawalawe",
+      "driveTime": null,
+      "prices": {
+        "car": null,
+        "van": null
+      },
+      "confirmed": false
+    },
+    {
+      "slug": "cmb-yala",
+      "from": "Colombo airport (CMB)",
+      "to": "Yala",
+      "destination": "yala",
+      "driveTime": null,
+      "prices": {
+        "car": null,
+        "van": null
+      },
+      "confirmed": false
+    },
+    {
+      "slug": "cmb-galle",
+      "from": "Colombo airport (CMB)",
+      "to": "Galle",
+      "destination": "galle",
+      "driveTime": null,
+      "prices": {
+        "car": null,
+        "van": null
+      },
+      "confirmed": false
+    }
+  ],
+  "_source": "Services, features and vehicles: ceylonshentours.com/transport, read 2026-11-30. Route prices and times still need the owner.",
+  "services": [
+    {
+      "slug": "airport",
+      "title": "Airport transfer",
+      "text": "Pickup at Bandaranaike International Airport (CMB) to anywhere on the island, or back to the airport.",
+      "from": 2500,
+      "basis": "per_transfer",
+      "people": "1–8"
+    },
+    {
+      "slug": "day",
+      "title": "Car and driver for the day",
+      "text": "Colombo, Galle, Kandy, Sigiriya or wherever you want to go.",
+      "from": 4500,
+      "basis": "per_day",
+      "people": "1–15"
+    },
+    {
+      "slug": "city",
+      "title": "Town to town",
+      "text": "Point-to-point rides between towns, for example Kandy to Ella or Galle to Colombo.",
+      "from": 1500,
+      "basis": "per_transfer",
+      "people": "1–6"
+    }
+  ],
+  "vehicles": [
+    {
+      "name": "Toyota Prius",
+      "kind": "Sedan",
+      "seats": 4,
+      "bags": "4–5"
+    },
+    {
+      "name": "Toyota Axio",
+      "kind": "Sedan",
+      "seats": 4,
+      "bags": "3–4"
+    },
+    {
+      "name": "Honda Shuttle",
+      "kind": "Hatchback",
+      "seats": 4,
+      "bags": "2–3"
+    },
+    {
+      "name": "Toyota KDH",
+      "kind": "Van",
+      "seats": 8,
+      "bags": "6–8"
+    }
+  ]
+}

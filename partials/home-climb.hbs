@@ -1,0 +1,83 @@
+<!-- 3. Sigiriya, the way up (Moment 2). The film is unchanged; the overlays are the v2 cards (H7).
+     Plain content without JS: photo, then the cards and the stops in normal flow. -->
+<section id="sigiriya" class="climb" data-section="climb" aria-labelledby="climb-title">
+  <div class="climb-stage" data-climb-stage>
+    <div class="climb-frame" data-climb-frame>
+      <div class="climb-pan" data-climb-pan>
+        <img class="climb-photo" src="{{photos.sigiriya.src}}" srcset="{{photos.sigiriya.srcset}}" sizes="100vw" alt="{{tr photos.sigiriya.alt}}" width="1280" height="853" loading="lazy" />
+        <canvas class="climb-canvas" data-climb-canvas aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="wrap climb-inner">
+      <header class="climb-head">
+        <p class="climb-kicker"><span>{{t 'climb.kicker'}}</span><span class="climb-progress" aria-hidden="true"><b data-climb-count>01</b> / 06 <i><i data-climb-rail></i></i></span></p>
+        <h2 id="climb-title" class="climb-title" data-climb-title>{{t 'climb.title'}}</h2>
+        <p class="climb-lede">{{t 'climb.lede'}}</p>
+      </header>
+      <div class="climb-chapters">
+        <div class="climb-chapter" data-chapter>
+          <p class="climb-cap hand">{{t 'climb.c1'}}</p>
+          <div class="fcard">
+            <span class="fcard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 15h18M5 15l2-6h10l2 6v4H5zM8 19v1.5M16 19v1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg></span>
+            <h3>{{t 'reasons.r1h'}}</h3>
+            <p>{{t 'reasons.r1p'}}</p>
+          </div>
+        </div>
+        <div class="climb-chapter" data-chapter>
+          <p class="climb-cap hand">{{t 'climb.c2'}}</p>
+          <ul class="climb-facts">
+            {{#if sigiriyaDrive}}<li class="pill">{{t 'climb.drive' time=sigiriyaDrive}}</li>{{/if}}
+            <li class="pill">{{t 'climb.f1'}}</li>
+            <li class="pill">{{t 'climb.f2'}}</li>
+          </ul>
+          <p class="climb-look hand" aria-hidden="true">{{t 'climb.look'}}</p>
+        </div>
+        <div class="climb-chapter" data-chapter>
+          <p class="climb-cap hand">{{t 'climb.c3'}}</p>
+          <ol class="climb-stops" data-climb-stops>
+            {{#each climbStops}}
+            <li class="stopcard" data-stop>
+              {{#with (photo @root.photos key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="14rem" alt="{{alt}}" loading="lazy" width="640" height="427" />{{else}}<span class="stopcard-ph" aria-hidden="true">{{n}}</span>{{/with}}
+              <span class="stopcard-text"><b>{{n}}</b>{{t label}}</span>
+            </li>
+            {{/each}}
+          </ol>
+        </div>
+        <div class="climb-chapter" data-chapter>
+          <p class="climb-cap hand">{{t 'climb.c4'}}</p>
+          <div class="fcard">
+            <span class="fcard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" fill="none" stroke="currentColor" stroke-width="1.7" /></svg></span>
+            <h3>{{t 'reasons.r2h'}}</h3>
+            <p>{{tn 'reasons.r2p' business.stats.guides y=guideYearsMin}}</p>
+          </div>
+        </div>
+        <div class="climb-chapter" data-chapter>
+          <p class="climb-cap hand">{{t 'climb.c5'}}</p>
+          <div class="fcard">
+            <span class="fcard-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM8 12h.01M16 12h.01M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" fill="none" stroke="currentColor" stroke-width="1.7" /></svg></span>
+            <h3>{{t 'reasons.r3h'}}</h3>
+            <p>{{t 'reasons.r3p' price=(money business.fromPricePerPersonPerDay business.currency)}}</p>
+          </div>
+        </div>
+        <div class="climb-chapter" data-chapter>
+          <p class="climb-cap hand">{{t 'climb.c6'}}</p>
+          <p class="climb-look hand" aria-hidden="true">{{t 'climb.look'}}</p>
+          {{#with climbTour}}
+          <article class="minicard">
+            {{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="8rem" alt="" loading="lazy" width="640" height="427" />{{/with}}
+            <div>
+              <p class="minicard-meta">{{tn 'tours.days' durationDays}} · {{t 'tours2.from'}} <b>{{money pricing.from pricing.currency}}</b> {{t 'tours2.pp'}}</p>
+              <h3>{{tr title}}</h3>
+              <div class="minicard-actions">
+                <a class="btn-solid is-laterite" href="{{itineraryUrl}}" data-qv-open="{{slug}}" aria-haspopup="dialog">{{t 'tours.itinerary'}}</a>
+                <a class="btn-line" href="#tours" data-nav-filter="culture">{{t 'climb.tours'}}</a>
+              </div>
+            </div>
+          </article>
+          {{/with}}
+        </div>
+      </div>
+    </div>
+    <div class="climb-wipe" data-climb-wipe aria-hidden="true"></div>
+  </div>
+</section>

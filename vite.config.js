@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import handlebars from 'vite-plugin-handlebars';
@@ -16,22 +16,26 @@ const pages = {
     path: '/',
     index: true,
   },
+  // Polish version (doc 11, Polish phases): indexable since P3. hreflang pairs and canonicals need
+  // business.domain (null until the owner confirms it).
+  '/pl/index.html': {
+    title: 'Sri Lanka: wycieczki z kierowcą-przewodnikiem | Shen Tours',
+    description:
+      'Wycieczka na Sri Lankę z lokalnym kierowcą-przewodnikiem. Prywatne wakacje, odbiór z lotniska, jasne ceny od 65 USD za osobę za dzień. Zaplanuj trasę.',
+    path: '/pl/',
+    index: true,
+    lang: 'pl',
+  },
   // Design-direction explorations (internal, not indexed).
   '/directions/index.html': { title: 'Design directions | Shen Tours', description: 'Internal design review.', path: '/directions/', index: false },
   '/directions/road-book.html': { title: 'A. The Road Book | Shen Tours', description: 'Internal design review.', path: '/directions/road-book.html', index: false },
   '/directions/window-seat.html': { title: 'B. Window Seat | Shen Tours', description: 'Internal design review.', path: '/directions/window-seat.html', index: false },
   '/directions/painted-roads.html': { title: 'C. Painted Roads | Shen Tours', description: 'Internal design review.', path: '/directions/painted-roads.html', index: false },
-  '/style-tile.html': {
-    title: 'Style tile | Shen Tours Sri Lanka',
-    description: 'Internal design review page.',
-    path: '/style-tile.html',
-    index: false,
-  },
 };
 
 // TravelAgency (+ WebSite once the domain is known). Only confirmed facts: null fields are left
 // out, and there is no AggregateRating until real review counts are supplied (doc 07).
-function jsonLd(business, tours = [], faqs = []) {
+function jsonLd(business, tours = [], faqs = [], lang = 'en', tk = (k) => k, D = (x) => x, tkn = (k) => k) {
   const url = business.domain ? `https://${business.domain}/` : undefined;
   const sameAs = Object.values(business.socials ?? {}).filter(Boolean);
   const agency = {
@@ -64,20 +68,21 @@ function jsonLd(business, tours = [], faqs = []) {
   if (tours.length) {
     graph.push({
       '@type': 'ItemList',
-      name: 'Sri Lanka tour packages',
+      name: tk('ld.list'),
+      inLanguage: lang,
       itemListElement: tours.map((t, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         item: {
           '@type': 'TouristTrip',
-          name: `${t.title} tour`,
-          description: `${t.durationDays} days, ${t.durationDays - 1} nights. Private vehicle and driver-guide; hotels separate. Best ${t.bestMonths}.`,
+          name: tk('ld.tourName', { title: D(t.title) }),
+          description: tk('ld.tourDesc', { days: tkn('tours.days', t.durationDays), nights: tkn('tours.nights', t.durationDays - 1), months: D(t.bestMonths) }),
           provider: { '@type': 'TravelAgency', name: business.name },
           offers: {
             '@type': 'Offer',
             price: (t.pricing.from / 100).toFixed(2),
             priceCurrency: t.pricing.currency,
-            description: 'From, per person',
+            description: tk('ld.offer'),
           },
         },
       })),
@@ -86,6 +91,7 @@ function jsonLd(business, tours = [], faqs = []) {
   if (faqs.length) {
     graph.push({
       '@type': 'FAQPage',
+      inLanguage: lang,
       mainEntity: faqs.map((f) => ({
         '@type': 'Question',
         name: f.q,
@@ -151,19 +157,68 @@ const PHOTOS = {
   minneriya: { src: U('1619183318129-cd95bc882275'), alt: 'Two elephants on the grassland at Minneriya' },
   udawalawe: { src: U('1674556275189-e78fd6223e6d'), alt: 'A herd of elephants crossing green grassland at Udawalawe' },
   yala: { src: U('1661768508643-e260f6f8e06c'), alt: 'A leopard walking along a dirt track in Yala' },
-  wmLeopard: { src: W('b/bc/A_watchful_leopard.jpg'), alt: 'A leopard watching from the road in Yala National Park', credit: 'Wikimedia Commons, CC BY-SA 4.0' },
-  wmGathering: { src: W('3/39/Minneriya_National_Park,_elephants_gathering.jpg'), alt: 'Elephants gathering on the grassland at Minneriya National Park', credit: 'Wikimedia Commons, CC BY-SA 4.0' },
-  wmUdaCalf: { src: W('b/be/Sri_Lankan_elephant_with_young%2C_Udawalawe_NP.jpg'), alt: 'A Sri Lankan elephant with her calf beside a waterhole in Udawalawe National Park', credit: 'Wikimedia Commons, CC BY-SA 4.0' },
-  wmUdaCalfLarge: { src: W('b/be/Sri_Lankan_elephant_with_young%2C_Udawalawe_NP.jpg', 1920), alt: 'A Sri Lankan elephant with her calf beside a waterhole in Udawalawe National Park', credit: 'Wikimedia Commons, CC BY-SA 4.0' },
-  wmUdaElephant: { src: W('7/77/Asian_Elephant_in_Udawalawe_National_Park%2C_Sri_Lanka.jpg'), alt: 'An elephant in the grass at Udawalawe National Park', credit: 'Wikimedia Commons, CC BY-SA 4.0' },
-  wmGalVihara: { src: W('6/68/LK-polonnaruwa-gal-vihara-01.jpg'), alt: 'The rock-cut Buddha figures of Gal Vihara, Polonnaruwa', credit: 'Wikimedia Commons, CC BY-SA 3.0' },
+  wmLeopard: { src: W('b/bc/A_watchful_leopard.jpg'), alt: 'A leopard watching from the road in Yala National Park', credit: 'Sachin Kaveesha Fernando, Wikimedia Commons, CC BY-SA 4.0' },
+  wmGathering: { src: W('3/39/Minneriya_National_Park,_elephants_gathering.jpg'), alt: 'Elephants gathering on the grassland at Minneriya National Park', credit: 'Walter Gehr, Wikimedia Commons, CC BY-SA 4.0' },
+  wmUdaCalf: { src: W('b/be/Sri_Lankan_elephant_with_young%2C_Udawalawe_NP.jpg'), alt: 'A Sri Lankan elephant with her calf beside a waterhole in Udawalawe National Park', credit: 'M.S Dulan De Silva, Wikimedia Commons, CC BY-SA 4.0' },
+  wmUdaCalfLarge: { src: W('b/be/Sri_Lankan_elephant_with_young%2C_Udawalawe_NP.jpg', 1920), alt: 'A Sri Lankan elephant with her calf beside a waterhole in Udawalawe National Park', credit: 'M.S Dulan De Silva, Wikimedia Commons, CC BY-SA 4.0' },
+  wmUdaElephant: { src: W('7/77/Asian_Elephant_in_Udawalawe_National_Park%2C_Sri_Lanka.jpg'), alt: 'An elephant in the grass at Udawalawe National Park', credit: 'Prasadtharanga, Wikimedia Commons, CC BY-SA 4.0' },
+  wmGalVihara: { src: W('6/68/LK-polonnaruwa-gal-vihara-01.jpg'), alt: 'The rock-cut Buddha figures of Gal Vihara, Polonnaruwa', credit: 'Balou46, Wikimedia Commons, CC BY-SA 3.0' },
   wmGalle: { src: W('5/54/SL_Galle_Fort_asv2020-01_img24.jpg'), alt: 'Galle lighthouse inside the old Dutch fort', credit: 'A.Savin, Wikimedia Commons, FAL' },
   wmTooth: { src: W('f/f3/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg'), alt: 'The Temple of the Sacred Tooth Relic in Kandy', credit: 'A.Savin, Wikimedia Commons, FAL' },
   udaHerd: { src: U('1674556275189-e78fd6223e6d'), alt: 'A herd of elephants crossing the green grassland at Udawalawe' },
   udaGrazing: { src: U('1559038241-3b172c11ede9'), alt: 'An elephant pulling up grass at Udawalawe' },
   udaGrass: { src: U('1617867644194-550af3ae2c56'), alt: 'An elephant standing in the green grass at Udawalawe' },
   sigiriyaSunset: { src: U('1751247026229-518bfec9b5e6'), alt: 'Sunset light on Sigiriya, seen from Pidurangala' },
+  wmWaterGarden: { alt: 'The water gardens at the foot of Sigiriya rock', credit: 'VINUKR86, Wikimedia Commons, CC BY-SA 4.0' },
+  wmLionsPaw: { alt: "The Lion's Paw terrace on Sigiriya rock", credit: 'Venkasub, Wikimedia Commons, CC BY-SA 3.0' },
+  wmPidurangala: { alt: 'Sigiriya rock seen from the top of Pidurangala', credit: 'Gayomiw, Wikimedia Commons, CC BY-SA 4.0' },
+  wmWorldsEnd: { alt: "Mist over the cliff at World's End, Horton Plains", credit: 'Pamuditha2000, Wikimedia Commons, CC BY-SA 4.0' },
+  wmTangalle: { alt: 'Goyambokka Beach near Tangalle on the south coast', credit: 'Satdeep Gill, Wikimedia Commons, CC BY 4.0' },
+  wmStilt: { alt: 'Stilt fishermen at Koggala on the south coast', credit: 'Jakub Hałun, Wikimedia Commons, CC BY 4.0' },
+  wmNineArch: { alt: 'A train crossing the Nine Arch Bridge near Ella', credit: 'A.Savin, Wikimedia Commons, FAL' },
+  wmHaputaleFog: { alt: 'Tea fields in fog near Haputale', credit: 'Vyacheslav Argenberg, Wikimedia Commons, CC BY 4.0' },
+  wmSlothBear: { alt: 'A sloth bear in Yala National Park', credit: 'Charles J. Sharp, Wikimedia Commons, CC BY-SA 4.0' },
+  yalaLeopard2: { alt: 'A leopard crossing the road in Yala' },
 };
+
+// Self-hosted copies (tools/make_images.py, H13): every photo with a file in public/media/img is
+// served from there as WebP at 640 and 1280 wide, instead of hotlinking Unsplash or Wikimedia.
+for (const [key, ph] of Object.entries(PHOTOS)) {
+  const base = key === 'wmUdaCalfLarge' ? 'wmUdaCalf' : key;
+  if (existsSync(resolve(root, 'public/media/img', `${base}-1280.webp`))) {
+    ph.src = `/media/img/${base}-1280.webp`;
+    ph.srcset = `/media/img/${base}-640.webp 640w, /media/img/${base}-1280.webp 1280w`;
+  }
+}
+
+// Picture credits (R6): Wikimedia photos that are actually used on the page need a visible credit
+// (author if known, licence, link). Used = the key appears in a partial, data file or section module.
+// Authors come only from the `credit` string in PHOTOS; none is invented. Others: see CREDITS.md.
+function pictureCredits() {
+  const manifest = Object.fromEntries(
+    readFileSync(resolve(root, 'src/images/manifest.tsv'), 'utf8')
+      .split('\n')
+      .slice(1)
+      .map((l) => l.split('\t'))
+      .map((c) => [c[0], c[3]]),
+  );
+  const files = ['partials', 'src/data', 'src/js/sections'].flatMap((d) => {
+    const dir = resolve(root, d);
+    return readdirSync(dir).map((f) => readFileSync(resolve(dir, f), 'utf8'));
+  });
+  const text = files.join('\n');
+  const seen = new Set();
+  const out = [];
+  for (const [key, ph] of Object.entries(PHOTOS)) {
+    if (!ph.credit || !manifest[key] || !new RegExp(`\\b${key}\\b`).test(text)) continue;
+    const m = ph.credit.match(/^(?:(.+?), )?Wikimedia Commons, (.+)$/);
+    if (!m || seen.has(manifest[key])) continue;
+    seen.add(manifest[key]);
+    const title = decodeURIComponent(manifest[key].split('File:')[1] ?? key).replace(/\.[a-z]+$/i, '').replace(/_/g, ' ');
+    out.push({ title, author: m[1] ?? null, licence: m[2], url: manifest[key] });
+  }
+  return out;
+}
 
 // Udawalawe trail: footprints wandering along a gentle S-curve across a 3200×600 track,
 // alternating left and right feet either side of the line.
@@ -182,24 +237,116 @@ function herdPrints() {
   return out;
 }
 
+// "December to April" from [12, 1, 2, 3, 4] (months in travel order, may wrap the year).
+function monthRange(months, lang) {
+  if (!months?.length) return null;
+  const locale = lang === 'pl' ? 'pl-PL' : 'en-GB';
+  const name = (m) => {
+    const s = new Date(2026, m - 1, 1).toLocaleString(locale, { month: lang === 'pl' ? 'long' : 'long' });
+    return lang === 'pl' ? s : s;
+  };
+  if (months.length >= 12) return lang === 'pl' ? 'cały rok' : 'all year';
+  const a = name(months[0]);
+  const b = name(months[months.length - 1]);
+  return months.length === 1 ? a : lang === 'pl' ? `${a}–${b}` : `${a} to ${b}`;
+}
+// Line icons for the travel basics tiles (24×24 paths).
+const BASIC_ICONS = {
+  visa: 'M5 3h11l3 3v15H5zM9 9h6M9 13h6M9 17h3',
+  when: 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',
+  roads: 'M8 3 5 21M16 3l3 18M12 4v3M12 10v3M12 16v3',
+  money: 'M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM6 12h.01M18 12h.01',
+  temples: 'M12 3 4 9h16zM6 9v9M10 9v9M14 9v9M18 9v9M3 21h18',
+  practical: 'M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5',
+};
+const DEST_AREAS = [
+  ['all', 'dest.all'],
+  ['culture', 'dest.culture'],
+  ['hills', 'dest.hills'],
+  ['wildlife', 'dest.wildlife'],
+  ['coast', 'dest.coast'],
+];
+
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 // Numbers section (homepage section 8). "100+" → { value: 100, suffix: '+' } for the count-up.
-function statTiles(business) {
+function statTiles(business, tk) {
   const split = (v) => {
     const m = String(v).match(/^(\d+)(.*)$/);
     return m ? { value: Number(m[1]), suffix: m[2] } : { value: null, suffix: String(v) };
   };
   return [
-    { ...split(business.stats.travellers), label: 'Travellers hosted' },
-    { ...split(business.stats.tours), label: 'Tours completed' },
-    { ...split(business.stats.guides), label: 'Local driver-guides' },
-    { value: business.foundedYear, suffix: '', label: 'Guiding since', noCount: true },
+    { ...split(business.stats.travellers), label: tk('stats.travellers') },
+    { ...split(business.stats.tours), label: tk('stats.tours') },
+    { ...split(business.stats.guides), label: tk('stats.guides') },
+    { value: business.foundedYear, suffix: '', label: tk('stats.since'), noCount: true },
   ].filter((s) => s.value !== null);
 }
 
 // Data is re-read on every page render so edits to src/data/*.json show up on reload.
+// Timetable filters (doc 11): duration comes from durationDays, themes from the tour's tags.
+const TOUR_FILTERS = [
+  ['day', 'Day trips', (t) => t.durationDays === 1],
+  ['short', 'Up to 5 days', (t) => t.durationDays <= 5],
+  ['long', '6 days or more', (t) => t.durationDays >= 6],
+  ['culture', 'Culture', (t) => t.tags?.includes('culture')],
+  ['hills', 'Hills', (t) => t.tags?.includes('hills')],
+  ['wildlife', 'Wildlife', (t) => t.tags?.includes('wildlife')],
+  ['beach', 'Beach', (t) => t.tags?.includes('beach')],
+];
+// Card badge: the tour's theme, or "Island highlights" when it covers several.
+const TOUR_BADGE = { culture: 'Culture', hills: 'Hills', wildlife: 'Wildlife', beach: 'Beach' };
+
+// Airport transfer board (doc 11). Prices show only for confirmed routes; everything else is
+// "Ask for a price" and an unknown drive time is "On request". Nothing is ever filled in.
+function transfersContext(tk, D) {
+  const t = readJson('transfers');
+  const fmt = (c) => helpers.money(c, t.currency);
+  return {
+    extras: t.extras,
+    vehicles: t.vehicles ?? [],
+    rows: t.routes.map((r) => {
+      const car = r.confirmed ? r.prices?.car ?? null : null;
+      const van = r.confirmed ? r.prices?.van ?? null : null;
+      return {
+        ...r,
+        carCents: car,
+        vanCents: van,
+        driveText: r.driveTime ? D(r.driveTime) : tk('common.onRequest'),
+        priceText: car || van ? [car && `${tk('common.car')} ${fmt(car)}`, van && `${tk('common.van')} ${fmt(van)}`].filter(Boolean).join(', ') : tk('common.askPrice'),
+      };
+    }),
+  };
+}
+
+// "When to go" (src/data/seasons.json, taken from the FAQ answer). A month with no listed region
+// says so and offers a WhatsApp question; nothing is filled in.
+function seasonsContext(lang, D, waLink) {
+  const data = readJson('seasons');
+  const locale = lang === 'pl' ? 'pl-PL' : 'en-GB';
+  return Array.from({ length: 12 }, (_, i) => {
+    const n = i + 1;
+    const date = new Date(2026, i, 1);
+    const long = date.toLocaleString(locale, { month: 'long' });
+    const angle = (i * Math.PI) / 6;
+    return {
+      n,
+      long: long.charAt(0).toUpperCase() + long.slice(1),
+      short: date.toLocaleString(locale, { month: 'short' }).replace('.', ''),
+      x: (50 + 42 * Math.sin(angle)).toFixed(2),
+      y: (50 - 42 * Math.cos(angle)).toFixed(2),
+      regions: data.regions.filter((r) => r.months.includes(n)).map((r) => D(r.name)).join(', '),
+      askUrl: waLink(`Hi Shen, which parts of Sri Lanka have the best weather in ${new Date(2026, i, 1).toLocaleString('en-GB', { month: 'long' })}?`),
+    };
+  });
+}
+
 function context(pagePath) {
+  const page = pages[pagePath] ?? pages['/index.html'];
+  const lang = page.lang ?? 'en';
+  const tk = (key, vars) => translate(lang, key, vars);
+  const tkn = (key, n, vars) => translatePlural(lang, key, n, vars);
+  const D = (text) => translateData(lang, text);
   const business = readJson('business');
   const today = new Date().toISOString().slice(0, 10);
   const offers = readJson('offers').filter(
@@ -212,6 +359,7 @@ function context(pagePath) {
     return d ? `https://wa.me/${d}?text=${encodeURIComponent(text)}` : null;
   };
   const safariUrl = waLink("Hi Shen, I'd like to add an Udawalawe elephant safari to my tour.");
+  const destNames = Object.fromEntries(readJson('destinations').map((d) => [d.slug, d.name]));
   const tours = readJson('tours')
     .filter((t) => t.status === 'published')
     .sort((a, b) => a.order - b.order)
@@ -219,21 +367,90 @@ function context(pagePath) {
       ...t,
       index: String(i + 1).padStart(2, '0'),
       nights: t.durationDays - 1,
+      filterKeys: [...TOUR_FILTERS.filter(([, , test]) => test(t)).map(([key]) => key), ...(t.stops ?? []).map((s) => `stop-${s}`)].join(' '),
+      tier1: t.pricing.tiers?.find((x) => x.people === 1)?.total ?? null,
+      tier2: t.pricing.tiers?.find((x) => x.people === 2)?.total ?? null,
+      stopNames: (t.stops ?? []).map((s) => destNames[s]).filter(Boolean),
+      badge: (t.tags ?? []).length > 1 ? 'Island highlights' : TOUR_BADGE[t.tags?.[0]] ?? null,
+      topHighlights: (t.highlights ?? []).slice(0, 3),
+      hotelsText: t.hotelsIncluded === true ? tk('tours.hotelsIn') : t.hotelsIncluded === false ? tk('tours.hotelsOut') : null,
+      itineraryUrl: waLink(`Hi Shen, could you send me the itinerary for the ${t.title} tour?`),
       // Until tour pages exist (Draft 2), each tour opens a WhatsApp quote request for it.
       quoteUrl: waLink(`Hi Shen, I'd like a quote for the ${t.title} tour.`),
     }));
-  const page = pages[pagePath] ?? pages['/index.html'];
+  const both = pages['/index.html'].index && pages['/pl/index.html'].index;
+  const jsDict = lang === 'en' ? {} : Object.fromEntries(Object.entries(dict(lang)).filter(([k]) => k.startsWith('js.')).map(([k, x]) => [k.slice(3), x]));
   const waDigits = String(business.whatsapp ?? '').replace(/\D/g, '');
+  // Price confidence (doc 11): a worked example from the confirmed from-price, and booking terms
+  // that show only when the owner has confirmed them.
+  const perDay = business.fromPricePerPersonPerDay;
+  const priceExample = perDay ? { people: 2, days: 7, perDay, total: perDay * 2 * 7 } : null;
+  const bk = business.booking ?? {};
+  const bookingTerms = {
+    payment: bk.depositPercent != null && bk.balanceDueDaysBefore != null ? tk('price.payTerms', { pct: bk.depositPercent, days: bk.balanceDueDaysBefore }) : null,
+    cancellation: bk.cancellation ?? null,
+    replyTime: bk.replyTime ?? null,
+    askUrl: waLink('Hi Shen, could you send me your payment and cancellation terms?'),
+  };
   return {
     page,
-    jsonLd: page.index ? jsonLd(business, tours, readJson('faqs')) : null,
+    lang,
+    htmlLang: lang === 'pl' ? 'pl' : 'en-GB',
+    ogLocale: lang === 'pl' ? 'pl_PL' : 'en_GB',
+    langSwitch: lang === 'pl' ? { href: '/', code: 'en', text: 'EN', name: 'English' } : { href: '/pl/', code: 'pl', text: 'PL', name: 'Polski' },
+    // hreflang pairs only once both versions are indexable.
+    alternates: both ? [{ hreflang: 'en', path: '/' }, { hreflang: 'pl', path: '/pl/' }, { hreflang: 'x-default', path: '/' }] : [],
+    i18nJs: JSON.stringify(jsDict).replace(/</g, '\\u003c'),
+    jsonLd: page.index ? jsonLd(business, tours, readJson('faqs').map((f) => ({ q: D(f.q), a: D(f.a) })), lang, tk, D, tkn) : null,
     // "Get a free quote" / "Plan my tour" open WhatsApp until the booking page exists (Draft 2).
     quoteUrl: waDigits
       ? `https://wa.me/${waDigits}?text=${encodeURIComponent("Hi Shen, I'd like a free quote for a private Sri Lanka tour.")}`
       : null,
     business,
     tours,
-    destinations: readJson('destinations').map((d, i) => ({ ...d, index: String(i + 1).padStart(2, '0') })),
+    // "Pages from the road": each print links to the published tour carrying its tag.
+    experiences: readJson('experiences').map((e, i) => {
+      const tour = tours.find((t) => (t.tags ?? []).includes(e.tag));
+      return { ...e, photo: PHOTOS[e.photoKey], tilt: [-2.5, 1.8, -1.2, 2.6, -2, 1.4][i % 6], tourTitle: tour?.title ?? null };
+    }),
+    hillTour: tours.find((x) => x.slug === 'hill-country') ?? null,
+    peopleOptions: Array.from({ length: 12 }, (_, i) => i + 1),
+    dayPlaces: ['Colombo', 'Galle', 'Kandy', 'Sigiriya'],
+    // Booking box hint line per tab (enquiry.js swaps it when the tab changes).
+    bboxHints: JSON.stringify({
+      airport: tk('bbox.hintAirport', { price: helpers.money(business.transfersFrom, business.currency) }),
+      tour: tk('bbox.hintTour', { price: helpers.money(Math.min(...tours.map((t) => t.pricing.from)), 'USD') }),
+      day: tk('bbox.hintDay', { price: helpers.money(business.dayTripsFromPerDay, business.currency) }),
+      city: tk('bbox.hintCity', { price: helpers.money(business.cityTransfersFrom, business.currency) }),
+    }),
+    // Sigiriya chapter 3: the path up, stop by stop (photos where we have a credited one).
+    climbStops: [
+      { n: 1, label: 'climb.s1', key: 'wmWaterGarden' },
+      { n: 2, label: 'climb.s2', key: null },
+      { n: 3, label: 'climb.s3', key: null },
+      { n: 4, label: 'climb.s4', key: 'wmLionsPaw' },
+      { n: 5, label: 'climb.s5', key: 'sigiriya' },
+    ],
+    climbTour: tours.find((x) => x.slug === 'cultural-triangle') ?? null,
+    // Before you land: month names + good regions for the client-side "this month" line.
+    seasonsLite: seasonsContext(lang, D, waLink).map((m) => ({ long: m.long, regions: m.regions })),
+    travelBasics: readJson('travel-basics').map((b) => ({ ...b, icon: BASIC_ICONS[b.slug] ?? '' })),
+    // Header Tours panel: three featured routes.
+    navTours: tours.filter((t) => t.featured).slice(0, 3),
+    destinations: readJson('destinations').map((d, i) => {
+      const n = tours.filter((t) => t.stops?.includes(d.slug)).length;
+      return {
+        ...d,
+        index: String(i + 1).padStart(2, '0'),
+        tourCount: n,
+        tourLabel: tkn('where.toursStop', n),
+        bestText: monthRange(d.bestMonths, lang),
+        askUrl: waLink(`Hi Shen, I'd like to visit ${d.name}. Could you suggest a plan?`),
+      };
+    }),
+    destAreas: DEST_AREAS.map(([key, label]) => ({ key, label: tk(label) })),
+    priceExample,
+    bookingTerms,
     guides,
     guideYearsMin: Math.min(...guides.map((g) => g.years)),
     route: routeWithSegments(readJson('route')).map((st) => ({
@@ -248,12 +465,19 @@ function context(pagePath) {
     routeWidePath: readJson('route').map((s0) => ({ ...s0, x: s0.x * ROUTE_WIDE })).map((st, i, a) => (i === 0 ? `M${st.x},${st.y}` : `C${a[i - 1].x + (st.x - a[i - 1].x) / 2},${a[i - 1].y} ${st.x - (st.x - a[i - 1].x) / 2},${st.y} ${st.x},${st.y}`)).join(' '),
     routePath: readJson('route').map((st, i, a) => (i === 0 ? `M${st.x},${st.y}` : `C${a[i - 1].x + (st.x - a[i - 1].x) / 2},${a[i - 1].y} ${st.x - (st.x - a[i - 1].x) / 2},${st.y} ${st.x},${st.y}`)).join(' '),
     offers,
-    faqs: readJson('faqs'),
+    transfers: transfersContext(tk, D),
+    seasons: seasonsContext(lang, D, waLink),
+    // Drive time on the Sigiriya climb's second chapter; null (nothing shown) until confirmed.
+    sigiriyaDrive: (() => { const r = readJson('transfers').routes.find((x) => x.destination === 'sigiriya'); return r?.driveTime ? D(r.driveTime) : null; })(),
+    // Timetable filter tags: only those that match at least one published tour.
+    tourFilters: TOUR_FILTERS.map(([key, label, test]) => ({ key, label: D(label), count: tours.filter(test).length })).filter((f) => f.count > 0),
+    faqs: readJson('faqs').map((f) => ({ q: D(f.q), a: D(f.a) })),
     safariUrl,
     herdPrints: herdPrints(),
     founder: guides[0],
     photos: PHOTOS,
-    stats: statTiles(business),
+    credits: pictureCredits(),
+    stats: statTiles(business, tk),
     // The five guest videos from the current site; files are added in Phase 6 (src stays null until then).
     videos: readJson('videos').map((v, i) => ({ ...v, numeral: ROMAN[i] })),
     // Only real, attributable reviews (doc 05). Empty until the owner supplies them.
@@ -262,7 +486,57 @@ function context(pagePath) {
   };
 }
 
+// Strings: src/i18n/<lang>.json. English is the fallback and the source of truth; a missing
+// Polish key falls back to English and warns once at build time. The files are re-read when they
+// change on disk (dev server reloads pick up edits).
+const dictCache = new Map();
+const dict = (lang) => {
+  const file = resolve(root, 'src/i18n', `${lang}.json`);
+  const mtime = statSync(file).mtimeMs;
+  const hit = dictCache.get(lang);
+  if (hit?.mtime === mtime) return hit.data;
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  dictCache.set(lang, { mtime, data });
+  return data;
+};
+const warned = new Set();
+const warn = (msg) => !warned.has(msg) && (warned.add(msg), console.warn(`[i18n] ${msg}`));
+const fill = (value, vars = {}) => value.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
+
+// translate('pl', 'hero.lead', { price }): {name} placeholders are filled from vars.
+function translate(lang, key, vars) {
+  let value = lang === 'en' ? undefined : dict(lang)[key];
+  if (value === undefined) {
+    if (lang !== 'en') warn(`missing ${lang} string: ${key}`);
+    value = dict('en')[key];
+  }
+  if (value === undefined) return (warn(`unknown key: ${key}`), key);
+  return fill(value, vars);
+}
+
+// Plural forms: English one/other; Polish one (1), few (2-4, 22-24 ...), many (the rest).
+const pluralCategory = (lang, n) =>
+  lang === 'pl' ? (n === 1 ? 'one' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'few' : 'many') : n === 1 ? 'one' : 'other';
+function translatePlural(lang, key, n, vars) {
+  return translate(lang, `${key}.${pluralCategory(lang, Number(n))}`, { ...vars, n });
+}
+
+// Data strings (src/data/*.json) are translated by their English text: key "data.<text>".
+function translateData(lang, text) {
+  if (lang === 'en' || text === undefined || text === null || text === '') return text;
+  const value = dict(lang)[`data.${text}`];
+  if (value === undefined) return (warn(`missing ${lang} string: data.${text}`), text);
+  return value;
+}
+
 const helpers = {
+  // {{t 'key' name=value}}: {name} placeholders are filled from the hash.
+  t: (key, options) => translate(options.data.root.lang, key, options.hash),
+  // {{tn 'key' count name=value}}: picks key.one / key.few / key.many (pl) or key.one / key.other (en);
+  // {n} is the count.
+  tn: (key, n, options) => translatePlural(options.data.root.lang, key, n, options.hash),
+  // {{tr business.closed}}: translate a data string (business.json, tours.json ...) if the language has one.
+  tr: (text, options) => translateData(options.data.root.lang, text),
   // Single price formatter (doc 05): cents → "$375".
   money: (cents, currency) =>
     new Intl.NumberFormat('en-US', {
@@ -271,6 +545,7 @@ const helpers = {
       maximumFractionDigits: 0,
     }).format(cents / 100),
   eq: (a, b) => a === b,
+  gt: (a, b) => a > b,
   odd: (n) => n % 2 === 1,
   initials: (name) => String(name ?? '').split(/\s+/).map((w) => w[0]).slice(0, 2).join(''),
   firstName: (name) => String(name ?? '').split(/\s+/)[0],
@@ -278,7 +553,10 @@ const helpers = {
   digits: (s) => String(s ?? '').replace(/\D/g, ''),
   json: (value) => JSON.stringify(value),
   // {{#with (photo photos key)}} → the photo object for a key, or nothing.
-  photo: (photos, key) => (key && photos ? photos[key] : null),
+  photo: (photos, key, options) => {
+    const p = key && photos ? photos[key] : null;
+    return p ? { ...p, alt: translateData(options.data.root.lang, p.alt) } : null;
+  },
 };
 
 export default defineConfig({
@@ -295,7 +573,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(root, 'index.html'),
-        styleTile: resolve(root, 'style-tile.html'),
+        mainPl: resolve(root, 'pl/index.html'),
         directions: resolve(root, 'directions/index.html'),
         roadBook: resolve(root, 'directions/road-book.html'),
         windowSeat: resolve(root, 'directions/window-seat.html'),

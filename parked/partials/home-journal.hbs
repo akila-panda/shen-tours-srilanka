@@ -2,15 +2,15 @@
 <section id="journal" class="journal on-dark" data-section="journal" aria-labelledby="journal-title">
   <div class="wrap">
     <div class="journal-head flex flex-wrap items-end justify-between gap-6">
-      <h2 id="journal-title">Guest journal<span class="hand">from the road</span></h2>
-      {{#if business.socials.tripadvisor}}<a href="{{business.socials.tripadvisor}}" class="link-hand" rel="noopener">read our reviews on Tripadvisor →</a>{{/if}}
+      <h2 id="journal-title">{{t 'journal.title'}}<span class="hand">{{t 'journal.hand'}}</span></h2>
+      {{#if business.socials.tripadvisor}}<a href="{{business.socials.tripadvisor}}" class="link-hand" rel="noopener">{{t 'journal.ta'}}</a>{{/if}}
     </div>
     <ol class="journal-board">
       {{#each videos}}
       <li class="journal-card" data-journal-card>
         <figure class="print">
-          <div class="ph" {{#unless src}}role="img" aria-label="Guest video {{numeral}}, to be added"{{/unless}}><span class="journal-play" aria-hidden="true">▶</span></div>
-          <figcaption>{{numeral}}. {{#if guest}}{{guest}}{{else}}guest story{{/if}}</figcaption>
+          <div class="ph" {{#unless src}}role="img" aria-label="{{t 'journal.videoAlt' n=numeral}}"{{/unless}}><span class="journal-play" aria-hidden="true">▶</span></div>
+          <figcaption>{{numeral}}. {{#if guest}}{{guest}}{{else}}{{t 'journal.guest'}}{{/if}}</figcaption>
         </figure>
       </li>
       {{/each}}

@@ -1,4 +1,4 @@
-import { gsap, MQ } from '../motion.js';
+import { gsap, MQ, lenis } from '../motion.js';
 
 export function init(section) {
   const lines = section.querySelectorAll('[data-where-line]');
@@ -7,6 +7,17 @@ export function init(section) {
   const strip = section.querySelector('[data-where-strip]');
   const viewport = section.querySelector('[data-where-viewport]');
   const track = section.querySelector('[data-where-track]');
+
+  // "N tours stop here" filters the timetable and scrolls to it.
+  section.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-dest-tours]');
+    if (!b) return;
+    document.dispatchEvent(new CustomEvent('tours:filter', { detail: { key: `stop-${b.dataset.destTours}`, label: b.dataset.destName } }));
+    const target = document.getElementById('tours');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (lenis) lenis.scrollTo(target, { immediate: reduced });
+    else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  });
 
   const mm = gsap.matchMedia();
 

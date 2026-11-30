@@ -1,0 +1,31 @@
+<!-- Your driver-guide: a short introduction, the team as name stamps (no empty photo boxes), and
+     real guest words (reviews.json: quoted on the current site, cuts marked). -->
+<section id="guide" class="guide2 on-dark" data-section="guide2" aria-labelledby="guide-title">
+  <div class="wrap guide2-grid">
+    <div>
+      <h2 id="guide-title" class="guide2-title"><span class="hand">{{t 'guide2.hand'}}</span>{{t 'guide2.title'}}</h2>
+      <p class="guide2-lead">{{t 'guide2.lead' name=founder.name years=founder.years year=business.foundedYear}}</p>
+      <ul class="guide2-team" aria-label="{{t 'guide2.team'}}">
+        {{#each guides}}
+        <li><span class="guide2-initials" aria-hidden="true">{{initials name}}</span><span><b>{{name}}</b><small>{{tr role}} · {{tn 'guide2.years' years}}</small></span></li>
+        {{/each}}
+      </ul>
+      <div class="guide2-links">
+        {{#if business.socials.instagram}}<a class="btn-line" href="{{business.socials.instagram}}" rel="noopener">Instagram</a>{{/if}}
+        {{#if business.socials.tiktok}}<a class="btn-line" href="{{business.socials.tiktok}}" rel="noopener">TikTok</a>{{/if}}
+      </div>
+    </div>
+    {{#if reviews.length}}
+    <div class="guide2-reviews">
+      <h3 class="label">{{t 'guide2.reviewsH'}}</h3>
+      {{#each reviews}}
+      <figure class="review">
+        <blockquote><p>“{{short}}”</p></blockquote>
+        <figcaption><b>{{author}}</b>{{#if sourceUrl}} · <a href="{{sourceUrl}}" rel="noopener">{{t 'guide2.onTa'}}</a>{{/if}}</figcaption>
+      </figure>
+      {{/each}}
+      {{#if business.socials.tripadvisor}}<a class="link-hand" href="{{business.socials.tripadvisor}}" rel="noopener">{{t 'journal.ta'}}</a>{{/if}}
+    </div>
+    {{/if}}
+  </div>
+</section>

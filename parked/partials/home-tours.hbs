@@ -1,23 +1,56 @@
-<!-- 5. Tours: railway tickets on the left, a sticky photo print on the right -->
+<!-- 5. Tours timetable: tickets with filter tags on the left, a sticky photo print on the right (doc 11, R3.5 step 4) -->
 <section id="tours" class="tours on-dark" data-section="tours" aria-labelledby="tours-title">
   <div class="wrap">
     <div class="tours-head">
-      <h2 id="tours-title">Sri Lanka<br />tour packages</h2>
-      <p class="hand">Five routes. Fares are per person for the car and your driver-guide; hotels are separate.</p>
+      <h2 id="tours-title">{{t 'tours.h2a'}}<br />{{t 'tours.h2b'}}</h2>
+      <p class="hand">{{t 'tours.lead'}}</p>
     </div>
+
+    <div class="tour-filters" data-tour-filters role="group" aria-label="{{t 'tours.filter'}}">
+      <button type="button" class="tag" data-tour-filter="all" aria-pressed="true">{{t 'tours.all'}} <span class="tag-n">{{tours.length}}</span></button>
+      {{#each tourFilters}}
+      <button type="button" class="tag" data-tour-filter="{{key}}" aria-pressed="false">{{label}} <span class="tag-n">{{count}}</span></button>
+      {{/each}}
+    </div>
+    <p class="tour-count hand" data-tour-count role="status">{{tn 'tours.count' tours.length}}</p>
 
     <div class="tours-grid">
       <ol class="tours-list" data-tours-list>
         {{#each tours}}
-        <li class="tour-item{{#if @first}} is-active{{/if}}" data-tour-item>
-          <a class="ticket" href="{{quoteUrl}}">
-            <span class="t-top"><span>{{@root.business.name}}</span><span>No. 00{{index}}</span></span>
-            <span class="t-route"><small>Colombo airport to</small><h3>{{title}}</h3></span>
-            <span class="t-foot"><span>{{durationDays}} days · {{nights}} nights<br />Best {{bestMonths}}</span><span class="t-fare">Fare from<b>{{money pricing.from pricing.currency}}</b></span></span>
-          </a>
+        <li class="tour-item{{#if @first}} is-active{{/if}}" data-tour-item data-filters="{{filterKeys}}">
+          <article class="ticket">
+            <span class="t-top"><span>{{@root.business.name}}</span><span>{{t 'tours.no' n=index}}</span></span>
+            <span class="t-route"><small>{{t 'tours.from'}}</small><h3>{{tr title}}</h3></span>
+            <span class="t-foot"><span>{{tn 'tours.days' durationDays}} · {{tn 'tours.nights' nights}}<br />{{t 'tours.best' months=(tr bestMonths)}}</span><span class="t-fare">{{t 'tours.fare'}}<b>{{money pricing.from pricing.currency}}</b></span></span>
+
+            <div class="t-stub">
+              {{#if startTime}}<p class="t-fact">{{t 'tours.starts' time=startTime}}</p>{{/if}}
+              {{#if stopNames.length}}<p class="t-fact">{{t 'tours.stops'}} {{#each stopNames}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</p>{{/if}}
+              {{#if hotelsText}}<p class="t-fact">{{hotelsText}}</p>{{/if}}
+              <dl class="t-prices">
+                <div><dt>{{t 'tours.for1'}}</dt><dd>{{#if tier1}}{{money tier1 pricing.currency}}{{else}}{{t 'common.askPrice'}}{{/if}}</dd></div>
+                <div><dt>{{t 'tours.for2'}}</dt><dd>{{#if tier2}}{{money tier2 pricing.currency}}{{else}}{{t 'common.askPrice'}}{{/if}}</dd></div>
+              </dl>
+              <details class="t-itin">
+                <summary>{{t 'tours.itinerary'}}</summary>
+                {{#if itinerary.length}}
+                <ol>
+                  {{#each itinerary}}<li><h4>{{tr title}}</h4><p>{{tr text}}</p></li>{{/each}}
+                </ol>
+                {{else}}
+                <p>{{t 'tours.itinNone'}}</p>
+                {{#if itineraryUrl}}<a class="t-link" href="{{itineraryUrl}}">{{t 'tours.itinAsk'}}</a>{{/if}}
+                {{/if}}
+              </details>
+              <div class="t-actions">
+                <button type="button" class="trip-add tour-add" data-trip-add aria-pressed="false" data-trip-id="tour:{{slug}}" data-trip-kind="tour" data-trip-title="{{title}}" data-trip-ui-title="{{tr title}}" data-trip-detail="{{durationDays}} days, {{nights}} nights" data-trip-ui-detail="{{tn 'tours.days' durationDays}}, {{tn 'tours.nights' nights}}" data-trip-price="{{pricing.from}}" data-trip-basis="per_person" data-trip-tier-1="{{tier1}}" data-trip-tier-2="{{tier2}}">{{t 'common.add'}}</button>
+                {{#if quoteUrl}}<a class="t-link" href="{{quoteUrl}}">{{t 'tours.askAbout'}}</a>{{/if}}
+              </div>
+            </div>
+          </article>
           <figure class="print tour-photo-inline" style="--ratio: 4 / 3; --r: 1deg">
-            {{#with (photo @root.photos photo.key)}}<img src="{{src}}" alt="{{alt}}" loading="lazy" width="1600" height="1200" />{{else}}<div class="ph" role="img" aria-label="{{photo.alt}}"><span class="label">Photo to come</span></div>{{/with}}
-            <figcaption>{{photo.placeholder}}</figcaption>
+            {{#with (photo @root.photos photo.key)}}<img src="{{src}}" alt="{{alt}}" loading="lazy" width="1600" height="1200" />{{else}}<div class="ph" role="img" aria-label="{{tr photo.alt}}"><span class="label">{{t 'common.photoToCome'}}</span></div>{{/with}}
+            <figcaption>{{tr photo.placeholder}}</figcaption>
           </figure>
         </li>
         {{/each}}
@@ -27,9 +60,9 @@
         <div class="tours-frame">
           {{#each tours}}
           <figure class="print tours-photo{{#if @first}} is-active{{/if}}" style="--r: {{#if (odd @index)}}2deg{{else}}-2deg{{/if}}" data-tour-photo>
-            {{#with (photo @root.photos photo.key)}}<img src="{{src}}" alt="" loading="lazy" width="1600" height="2000" />{{else}}<div class="ph"><span class="label">Photo to come · {{../photo.placeholder}}</span></div>{{/with}}
-            <figcaption>{{photo.placeholder}}</figcaption>
-            <span class="stamp">From {{money pricing.from pricing.currency}} · {{durationDays}} days</span>
+            {{#with (photo @root.photos photo.key)}}<img src="{{src}}" alt="" loading="lazy" width="1600" height="2000" />{{else}}<div class="ph"><span class="label">{{t 'common.photoToCome'}} · {{tr ../photo.placeholder}}</span></div>{{/with}}
+            <figcaption>{{tr photo.placeholder}}</figcaption>
+            <span class="stamp">{{t 'tours.stamp' price=(money pricing.from pricing.currency) days=(tn 'tours.days' durationDays)}}</span>
           </figure>
           {{/each}}
         </div>
@@ -37,8 +70,8 @@
     </div>
 
     <div class="tours-foot">
-      {{#if quoteUrl}}<a href="{{quoteUrl}}" class="btn-ticket">Ask for a tailor-made route →</a>{{/if}}
-      <p class="hand">Transfers from {{money business.transfersFrom business.currency}} · day trips from {{money business.dayTripsFromPerDay business.currency}} a day</p>
+      {{#if quoteUrl}}<a href="{{quoteUrl}}" class="btn-ticket">{{t 'tours.tailor'}}</a>{{/if}}
+      <p class="hand">{{t 'tours.foot' transfers=(money business.transfersFrom business.currency) day=(money business.dayTripsFromPerDay business.currency)}}</p>
     </div>
   </div>
 </section>

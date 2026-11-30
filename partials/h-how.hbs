@@ -1,0 +1,33 @@
+<!-- How booking works + what's included. Terms the owner hasn't confirmed say "ask" instead of a value. -->
+<section id="how" class="how2" data-section="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="how-title"><span class="hand">{{t 'how.hand'}}</span>{{t 'how.title'}}</h2>
+    </div>
+    <ol class="how2-steps" data-how-steps>
+      <li><span class="how2-n">1</span><h3>{{t 'how.s1h'}}</h3><p>{{t 'how.s1p'}}</p></li>
+      <li><span class="how2-n">2</span><h3>{{t 'how.s2h'}}</h3><p>{{#if business.booking.replyTime}}{{t 'how.s2p' time=(tr business.booking.replyTime)}}{{else}}{{t 'how.s2pNoTime'}}{{/if}}</p></li>
+      <li><span class="how2-n">3</span><h3>{{t 'how.s3h'}}</h3><p>{{t 'how.s3p'}}</p></li>
+    </ol>
+
+    <div class="how2-grid">
+      <div class="how2-card">
+        <h3>{{t 'how.inH'}}</h3>
+        <ul class="ticks">{{#each business.included}}<li>{{tr this}}</li>{{/each}}</ul>
+      </div>
+      <div class="how2-card">
+        <h3>{{t 'how.outH'}}</h3>
+        <ul class="ticks is-cross">{{#each business.excluded}}<li>{{tr this}}</li>{{/each}}</ul>
+      </div>
+      <div class="how2-card is-ink">
+        <h3>{{t 'how.termsH'}}</h3>
+        <dl class="how2-terms">
+          <div><dt>{{t 'price.payment'}}</dt><dd>{{#if bookingTerms.payment}}{{bookingTerms.payment}}{{else}}{{#if bookingTerms.askUrl}}<a href="{{bookingTerms.askUrl}}">{{t 'how.ask'}}</a>{{/if}}{{/if}}</dd></div>
+          <div><dt>{{t 'how.cancel'}}</dt><dd>{{#if bookingTerms.cancellation}}{{tr bookingTerms.cancellation}}{{else}}{{#if bookingTerms.askUrl}}<a href="{{bookingTerms.askUrl}}">{{t 'how.ask'}}</a>{{/if}}{{/if}}</dd></div>
+          <div><dt>{{t 'how.kids'}}</dt><dd>{{t 'how.kidsV'}}</dd></div>
+          <div><dt>{{t 'how.hotels'}}</dt><dd>{{t 'how.hotelsV'}}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+<!-- Before you land: this month's weather line and the travel basics (from the current site's
+     "travel basics"), each a native <details> so it works without JavaScript. -->
+<section id="before" class="before" data-section="before" aria-labelledby="before-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="before-title"><span class="hand">{{t 'before.hand'}}</span>{{t 'before.title'}}</h2>
+      <p>{{t 'before.lead'}}</p>
+    </div>
+    <p class="before-month" data-before-month data-months="{{json seasonsLite}}" data-tpl-good="{{t 'before.good'}}" data-tpl-none="{{t 'before.none'}}">
+      <span class="pill is-yellow" data-before-name>{{t 'before.thisMonth'}}</span>
+      <span data-before-text>{{t 'before.static'}}</span>
+    </p>
+    <div class="before-grid">
+      {{#each travelBasics}}
+      <details class="before-tile" name="before">
+        <summary><span class="before-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="{{icon}}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span>{{tr title}}</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>{{tr text}}{{#if link}} <a href="{{link}}" rel="noopener">{{t 'before.official'}}</a>{{/if}}</p>
+      </details>
+      {{/each}}
+    </div>
+  </div>
+</section>

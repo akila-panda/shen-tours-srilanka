@@ -3,8 +3,8 @@
 <section id="route" class="book ruled" data-section="route" aria-labelledby="route-title">
   <div class="wrap book-stage" data-route-stage>
     <div class="book-head">
-      <h2 id="route-title">The road book</h2>
-      <p class="hand">from arrivals to anywhere · hover or tap a stop to plan it in</p>
+      <h2 id="route-title">{{t 'route.title'}}</h2>
+      <p class="hand">{{t 'route.hand'}}</p>
     </div>
 
     <div class="map" data-route-map>
@@ -29,8 +29,8 @@
         {{#each routeWide}}
         <li class="stop{{#if labelBelow}} is-below{{/if}}{{#if @first}} is-first{{/if}}{{#if @last}} is-last{{/if}}" style="--x: {{leftPct}}%; --y: calc(({{y}} + 70) / 560 * 100%)" data-stop-index="{{@index}}">
           <button type="button" class="stop-inner" aria-controls="stop-card" data-route-stop>
-            <span class="stop-name">{{name}}</span>
-            <span class="hand">{{#if fromAirport}}{{fromAirport}}{{else}}{{note}}{{/if}}</span>
+            <span class="stop-name">{{tr name}}</span>
+            <span class="hand">{{#if fromAirport}}{{tr fromAirport}}{{else}}{{tr note}}{{/if}}</span>
           </button>
           {{#with (photo @root.photos photoKey)}}
           <img class="stop-thumb" src="{{src}}" alt="" loading="lazy" width="640" height="480" />
@@ -50,31 +50,31 @@
       {{#each routeWide}}
       <template data-stop-template="{{@index}}">
         <figure class="print stop-card-photo" style="--ratio: 4 / 3; --r: -2deg">
-          {{#with (photo @root.photos photoKey)}}<img src="{{src}}" alt="{{alt}}" width="1280" height="960" />{{else}}<div class="ph"><span class="label">Arrivals</span></div>{{/with}}
-          <figcaption>{{name}}</figcaption>
+          {{#with (photo @root.photos photoKey)}}<img src="{{src}}" alt="{{alt}}" width="1280" height="960" />{{else}}<div class="ph"><span class="label">{{t 'arr.board'}}</span></div>{{/with}}
+          <figcaption>{{tr name}}</figcaption>
         </figure>
-        <p class="label stop-card-kicker">Stop {{index}}</p>
-        <h3 class="stop-card-title">{{name}}</h3>
-        <p class="hand stop-card-note">{{note}}</p>
-        {{#if fromAirport}}<p class="stop-card-fact">{{fromAirport}}</p>{{/if}}
-        {{#if addUrl}}<a class="btn-ticket stop-card-cta" href="{{addUrl}}">Add {{name}} to my route →</a>{{else}}<p class="stop-card-fact">Shen's base in {{@root.business.address.locality}} is near the airport, so the trip starts at arrivals.</p>{{/if}}
+        <p class="label stop-card-kicker">{{t 'route.stop' n=index}}</p>
+        <h3 class="stop-card-title">{{tr name}}</h3>
+        <p class="hand stop-card-note">{{tr note}}</p>
+        {{#if fromAirport}}<p class="stop-card-fact">{{tr fromAirport}}</p>{{/if}}
+        {{#if addUrl}}<button type="button" class="btn-ticket stop-card-cta" data-trip-add aria-pressed="false" data-trip-id="stop:{{slug}}" data-trip-kind="stop" data-trip-title="{{name}}" data-trip-ui-title="{{tr name}}" data-trip-detail="{{#if fromAirport}}{{fromAirport}}{{else}}{{note}}{{/if}}" data-trip-ui-detail="{{#if fromAirport}}{{tr fromAirport}}{{else}}{{tr note}}{{/if}}">{{t 'common.add'}}</button>{{else}}<p class="stop-card-fact">{{t 'route.base' place=@root.business.address.locality}}</p>{{/if}}
       </template>
       {{/each}}
       </div>
     </div>
     <!-- Detail card: filled from the template for the chosen stop -->
-      <article id="stop-card" class="stop-card" role="region" aria-live="polite" aria-label="Stop details" data-stop-card hidden>
-        <button type="button" class="stop-card-close" aria-label="Close" data-stop-close>×</button>
+      <article id="stop-card" class="stop-card" role="region" aria-live="polite" aria-label="{{t 'route.details'}}" data-stop-card hidden>
+        <button type="button" class="stop-card-close" aria-label="{{t 'header.close'}}" data-stop-close>×</button>
         <div data-stop-card-body></div>
       </article>
   </div>
 </section>
 
-<div class="hills" data-hills aria-label="The hill country">
+<div class="hills" data-hills role="group" aria-label="{{t 'hills.label'}}">
   <p class="hills-text" data-hills-text>
-    <span class="hand block" style="font-size: var(--text-hand-lg)">next stop</span>
-    <span class="big">Up into the</span>
-    <span class="big">hill country</span>
+    <span class="hand block" style="font-size: var(--text-hand-lg)">{{t 'hills.next'}}</span>
+    <span class="big">{{t 'hills.a'}}</span>
+    <span class="big">{{t 'hills.b'}}</span>
   </p>
   <svg class="hills-layer" data-hills-layer="far" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0,330 C140,280 260,300 380,250 C500,200 610,260 720,230 C850,195 960,150 1080,190 C1200,230 1320,200 1440,170 L1440,600 L0,600 Z" /></svg>
   <svg class="hills-layer" data-hills-layer="mid" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0,400 C120,360 230,330 360,350 C490,370 590,300 720,310 C860,320 960,380 1100,340 C1230,305 1340,320 1440,300 L1440,600 L0,600 Z" /></svg>

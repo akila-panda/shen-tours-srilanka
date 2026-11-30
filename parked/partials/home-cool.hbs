@@ -1,0 +1,40 @@
+<!-- Into the cool hills (Moment 3, R5.2). Plain content without JS: photo, three captions, the tour ticket. -->
+<section id="cool-hills" class="cool" data-section="cool" aria-labelledby="cool-title">
+  <div class="cool-stage" data-cool-stage>
+    <div class="cool-frame">
+      <img class="cool-photo" src="{{photos.tea.src}}" alt="{{tr photos.tea.alt}}" width="1600" height="1067" loading="lazy" />
+      <canvas class="cool-canvas" data-cool-canvas aria-hidden="true"></canvas>
+      <canvas class="cool-fog" data-cool-fog aria-hidden="true"></canvas>
+      <div class="cool-veil" data-cool-veil aria-hidden="true"></div>
+    </div>
+    <div class="wrap cool-inner">
+      <header class="cool-head">
+        <h2 id="cool-title" class="cool-title">{{t 'cool.title'}}</h2>
+        <p class="cool-lede">{{t 'cool.lede'}}</p>
+      </header>
+      <div class="cool-chapters">
+        <div class="cool-chapter" data-cool-chapter>
+          <p class="cool-cap hand">{{t 'cool.c1'}}</p>
+          <p class="cool-hint hand" aria-hidden="true">{{t 'cool.wipe'}}</p>
+        </div>
+        <div class="cool-chapter" data-cool-chapter>
+          <p class="cool-cap hand">{{t 'cool.c2'}}</p>
+        </div>
+        <div class="cool-chapter" data-cool-chapter>
+          <p class="cool-cap hand">{{t 'cool.c3'}}</p>
+        </div>
+        {{#with hillTour}}
+        <article class="cool-ticket" data-cool-ticket>
+          <p class="hand">{{t 'cool.ticketHand'}}</p>
+          <h3>{{tr title}}</h3>
+          <p>{{tn 'tours.days' durationDays}} · {{tn 'tours.nights' nights}} · {{t 'tours.fare'}} <b>{{money pricing.from pricing.currency}}</b></p>
+          <div class="cool-ticket-actions">
+            <button type="button" class="trip-add btn-ticket" data-trip-add aria-pressed="false" data-trip-id="tour:{{slug}}" data-trip-kind="tour" data-trip-title="{{title}}" data-trip-ui-title="{{tr title}}" data-trip-detail="{{durationDays}} days, {{nights}} nights" data-trip-ui-detail="{{tn 'tours.days' durationDays}}, {{tn 'tours.nights' nights}}" data-trip-price="{{pricing.from}}" data-trip-basis="per_person" data-trip-tier-1="{{tier1}}" data-trip-tier-2="{{tier2}}">{{t 'common.add'}}</button>
+            {{#if quoteUrl}}<a class="link-hand" href="{{quoteUrl}}">{{t 'tours.askAbout'}}</a>{{/if}}
+          </div>
+        </article>
+        {{/with}}
+      </div>
+    </div>
+  </div>
+</section>
