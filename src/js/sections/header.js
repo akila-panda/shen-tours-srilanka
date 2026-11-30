@@ -31,7 +31,7 @@ export function init(header) {
 
 // Transparent header over the hero photo; solid once the hero has scrolled away.
 function initChromeState() {
-  const hero = document.querySelector('[data-section="hero"]');
+  const hero = document.querySelector('[data-section="hero"], [data-opening]');
   if (!hero) return;
   // The hero pins (hero.js), so "scrolled away" is the end of its pin plus its own height.
   // main.js sorts triggers so the hero's is refreshed before this one reads it.
@@ -117,7 +117,8 @@ function initMenu() {
   // Section links: close, then scroll there smoothly.
   menu.querySelectorAll('.menu-links a').forEach((a) => {
     a.addEventListener('click', (e) => {
-      const target = document.querySelector(a.getAttribute('href'));
+      const url = new URL(a.href, location.href);
+      const target = url.pathname === location.pathname && url.hash ? document.querySelector(url.hash) : null;
       close(false);
       if (!target) return;
       e.preventDefault();
@@ -170,10 +171,11 @@ function initJumps() {
     if (a.dataset.navFilter) document.dispatchEvent(new CustomEvent('tours:filter', { detail: { key: a.dataset.navFilter } }));
     if (a.dataset.destTours) document.dispatchEvent(new CustomEvent('tours:filter', { detail: { key: `stop-${a.dataset.destTours}`, label: a.dataset.label } }));
     if (a.dataset.needOpen) document.dispatchEvent(new CustomEvent('need:open', { detail: { key: a.dataset.needOpen } }));
-    const href = a.getAttribute('href');
-    if (href?.startsWith('#') && !menu) {
+    // Same-page targets scroll smoothly; links to another page navigate normally.
+    const url = new URL(a.href, location.href);
+    if (url.pathname === location.pathname && url.hash && !menu) {
       e.preventDefault();
-      scrollToEl(document.querySelector(href));
+      scrollToEl(document.querySelector(url.hash));
     }
   });
 }

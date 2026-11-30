@@ -1,0 +1,29 @@
+<!-- Tour card (homepage grid, tours list, "pairs well with"). Context: one tour from `tours`. -->
+<li class="tcard" data-tour-item data-filters="{{filterKeys}}" data-slug="{{slug}}">
+  <article class="tcard-in">
+    <a class="tcard-media" href="{{#if (eq url '#tours')}}{{itineraryUrl}}{{else}}{{url}}{{/if}}"{{#if (eq url '#tours')}} data-qv-open="{{slug}}"{{/if}} tabindex="-1" aria-hidden="true">
+      {{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" alt="{{alt}}" loading="lazy" width="1280" height="853" />{{/with}}
+      {{#if loop}}<video class="loop" muted loop playsinline preload="none" poster="/media/loops/{{loop}}.webp" data-loop="card" aria-hidden="true"><source src="/media/loops/{{loop}}.mp4" type="video/mp4" /></video>{{/if}}
+      <span class="tcard-pills"><span class="pill is-yellow">{{tn 'tours.days' durationDays}} · {{tn 'tours.nights' nights}}</span>{{#if badge}}<span class="pill">{{tr badge}}</span>{{/if}}</span>
+      {{#if stopNames.length}}<span class="tcard-where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" fill="currentColor" /></svg>{{#each stopNames}}{{#unless @first}} · {{/unless}}{{tr this}}{{/each}}</span>{{/if}}
+    </a>
+    <div class="tcard-body">
+      <h3 class="tcard-title">{{#if (eq url '#tours')}}{{tr title}}{{else}}<a href="{{url}}">{{tr title}}</a>{{/if}}</h3>
+      {{#if summary}}<p class="tcard-sum">{{tr summary}}</p>{{/if}}
+      {{#if topHighlights.length}}<ul class="ticks tcard-hl">{{#each topHighlights}}<li>{{tr this}}</li>{{/each}}</ul>{{/if}}
+      <ul class="tcard-meta">
+        {{#if group}}<li>{{t 'tours2.group' min=group.min max=group.max}}</li>{{/if}}
+        {{#if difficulty}}<li>{{tr difficulty}}</li>{{/if}}
+        <li>{{t 'tours2.best' months=(tr bestMonths)}}</li>
+      </ul>
+      <div class="tcard-foot">
+        <p class="tcard-price"><small>{{t 'tours2.from'}}</small><b>{{money pricing.from pricing.currency}}</b><span>{{t 'tours2.pp'}}</span></p>
+        {{#if startPoint}}<p class="tcard-start">{{t 'tours2.starts' place=(tr startPoint)}}</p>{{/if}}
+      </div>
+      <div class="tcard-actions">
+        {{#if (eq url '#tours')}}<a class="btn-line" href="{{itineraryUrl}}" data-qv-open="{{slug}}" aria-haspopup="dialog">{{t 'tours.itinerary'}}</a>{{else}}<a class="btn-line" href="{{url}}">{{t 'tours2.details'}}</a>{{/if}}
+        {{#if quoteUrl}}<a class="btn-solid" href="{{quoteUrl}}">{{t 'tours2.inquire'}}</a>{{/if}}
+      </div>
+    </div>
+  </article>
+</li>

@@ -18,23 +18,61 @@
     "itinerary": [
       {
         "day": 1,
-        "title": "Airport to Sigiriya"
+        "title": "Airport to Sigiriya",
+        "text": "Pickup at Bandaranaike International Airport (CMB) and drive to Sigiriya, about 4 hours. Late afternoon visit to the Sigiriya Museum if time allows.",
+        "stops": [
+          "Airport pickup",
+          "Drive to Sigiriya",
+          "Sigiriya Museum"
+        ],
+        "point": "sigiriya",
+        "loop": "sigForest"
       },
       {
         "day": 2,
-        "title": "Sigiriya Rock and village safari"
+        "title": "Sigiriya Rock and village safari",
+        "text": "Climb Sigiriya Rock early to beat the heat and the queues (allow 2-3 hours). In the afternoon, a village safari with a bullock-cart ride, lake canoe and traditional lunch.",
+        "stops": [
+          "Sigiriya Rock climb",
+          "Village safari",
+          "Traditional lunch"
+        ],
+        "point": "sigiriya",
+        "photo": "wmWaterGarden"
       },
       {
         "day": 3,
-        "title": "Polonnaruwa"
+        "title": "Polonnaruwa",
+        "text": "Day trip to Polonnaruwa (about 1 hour each way), the 11th–12th century royal capital. The site is spread out, so many guests rent bicycles.",
+        "stops": [
+          "Royal Palace and Council Chamber",
+          "Gal Vihara rock carvings",
+          "Optional bicycle tour"
+        ],
+        "point": "polonnaruwa",
+        "photo": "wmGalVihara"
       },
       {
         "day": 4,
-        "title": "Anuradhapura and Dambulla"
+        "title": "Anuradhapura and Dambulla",
+        "text": "Drive to Anuradhapura (about 1.5 hours) to see the Sri Maha Bodhi and the great stupas, then Dambulla Cave Temple on the way back.",
+        "stops": [
+          "Sri Maha Bodhi",
+          "Ruwanwelisaya and Jetavanaramaya stupas",
+          "Dambulla Cave Temple"
+        ],
+        "point": "anuradhapura",
+        "photo": "wmDambulla"
       },
       {
         "day": 5,
-        "title": "Return to the airport"
+        "title": "Return to the airport",
+        "text": "Drive back to the airport (about 4 hours) or extend your trip to Kandy or the beach.",
+        "stops": [
+          "Hotel checkout",
+          "Airport drop-off"
+        ],
+        "point": "cmb"
       }
     ],
     "pricing": {
@@ -69,7 +107,14 @@
     ],
     "startPoint": "Colombo airport (CMB)",
     "_source": "ceylonshentours.com/packages, read 2026-11-30",
-    "loop": "sig8"
+    "loop": "sig8",
+    "route": [
+      "cmb",
+      "sigiriya",
+      "polonnaruwa",
+      "anuradhapura",
+      "cmb"
+    ]
   },
   {
     "slug": "hill-country",
@@ -90,27 +135,73 @@
     "itinerary": [
       {
         "day": 1,
-        "title": "Airport to Kandy"
+        "title": "Airport to Kandy",
+        "text": "Pickup at the airport and drive to Kandy (about 3 hours). Evening visit to the Temple of the Tooth and a walk around Kandy Lake.",
+        "stops": [
+          "Temple of the Tooth",
+          "Kandy Lake walk",
+          "Kandyan dance show (optional)"
+        ],
+        "point": "kandy",
+        "loop": "kandy3"
       },
       {
         "day": 2,
-        "title": "Peradeniya Gardens to Nuwara Eliya"
+        "title": "Peradeniya Gardens to Nuwara Eliya",
+        "text": "Royal Botanical Gardens at Peradeniya in the morning, then drive up into tea country (about 3 hours) with a stop at a tea factory on the way.",
+        "stops": [
+          "Royal Botanical Gardens",
+          "Tea factory and tasting",
+          "Drive to Nuwara Eliya"
+        ],
+        "point": "nuwara-eliya",
+        "loop": "tea2"
       },
       {
         "day": 3,
-        "title": "Nuwara Eliya"
+        "title": "Nuwara Eliya",
+        "text": "A slower day around Nuwara Eliya: Gregory Lake, Victoria Park, the colonial-era post office and a tea estate walk.",
+        "stops": [
+          "Gregory Lake",
+          "Victoria Park",
+          "Tea estate walk"
+        ],
+        "point": "nuwara-eliya",
+        "loop": "fogLake"
       },
       {
         "day": 4,
-        "title": "Horton Plains and the train to Ella"
+        "title": "Horton Plains and the train to Ella",
+        "text": "Leave around 5am to reach Horton Plains before the mist rolls in. Walk the 9 km loop to World's End and Baker's Falls (about 3 hours), then take the train to Ella if seats are available — otherwise we drive.",
+        "stops": [
+          "World's End walk",
+          "Baker's Falls",
+          "Train to Ella"
+        ],
+        "point": "horton",
+        "photo": "wmWorldsEnd"
       },
       {
         "day": 5,
-        "title": "Ella"
+        "title": "Ella",
+        "text": "Morning hike up Little Adam's Peak (about 45 minutes each way), then the Nine Arch Bridge and Ravana Falls.",
+        "stops": [
+          "Little Adam's Peak",
+          "Nine Arch Bridge",
+          "Ravana Falls"
+        ],
+        "point": "ella",
+        "loop": "arch1"
       },
       {
         "day": 6,
-        "title": "Return to the airport"
+        "title": "Return to the airport",
+        "text": "Drive back to the airport (about 5–6 hours via the Southern Expressway) or continue to the south coast or Yala.",
+        "stops": [
+          "Hotel checkout",
+          "Airport drop-off"
+        ],
+        "point": "cmb"
       }
     ],
     "pricing": {
@@ -145,7 +236,15 @@
     ],
     "startPoint": "Colombo airport (CMB)",
     "_source": "ceylonshentours.com/packages, read 2026-11-30",
-    "loop": "tea2"
+    "loop": "tea2",
+    "route": [
+      "cmb",
+      "kandy",
+      "nuwara-eliya",
+      "horton",
+      "ella",
+      "cmb"
+    ]
   },
   {
     "slug": "south-coast",
@@ -166,19 +265,50 @@
     "itinerary": [
       {
         "day": 1,
-        "title": "Airport to Galle"
+        "title": "Airport to Galle",
+        "text": "Pickup at the airport and drive south on the expressway to Galle (about 2.5 hours). Walk the fort and watch the sunset from the ramparts.",
+        "stops": [
+          "Airport pickup",
+          "Galle Fort walk",
+          "Sunset on the ramparts"
+        ],
+        "point": "galle",
+        "loop": "galle2"
       },
       {
         "day": 2,
-        "title": "Unawatuna beach"
+        "title": "Unawatuna beach",
+        "text": "A free day at Unawatuna. Snorkelling, Jungle Beach and the Japanese Peace Pagoda are all close by.",
+        "stops": [
+          "Beach time",
+          "Snorkelling",
+          "Jungle Beach"
+        ],
+        "point": "unawatuna",
+        "loop": "bch3"
       },
       {
         "day": 3,
-        "title": "Koggala and Mirissa"
+        "title": "Koggala and Mirissa",
+        "text": "Stilt fishermen at Koggala, a boat ride on Koggala Lake, and whale watching from Mirissa in season (boats leave around 6:30am).",
+        "stops": [
+          "Stilt fishermen",
+          "Koggala Lake boat ride",
+          "Whale watching (seasonal)"
+        ],
+        "point": "koggala",
+        "photo": "wmStilt"
       },
       {
         "day": 4,
-        "title": "Return to the airport"
+        "title": "Return to the airport",
+        "text": "Morning on the beach, then drive back to the airport (about 2.5–3 hours).",
+        "stops": [
+          "Beach time",
+          "Airport drop-off"
+        ],
+        "point": "cmb",
+        "loop": "coconutHill"
       }
     ],
     "pricing": {
@@ -213,7 +343,14 @@
     ],
     "startPoint": "Colombo airport (CMB)",
     "_source": "ceylonshentours.com/packages, read 2026-11-30",
-    "loop": "galle2"
+    "loop": "galle2",
+    "route": [
+      "cmb",
+      "galle",
+      "unawatuna",
+      "koggala",
+      "cmb"
+    ]
   },
   {
     "slug": "wildlife-safari",
@@ -234,23 +371,59 @@
     "itinerary": [
       {
         "day": 1,
-        "title": "Airport to Udawalawe"
+        "title": "Airport to Udawalawe",
+        "text": "Pickup at the airport and drive to Udawalawe (about 4 hours via the expressway). Afternoon jeep safari.",
+        "stops": [
+          "Airport pickup",
+          "Afternoon jeep safari"
+        ],
+        "point": "udawalawe",
+        "loop": "el1"
       },
       {
         "day": 2,
-        "title": "Udawalawe"
+        "title": "Udawalawe",
+        "text": "Morning safari, then the Elephant Transit Home at feeding time. Free afternoon by the pool or a second drive.",
+        "stops": [
+          "Morning safari",
+          "Elephant Transit Home",
+          "Optional afternoon safari"
+        ],
+        "point": "udawalawe",
+        "photo": "wmUdaCalf"
       },
       {
         "day": 3,
-        "title": "Udawalawe to Yala"
+        "title": "Udawalawe to Yala",
+        "text": "Drive to Tissamaharama near Yala (about 2 hours). Visit Kataragama, a temple town sacred to Buddhists, Hindus and Muslims, for the evening ceremony.",
+        "stops": [
+          "Drive to Yala",
+          "Kataragama evening puja"
+        ],
+        "point": "yala",
+        "photo": "yala"
       },
       {
         "day": 4,
-        "title": "Yala National Park"
+        "title": "Yala National Park",
+        "text": "Full-day or two half-day jeep safaris in Yala Block 1, the area with the highest leopard density.",
+        "stops": [
+          "Dawn safari",
+          "Afternoon safari"
+        ],
+        "point": "yala",
+        "photo": "yalaLeopard2"
       },
       {
         "day": 5,
-        "title": "Return to the airport"
+        "title": "Return to the airport",
+        "text": "Optional early safari, then drive back to the airport (about 5 hours).",
+        "stops": [
+          "Optional morning safari",
+          "Airport drop-off"
+        ],
+        "point": "cmb",
+        "photo": "wmSlothBear"
       }
     ],
     "pricing": {
@@ -285,7 +458,13 @@
     ],
     "startPoint": "Colombo airport (CMB)",
     "_source": "ceylonshentours.com/packages, read 2026-11-30",
-    "loop": "el1"
+    "loop": "el1",
+    "route": [
+      "cmb",
+      "udawalawe",
+      "yala",
+      "cmb"
+    ]
   },
   {
     "slug": "complete-sri-lanka",
@@ -313,43 +492,116 @@
     "itinerary": [
       {
         "day": 1,
-        "title": "Arrival and Colombo"
+        "title": "Arrival and Colombo",
+        "text": "Airport pickup and a short Colombo city tour: Galle Face Green, Pettah market and Gangaramaya Temple.",
+        "stops": [
+          "Airport pickup",
+          "Colombo city tour"
+        ],
+        "point": "colombo",
+        "photo": "colombo"
       },
       {
         "day": 2,
-        "title": "Colombo to Sigiriya"
+        "title": "Colombo to Sigiriya",
+        "text": "Drive to the Cultural Triangle (about 4 hours), stopping at Dambulla Cave Temple.",
+        "stops": [
+          "Dambulla Cave Temple",
+          "Village tour"
+        ],
+        "point": "sigiriya",
+        "photo": "wmDambulla"
       },
       {
         "day": 3,
-        "title": "Sigiriya and Polonnaruwa"
+        "title": "Sigiriya and Polonnaruwa",
+        "text": "Climb Sigiriya Rock early, then the ancient city of Polonnaruwa in the afternoon.",
+        "stops": [
+          "Sigiriya Rock climb",
+          "Polonnaruwa ancient city"
+        ],
+        "point": "polonnaruwa",
+        "loop": "sig8"
       },
       {
         "day": 4,
-        "title": "Kandy"
+        "title": "Kandy",
+        "text": "Drive to Kandy (about 2.5 hours) via a spice garden. Temple of the Tooth in the evening.",
+        "stops": [
+          "Spice garden",
+          "Temple of the Tooth",
+          "Kandyan dance show (optional)"
+        ],
+        "point": "kandy",
+        "photo": "tooth"
       },
       {
         "day": 5,
-        "title": "Kandy to Nuwara Eliya"
+        "title": "Kandy to Nuwara Eliya",
+        "text": "Royal Botanical Gardens, then up into tea country with a tea factory visit.",
+        "stops": [
+          "Royal Botanical Gardens",
+          "Tea factory",
+          "Nuwara Eliya town"
+        ],
+        "point": "nuwara-eliya",
+        "loop": "tea2"
       },
       {
         "day": 6,
-        "title": "Train to Ella"
+        "title": "Train to Ella",
+        "text": "The hill country train from Nanu Oya to Ella (about 3 hours), then the Nine Arch Bridge.",
+        "stops": [
+          "Train to Ella",
+          "Nine Arch Bridge",
+          "Little Adam's Peak"
+        ],
+        "point": "ella",
+        "loop": "arch1"
       },
       {
         "day": 7,
-        "title": "Ella to Yala"
+        "title": "Ella to Yala",
+        "text": "Drive down to Yala (about 2.5 hours) for an afternoon jeep safari.",
+        "stops": [
+          "Drive to Yala",
+          "Afternoon jeep safari"
+        ],
+        "point": "yala",
+        "photo": "wmLeopard"
       },
       {
         "day": 8,
-        "title": "Yala to Galle"
+        "title": "Yala to Galle",
+        "text": "Optional dawn safari, then along the coast to Galle (about 3.5 hours). Evening in Galle Fort.",
+        "stops": [
+          "Optional morning safari",
+          "Drive to Galle",
+          "Galle Fort"
+        ],
+        "point": "galle",
+        "loop": "galle2"
       },
       {
         "day": 9,
-        "title": "South coast"
+        "title": "South coast",
+        "text": "A beach day: Unawatuna, stilt fishermen at Koggala, or whale watching from Mirissa in season.",
+        "stops": [
+          "Beach time",
+          "Stilt fishermen",
+          "Whale watching (seasonal)"
+        ],
+        "point": "mirissa",
+        "photo": "wmStilt"
       },
       {
         "day": 10,
-        "title": "Departure"
+        "title": "Departure",
+        "text": "Drive back to the airport (about 2.5–3 hours).",
+        "stops": [
+          "Airport drop-off"
+        ],
+        "point": "cmb"
       }
     ],
     "pricing": {
@@ -385,6 +637,19 @@
     ],
     "startPoint": "Colombo airport (CMB)",
     "_source": "ceylonshentours.com/packages, read 2026-11-30",
-    "loop": "nineArchPx"
+    "loop": "nineArchPx",
+    "route": [
+      "cmb",
+      "colombo",
+      "sigiriya",
+      "polonnaruwa",
+      "kandy",
+      "nuwara-eliya",
+      "ella",
+      "yala",
+      "galle",
+      "mirissa",
+      "cmb"
+    ]
   }
 ]

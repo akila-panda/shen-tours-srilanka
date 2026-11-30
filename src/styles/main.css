@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './v2.css';
+@import './pages.css';
 
 /*
  * Design tokens: "The Road Book" (doc 09). Shen's route notebook: laterite road-red, tea-dark

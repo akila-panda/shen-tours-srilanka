@@ -1,0 +1,20 @@
+<!-- Page opening (doc 12): full-bleed clip over a photo (the photo is the LCP image and the
+     fallback), breadcrumbs, kicker, title. Params: loop, photoKey, kicker, title, lead, crumbs
+     (array of {name, href}). The block slot holds the fact strip / buttons. -->
+<header class="opening" data-opening data-section="opening">
+  <div class="opening-media" aria-hidden="true">
+    {{#with (photo @root.photos photoKey)}}<img src="{{src}}" srcset="{{srcset}}" sizes="100vw" alt="" width="1280" height="853" fetchpriority="high" />{{/with}}
+    {{#if loop}}<video class="opening-video" muted loop playsinline preload="none" poster="/media/loops/{{loop}}-hd.webp" data-opening-video><source src="/media/loops/{{loop}}-hd.mp4" type="video/mp4" /></video>{{/if}}
+  </div>
+  <div class="wrap opening-inner">
+    {{#if crumbs.length}}
+    <nav class="crumbs" aria-label="{{t 'crumbs.label'}}">
+      <ol>{{#each crumbs}}<li>{{#if href}}<a href="{{href}}">{{name}}</a>{{else}}<span aria-current="page">{{name}}</span>{{/if}}</li>{{/each}}</ol>
+    </nav>
+    {{/if}}
+    {{#if kicker}}<p class="opening-kicker">{{kicker}}</p>{{/if}}
+    <h1 class="opening-title" data-split>{{title}}</h1>
+    {{#if lead}}<p class="opening-lead">{{lead}}</p>{{/if}}
+    {{> @partial-block}}
+  </div>
+</header>

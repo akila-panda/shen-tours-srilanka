@@ -1,0 +1,87 @@
+{
+ "cmb": {
+  "name": "Colombo airport (CMB)",
+  "lat": 7.18,
+  "lon": 79.88
+ },
+ "colombo": {
+  "name": "Colombo",
+  "lat": 6.93,
+  "lon": 79.85
+ },
+ "sigiriya": {
+  "name": "Sigiriya",
+  "lat": 7.957,
+  "lon": 80.76
+ },
+ "dambulla": {
+  "name": "Dambulla",
+  "lat": 7.86,
+  "lon": 80.65
+ },
+ "polonnaruwa": {
+  "name": "Polonnaruwa",
+  "lat": 7.94,
+  "lon": 81.0
+ },
+ "anuradhapura": {
+  "name": "Anuradhapura",
+  "lat": 8.31,
+  "lon": 80.4
+ },
+ "minneriya": {
+  "name": "Minneriya",
+  "lat": 8.03,
+  "lon": 80.9
+ },
+ "kandy": {
+  "name": "Kandy",
+  "lat": 7.29,
+  "lon": 80.63
+ },
+ "nuwara-eliya": {
+  "name": "Nuwara Eliya",
+  "lat": 6.95,
+  "lon": 80.78
+ },
+ "horton": {
+  "name": "Horton Plains",
+  "lat": 6.8,
+  "lon": 80.8
+ },
+ "ella": {
+  "name": "Ella",
+  "lat": 6.87,
+  "lon": 81.05
+ },
+ "udawalawe": {
+  "name": "Udawalawe",
+  "lat": 6.47,
+  "lon": 80.89
+ },
+ "yala": {
+  "name": "Yala",
+  "lat": 6.37,
+  "lon": 81.4
+ },
+ "galle": {
+  "name": "Galle",
+  "lat": 6.03,
+  "lon": 80.22
+ },
+ "unawatuna": {
+  "name": "Unawatuna",
+  "lat": 6.01,
+  "lon": 80.25
+ },
+ "koggala": {
+  "name": "Koggala",
+  "lat": 5.99,
+  "lon": 80.32
+ },
+ "mirissa": {
+  "name": "Mirissa",
+  "lat": 5.95,
+  "lon": 80.46
+ }
+}

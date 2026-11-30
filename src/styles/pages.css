@@ -1,0 +1,720 @@
+/*
+ * Inner pages (doc 12). Shared blocks first, then per-page parts. Tokens from main.css.
+ */
+
+/* ---------- Opening ---------- */
+@layer components {
+  .opening {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: min(92svh, 56rem);
+    overflow: hidden;
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .opening-media,
+  .opening-media img,
+  .opening-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .opening-video {
+    opacity: 0;
+    transition: opacity 0.8s var(--ease-out);
+  }
+  .opening-video.is-on {
+    opacity: 1;
+  }
+  .opening-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgb(22 35 27 / 0.92) 0%, rgb(22 35 27 / 0.45) 42%, rgb(22 35 27 / 0.1) 70%),
+      linear-gradient(to bottom, rgb(22 35 27 / 0.55), transparent 22%);
+  }
+  .opening-inner {
+    position: relative;
+    z-index: 1;
+    padding-block: calc(var(--spacing-header) + 3rem) clamp(2rem, 5vw, 3.5rem);
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    font-size: var(--text-small);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 0.5rem;
+    opacity: 0.6;
+  }
+  .crumbs a {
+    text-underline-offset: 0.2em;
+  }
+  .opening-kicker {
+    margin-top: 1.25rem;
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ticket-yellow);
+  }
+  .opening-title {
+    max-width: 18ch;
+    margin-top: 0.4rem;
+    font-size: clamp(3rem, 8.5vw, 6rem);
+    line-height: 0.88;
+  }
+  html[lang='pl'] .opening-title {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+  }
+  .opening-lead {
+    max-width: 38rem;
+    margin-top: 1rem;
+    font-size: var(--text-body-lg);
+  }
+
+  /* Fact strip */
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+  .facts li {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--color-line-light);
+    border-radius: var(--radius-md);
+    background: rgb(22 35 27 / 0.45);
+    backdrop-filter: blur(6px);
+  }
+  .facts span {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .facts b {
+    font-weight: 600;
+  }
+  .facts .facts-price {
+    background: var(--color-ticket-yellow);
+    color: var(--color-ink);
+    border-color: transparent;
+  }
+  .facts-price b {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  .facts-price small {
+    font-size: 0.75rem;
+  }
+
+  /* Sub-nav */
+  .subnav {
+    position: sticky;
+    top: var(--spacing-header);
+    z-index: 30;
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .subnav-in {
+    position: relative;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .subnav a {
+    flex: none;
+    padding: 1rem 0.85rem;
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-ink-soft);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .subnav a[aria-current],
+  .subnav a:hover {
+    color: var(--color-ink);
+  }
+  .subnav-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background: var(--color-laterite);
+  }
+}
+
+/* ---------- Tour page body ---------- */
+@layer components {
+  .tp-grid {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem) var(--spacing-section);
+  }
+  @media (min-width: 1100px) {
+    .tp-grid {
+      grid-template-columns: minmax(0, 1fr) 22.5rem;
+      gap: clamp(2.5rem, 4vw, 4.5rem);
+      align-items: start;
+    }
+    .tp-aside {
+      position: sticky;
+      top: calc(var(--spacing-header) + 4.5rem);
+    }
+  }
+  .tp-sec {
+    scroll-margin-top: 9rem;
+  }
+  .tp-sec + .tp-sec {
+    margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  }
+  .tp-h {
+    font-size: var(--text-display-md);
+    line-height: var(--text-display-md--line-height);
+  }
+  .tp-h3 {
+    margin-block: 2rem 0.9rem;
+    font-size: var(--text-display-sm);
+  }
+  .tp-lead {
+    max-width: 44rem;
+    margin-top: 1rem;
+    font-size: var(--text-body-lg);
+  }
+  .tp-note {
+    margin-top: 0.6rem;
+    color: var(--color-ink-soft);
+  }
+  .tp-suits {
+    margin-top: 1.25rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-md);
+    background: var(--color-wash);
+  }
+  .tp-hl {
+    display: grid;
+    gap: 0.6rem 2rem;
+  }
+  @media (min-width: 700px) {
+    .tp-hl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .tp-inc {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 700px) {
+    .tp-inc {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .tp-callout {
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    border: 1.5px dashed var(--color-laterite);
+    border-radius: var(--radius-md);
+    font-size: var(--text-small);
+  }
+
+  /* Route map */
+  .routemap {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: var(--color-wash);
+  }
+  @media (min-width: 760px) {
+    .routemap {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      align-items: center;
+    }
+  }
+  .routemap svg {
+    width: 100%;
+    max-height: 34rem;
+    overflow: visible;
+  }
+  .routemap-land {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 1.4;
+  }
+  .routemap-line-bg {
+    fill: none;
+    stroke: var(--color-line);
+    stroke-width: 3;
+    stroke-dasharray: 5 6;
+  }
+  .routemap-line {
+    fill: none;
+    stroke: var(--color-laterite);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+  .routemap-stop circle {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 2.5;
+    transition: r var(--duration-fast) var(--ease-out), fill var(--duration-fast);
+  }
+  .routemap-stop text {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    fill: var(--color-ink);
+    paint-order: stroke;
+    stroke: var(--color-paper);
+    stroke-width: 4px;
+  }
+  .routemap-stop.is-on circle {
+    r: 9;
+    fill: var(--color-laterite);
+  }
+  .routemap-list {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .routemap-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: var(--radius-md);
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+  .routemap-list li.is-on {
+    background: var(--color-paper);
+  }
+  .routemap-list b {
+    display: block;
+  }
+  .routemap-list small {
+    color: var(--color-ink-soft);
+  }
+  .routemap-n {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-ticket);
+    font-weight: 700;
+  }
+  .routemap-list li.is-on .routemap-n {
+    background: var(--color-laterite);
+  }
+
+  /* Day timeline */
+  .days {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+  }
+  .day {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    gap: 1rem;
+  }
+  .day-rail {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .day-rail::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -1.5rem;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--color-line) 0 6px, transparent 6px 12px);
+  }
+  .day:last-child .day-rail::before {
+    bottom: auto;
+    height: 2.6rem;
+  }
+  .day-rail span {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-ticket);
+    font-weight: 700;
+  }
+  .day-card {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+    box-shadow: 0 1px 0 var(--color-line), 0 18px 40px -34px rgb(22 35 27 / 0.6);
+  }
+  @media (min-width: 760px) {
+    .day-card {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+    }
+  }
+  .day-media {
+    position: relative;
+    min-height: 13rem;
+    aspect-ratio: 4 / 3;
+    background: var(--color-mist);
+    overflow: hidden;
+  }
+  @media (min-width: 760px) {
+    .day-media {
+      aspect-ratio: auto;
+    }
+  }
+  .day-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .day-media-road {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--color-laterite);
+  }
+  .day-media-road svg {
+    width: 60%;
+  }
+  .day-place {
+    position: absolute;
+    left: 0.8rem;
+    top: 0.8rem;
+    z-index: 1;
+  }
+  .day-body {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.2rem 1.3rem 1.4rem;
+  }
+  .day-kicker {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-laterite-deep);
+  }
+  .day-body h3 {
+    font-size: var(--text-display-sm);
+    line-height: var(--text-display-sm--line-height);
+  }
+  .day-body p {
+    color: var(--color-ink-soft);
+  }
+  .day-stops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.2rem;
+  }
+  .day-stops li {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-wash);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  /* Contact sheet */
+  .sheet {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 9rem;
+    grid-auto-flow: dense;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 700px) {
+    .sheet {
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 10rem;
+    }
+  }
+  .sheet-item:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .sheet-item:nth-child(6n) {
+    grid-row: span 2;
+  }
+  .sheet-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: zoom-in;
+    background: var(--color-mist);
+  }
+  .sheet-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale var(--duration-slow) var(--ease-out-expo);
+  }
+  .sheet-btn:hover img {
+    scale: 1.05;
+  }
+  .sheet-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    translate: -50% -50%;
+  }
+
+  /* Fare ticket */
+  .fare {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.4rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+    box-shadow: 0 1px 0 var(--color-line), 0 30px 60px -40px rgb(22 35 27 / 0.6);
+    border: 1px solid var(--color-line);
+    scroll-margin-top: 8rem;
+  }
+  .fare-kicker {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-laterite-deep);
+  }
+  .fare-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+  .fare-price b {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 3rem;
+    line-height: 0.9;
+  }
+  .fare-price small,
+  .fare-price span,
+  .fare-tiers,
+  .fare-note,
+  .fare-reply {
+    font-size: var(--text-small);
+    color: var(--color-ink-soft);
+  }
+  .fare-steppers {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .stepper {
+    display: grid;
+    grid-template-columns: 1fr 2.6rem 2.2rem 2.6rem;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.4rem 0.4rem 0.8rem;
+    border: 1.5px solid var(--color-line);
+    border-radius: var(--radius-md);
+  }
+  .stepper-label {
+    font-weight: 600;
+    font-size: var(--text-small);
+  }
+  .stepper button {
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 0;
+    border-radius: calc(var(--radius-md) - 3px);
+    background: var(--color-wash);
+    color: var(--color-ink);
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+  .stepper button:hover {
+    background: var(--color-mist);
+  }
+  .stepper output {
+    display: block;
+    text-align: center;
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .fare-est {
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-md);
+    background: var(--color-wash);
+    font-weight: 600;
+    font-size: var(--text-small);
+  }
+  .fare-offers {
+    margin-top: 1rem;
+  }
+
+  /* Phone price bar */
+  .farebar {
+    display: none;
+  }
+  @media (max-width: 1099.98px) {
+    .farebar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 42;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.6rem var(--spacing-gutter) calc(0.6rem + env(safe-area-inset-bottom));
+      background: var(--color-paper);
+      border-top: 1px solid var(--color-line);
+      box-shadow: 0 -10px 30px -18px rgb(0 0 0 / 0.35);
+      transition: translate var(--duration-base) var(--ease-out-expo);
+    }
+    .farebar.is-hidden {
+      translate: 0 110%;
+    }
+    .farebar b {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.7rem;
+    }
+    .farebar small,
+    .farebar span {
+      font-size: var(--text-small);
+      color: var(--color-ink-soft);
+    }
+    .has-farebar .action-bar {
+      display: none;
+    }
+    .has-farebar .trip-tab {
+      bottom: calc(4.6rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Viewer */
+  .viewer {
+    width: 100vw;
+    max-width: none;
+    height: 100svh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(10 16 12 / 0.96);
+    color: var(--color-paper);
+  }
+  .viewer::backdrop {
+    background: rgb(10 16 12 / 0.9);
+  }
+  .viewer-stage {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 4rem 1rem;
+    touch-action: pan-y;
+  }
+  .viewer-stage img,
+  .viewer-stage video {
+    max-width: min(100%, 90rem);
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+  }
+  .viewer-nav {
+    position: absolute;
+    top: 50%;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.6rem;
+    translate: 0 -50%;
+    cursor: pointer;
+  }
+  .viewer-nav.is-prev {
+    left: 1rem;
+  }
+  .viewer-nav.is-next {
+    right: 1rem;
+  }
+  .viewer-count {
+    position: absolute;
+    left: 50%;
+    bottom: 1.25rem;
+    translate: -50% 0;
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .tp-reviews {
+    padding-block: var(--spacing-section);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .tp-reviews-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  @media (min-width: 900px) {
+    .tp-reviews-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .tp-related {
+    padding-block: var(--spacing-section);
+    background: var(--color-wash);
+  }
+  .tp-related .tours2-grid {
+    margin-top: 2rem;
+  }
+}

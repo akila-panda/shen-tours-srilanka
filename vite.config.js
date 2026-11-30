@@ -1,5 +1,5 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import handlebars from 'vite-plugin-handlebars';
 import { defineConfig } from 'vite';
@@ -179,6 +179,13 @@ const PHOTOS = {
   wmHaputaleFog: { alt: 'Tea fields in fog near Haputale', credit: 'Vyacheslav Argenberg, Wikimedia Commons, CC BY 4.0' },
   wmSlothBear: { alt: 'A sloth bear in Yala National Park', credit: 'Charles J. Sharp, Wikimedia Commons, CC BY-SA 4.0' },
   yalaLeopard2: { alt: 'A leopard crossing the road in Yala' },
+  wmDambulla: { alt: 'Buddha statues inside the Dambulla cave temple', credit: 'Balou46, Wikimedia Commons, CC BY-SA 3.0' },
+  wmMinneriyaTank: { alt: 'An elephant walking back to the herd at Minneriya', credit: 'Eli Solidum, Wikimedia Commons, CC BY-SA 4.0' },
+  wmBakers: { alt: "Baker's Falls in Horton Plains National Park", credit: 'A.Savin, Wikimedia Commons, FAL' },
+  wmRavana: { alt: 'Ravana Falls near Ella', credit: 'A.Savin, Wikimedia Commons, FAL' },
+  wmStClairs: { alt: "St Clair's Falls near Talawakelle in the tea country", credit: 'Jakub Hałun, Wikimedia Commons, CC BY 4.0' },
+  wmLittleAdams: { alt: "The view from Little Adam's Peak near Ella", credit: 'A.Savin, Wikimedia Commons, FAL' },
+  wmHaputaleClouds: { alt: 'Tea plantations in the clouds near Haputale', credit: 'Vyacheslav Argenberg, Wikimedia Commons, CC BY 4.0' },
 };
 
 // Self-hosted copies (tools/make_images.py, H13): every photo with a file in public/media/img is
@@ -267,6 +274,141 @@ const DEST_AREAS = [
   ['coast', 'dest.coast'],
 ];
 
+
+// ---------- Map of Sri Lanka (doc 12: route lines, destination pins) ----------
+// Equirectangular projection into a 360×600 box; coastline from ~30 coastal points, smoothed.
+const MAP = { w: 360, h: 600, lon0: 79.55, lon1: 82.0, lat0: 5.82, lat1: 9.95 };
+const proj = (lat, lon) => [
+  +(((lon - MAP.lon0) / (MAP.lon1 - MAP.lon0)) * MAP.w).toFixed(1),
+  +(((MAP.lat1 - lat) / (MAP.lat1 - MAP.lat0)) * MAP.h).toFixed(1),
+];
+const COAST = [
+  [9.83, 80.23], [9.55, 80.6], [9.27, 80.81], [8.95, 81.0], [8.57, 81.23], [8.2, 81.4], [7.92, 81.56], [7.72, 81.7],
+  [7.41, 81.83], [6.88, 81.84], [6.52, 81.7], [6.33, 81.5], [6.21, 81.33], [6.12, 81.12], [6.02, 80.79], [5.92, 80.59],
+  [5.94, 80.45], [6.03, 80.21], [6.14, 80.1], [6.42, 79.99], [6.58, 79.96], [6.93, 79.84], [7.21, 79.83], [7.58, 79.79],
+  [8.0, 79.82], [8.23, 79.73], [8.45, 79.85], [8.75, 79.92], [8.98, 79.9], [9.3, 80.05], [9.45, 80.15], [9.6, 80.05],
+  [9.66, 79.9], [9.72, 80.02], [9.81, 80.05],
+];
+// Catmull-Rom → cubic Bézier through points (closed or open).
+function smoothPath(pts, closed) {
+  if (pts.length < 2) return '';
+  const P = closed ? [pts[pts.length - 1], ...pts, pts[0], pts[1]] : [pts[0], ...pts, pts[pts.length - 1]];
+  let d = `M${P[1][0]},${P[1][1]}`;
+  for (let i = 1; i < P.length - 2; i++) {
+    const [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0]},${p2[1]}`;
+  }
+  return closed ? `${d} Z` : d;
+}
+const COAST_PATH = smoothPath(COAST.map(([a, b]) => proj(a, b)), true);
+// Route map for a list of place keys (places.json). Consecutive duplicates are dropped.
+function routeMap(keys, D = (x) => x) {
+  const places = readJson('places');
+  const stops = keys.filter((k, i) => k !== keys[i - 1] && places[k]).map((k, i) => {
+    const [x, y] = proj(places[k].lat, places[k].lon);
+    return { key: k, name: D(places[k].name), x, y, n: i + 1, leftPct: ((x / MAP.w) * 100).toFixed(2), topPct: ((y / MAP.h) * 100).toFixed(2) };
+  });
+  // Zoom to the route (with room for labels), never tighter than a third of the island.
+  const xs = stops.map((s) => s.x);
+  const ys = stops.map((s) => s.y);
+  let [x0, x1, y0, y1] = [Math.min(...xs) - 50, Math.max(...xs) + 110, Math.min(...ys) - 50, Math.max(...ys) + 50];
+  const minW = MAP.w * 0.62;
+  const minH = MAP.h * 0.45;
+  if (x1 - x0 < minW) [x0, x1] = [(x0 + x1) / 2 - minW / 2, (x0 + x1) / 2 + minW / 2];
+  if (y1 - y0 < minH) [y0, y1] = [(y0 + y1) / 2 - minH / 2, (y0 + y1) / 2 + minH / 2];
+  const vb = [x0, y0, x1 - x0, y1 - y0].map((v) => v.toFixed(0)).join(' ');
+  return { w: MAP.w, h: MAP.h, vb, coast: COAST_PATH, line: smoothPath(stops.map((s) => [s.x, s.y]), false), stops };
+}
+
+// Breadcrumb trail per page type.
+function crumbsFor(page, lang, tk, D) {
+  if (!page.type) return [];
+  const L = siteLinks(lang);
+  const home = { name: tk('crumbs.home'), href: L.home };
+  const STATIC = { tours: 'nav.tours', transfers: 'nav.transfers', destinations: 'nav.destinations', plan: 'nav.plan', info: 'nav.info', about: 'nav.about', reviews: 'crumbs.reviews', contact: 'menu.contact', terms: 'crumbs.terms' };
+  if (STATIC[page.type]) return [home, { name: tk(STATIC[page.type]) }];
+  if (page.type === 'tour') {
+    const t = readJson('tours').find((x) => x.slug === page.slug);
+    return [home, { name: tk('nav.tours'), href: L.tours }, { name: D(t?.title ?? '') }];
+  }
+  if (page.type === 'dest') {
+    const d = readJson('destinations').find((x) => x.slug === page.slug);
+    return [home, { name: tk('nav.destinations'), href: L.destinations }, { name: D(d?.name ?? '') }];
+  }
+  return [home];
+}
+
+// Tour detail: day media, route map, gallery and "pairs well with".
+function tourPageContext(tour, tours, D, lang) {
+  if (!tour) return null;
+  const places = readJson('places');
+  const dests = readJson('destinations');
+  const days = tour.itinerary.map((d) => ({
+    ...d,
+    placeName: places[d.point] ? D(places[d.point].name) : null,
+    n: String(d.day).padStart(2, '0'),
+  }));
+  const map = routeMap(tour.route ?? ['cmb', ...days.map((d) => d.point)], D);
+  // Each map stop lists the days spent there.
+  map.stops = map.stops.map((st) => ({ ...st, days: days.filter((d) => d.point === st.key).map((d) => d.day) }));
+  const keys = new Set();
+  days.forEach((d) => d.photo && keys.add(d.photo));
+  (tour.stops ?? []).forEach((slug) => {
+    const dst = dests.find((x) => x.slug === slug);
+    if (dst) [dst.photo?.key, ...(dst.gallery ?? [])].forEach((k) => k && keys.add(k));
+  });
+  const loops = [...new Set(days.map((d) => d.loop).filter(Boolean))];
+  const gallery = [
+    ...loops.slice(0, 2).map((l) => ({ loop: l })),
+    ...[...keys].filter((k) => PHOTOS[k]).slice(0, 10).map((k) => ({ photo: k })),
+  ];
+  const order = tour.slug === 'south-coast' ? ['cultural-triangle', 'hill-country'] : ['south-coast'];
+  const related = [
+    ...order.map((sl) => tours.find((t) => t.slug === sl)),
+    ...tours.filter((t) => t.slug !== tour.slug && !order.includes(t.slug) && (t.tags ?? []).some((g) => (tour.tags ?? []).includes(g))),
+  ].filter((t) => t && t.slug !== tour.slug).slice(0, 3);
+  return {
+    ...tour,
+    days,
+    map,
+    gallery,
+    related,
+    openLoop: tour.loop,
+    openPhoto: tour.photo?.key,
+    jsonLd: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'TouristTrip',
+      name: D(tour.title),
+      description: D(tour.intro ?? tour.summary),
+      touristType: D(tour.suits ?? ''),
+      itinerary: { '@type': 'ItemList', itemListElement: days.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: D(d.title) })) },
+      offers: { '@type': 'Offer', price: (tour.pricing.from / 100).toFixed(2), priceCurrency: tour.pricing.currency },
+      inLanguage: lang,
+    }).replace(/</g, '\\u003c'),
+  };
+}
+
+// Header / footer link targets for a language. A page that isn't built yet points at the homepage.
+function siteLinks(lang) {
+  const P = lang === 'pl' ? '/pl' : '';
+  const home = `${P}/`;
+  const at = (type, seg, anchor) => (hasPartial(type) ? `${P}/${seg}/` : `${home}#${anchor}`);
+  return {
+    home,
+    tours: at('tours', 'tours', 'tours'),
+    transfers: at('transfers', 'airport-transfers', 'book'),
+    destinations: at('destinations', 'destinations', 'destinations'),
+    plan: at('plan', 'plan-my-trip', 'how'),
+    info: at('info', 'travel-info', 'before'),
+    about: at('about', 'about', 'guide'),
+    reviews: at('reviews', 'reviews', 'guide'),
+    contact: at('contact', 'contact', 'contact'),
+    terms: at('terms', 'payment-terms', 'how'),
+  };
+}
+
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 // Numbers section (homepage section 8). "100+" → { value: 100, suffix: '+' } for the count-up.
@@ -341,6 +483,100 @@ function seasonsContext(lang, D, waLink) {
   });
 }
 
+// ---------- Inner pages (doc 12): generated from data, en + pl ----------
+// Every page type has a partial `partials/page-<type>.hbs`; a type without a partial yet is skipped.
+// Each page gets a tiny HTML entry (written below, committed) and a row in `pages`.
+const LANGS = [
+  { lang: 'en', prefix: '' },
+  { lang: 'pl', prefix: '/pl' },
+];
+const STATIC_PAGES = [
+  // [type, path segment]
+  ['tours', 'tours'],
+  ['transfers', 'airport-transfers'],
+  ['destinations', 'destinations'],
+  ['plan', 'plan-my-trip'],
+  ['info', 'travel-info'],
+  ['about', 'about'],
+  ['reviews', 'reviews'],
+  ['contact', 'contact'],
+  ['terms', 'payment-terms'],
+];
+const hasPartial = (type) => existsSync(resolve(root, 'partials', `page-${type}.hbs`));
+const clip = (str, n) => (str.length <= n ? str : `${str.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
+
+function innerPages() {
+  const out = [];
+  const tours = readJson('tours').filter((t) => t.status === 'published');
+  const dests = readJson('destinations');
+  for (const { lang, prefix } of LANGS) {
+    const tk = (key, vars) => translate(lang, key, vars);
+    const D = (text) => translateData(lang, text);
+    const add = (type, seg, extra = {}) => {
+      if (!hasPartial(type)) return;
+      const path = `${prefix}/${seg}/`;
+      out.push({ type, lang, path, file: `${path.slice(1)}index.html`, altPath: `${prefix ? '' : '/pl'}/${seg}/`, ...extra });
+    };
+    for (const [type, seg] of STATIC_PAGES) {
+      add(type, seg, { title: tk(`seo.${type}.title`), description: tk(`seo.${type}.desc`) });
+    }
+    for (const t of tours) {
+      add('tour', `tours/${t.slug}`, {
+        slug: t.slug,
+        title: clip(tk('seo.tour.title', { title: D(t.title), days: t.durationDays }), 60),
+        description: clip(tk('seo.tour.desc', { summary: D(t.summary ?? t.title), price: helpers.money(t.pricing.from, t.pricing.currency) }), 155),
+      });
+    }
+    for (const d of dests) {
+      add('dest', `destinations/${d.slug}`, {
+        slug: d.slug,
+        title: clip(tk('seo.dest.title', { name: D(d.name) }), 60),
+        description: clip(tk('seo.dest.desc', { name: D(d.name), text: D(d.text ?? d.tagline ?? d.region) }), 155),
+      });
+    }
+  }
+  return out;
+}
+
+const PAGE_SHELL = (type) => `<!doctype html>
+<html lang="{{htmlLang}}" class="{{#if page.dark}}has-hero{{/if}}">
+  <head>
+    {{> head-seo}}
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body class="page-inner page-${type}">
+    {{> header}}
+    {{> trip-slip}}
+    <main id="main">
+{{> page-${type}}}
+    </main>
+    {{> footer}}
+  </body>
+</html>
+`;
+
+// Write (or refresh) the HTML entries, and register their SEO rows. Called once, below `helpers`.
+function writeInner() {
+const INNER = innerPages();
+for (const pg of INNER) {
+  const file = resolve(root, pg.file);
+  const html = PAGE_SHELL(pg.type);
+  mkdirSync(dirname(file), { recursive: true });
+  if (!existsSync(file) || readFileSync(file, 'utf8') !== html) writeFileSync(file, html);
+  pages[`/${pg.file}`] = { title: pg.title, description: pg.description, path: pg.path, index: true, lang: pg.lang === 'pl' ? 'pl' : undefined, type: pg.type, slug: pg.slug, altPath: pg.altPath, dark: true };
+}
+
+// sitemap.xml (needs business.domain; until then a relative list is still useful for checks).
+{
+  const domain = readJson('business').domain;
+  const base = domain ? `https://${domain}` : '';
+  const urls = ['/', '/pl/', ...INNER.map((p) => p.path)].map((u) => `  <url><loc>${base}${u}</loc></url>`).join('\n');
+  mkdirSync(resolve(root, 'public'), { recursive: true });
+  writeFileSync(resolve(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+}
+return INNER;
+}
+
 function context(pagePath) {
   const page = pages[pagePath] ?? pages['/index.html'];
   const lang = page.lang ?? 'en';
@@ -375,6 +611,7 @@ function context(pagePath) {
       topHighlights: (t.highlights ?? []).slice(0, 3),
       hotelsText: t.hotelsIncluded === true ? tk('tours.hotelsIn') : t.hotelsIncluded === false ? tk('tours.hotelsOut') : null,
       itineraryUrl: waLink(`Hi Shen, could you send me the itinerary for the ${t.title} tour?`),
+      url: hasPartial('tour') ? `${lang === 'pl' ? '/pl' : ''}/tours/${t.slug}/` : '#tours',
       // Until tour pages exist (Draft 2), each tour opens a WhatsApp quote request for it.
       quoteUrl: waLink(`Hi Shen, I'd like a quote for the ${t.title} tour.`),
     }));
@@ -397,11 +634,22 @@ function context(pagePath) {
     lang,
     htmlLang: lang === 'pl' ? 'pl' : 'en-GB',
     ogLocale: lang === 'pl' ? 'pl_PL' : 'en_GB',
-    langSwitch: lang === 'pl' ? { href: '/', code: 'en', text: 'EN', name: 'English' } : { href: '/pl/', code: 'pl', text: 'PL', name: 'Polski' },
+    langSwitch: lang === 'pl' ? { href: page.altPath ?? '/', code: 'en', text: 'EN', name: 'English' } : { href: page.altPath ?? '/pl/', code: 'pl', text: 'PL', name: 'Polski' },
+    // Site links (doc 12). Inner pages exist only once their partial exists; until then the link
+    // falls back to the homepage section.
+    links: siteLinks(lang),
+    isHome: !page.type,
+    pageType: page.type ?? 'home',
     // hreflang pairs only once both versions are indexable.
-    alternates: both ? [{ hreflang: 'en', path: '/' }, { hreflang: 'pl', path: '/pl/' }, { hreflang: 'x-default', path: '/' }] : [],
+    alternates: both
+      ? (() => {
+          const en = lang === 'pl' ? page.altPath ?? '/' : page.path;
+          const pl = lang === 'pl' ? page.path : page.altPath ?? '/pl/';
+          return [{ hreflang: 'en', path: en }, { hreflang: 'pl', path: pl }, { hreflang: 'x-default', path: en }];
+        })()
+      : [],
     i18nJs: JSON.stringify(jsDict).replace(/</g, '\\u003c'),
-    jsonLd: page.index ? jsonLd(business, tours, readJson('faqs').map((f) => ({ q: D(f.q), a: D(f.a) })), lang, tk, D, tkn) : null,
+    jsonLd: page.index && !page.type ? jsonLd(business, tours, readJson('faqs').map((f) => ({ q: D(f.q), a: D(f.a) })), lang, tk, D, tkn) : null,
     // "Get a free quote" / "Plan my tour" open WhatsApp until the booking page exists (Draft 2).
     quoteUrl: waDigits
       ? `https://wa.me/${waDigits}?text=${encodeURIComponent("Hi Shen, I'd like a free quote for a private Sri Lanka tour.")}`
@@ -440,6 +688,16 @@ function context(pagePath) {
       const tour = tours.find((t) => t.slug === r.tour);
       return { ...r, tourTitle: tour?.title ?? null };
     }),
+    // Breadcrumbs for inner pages (rendered by partials/opening.hbs, plus BreadcrumbList JSON-LD).
+    crumbs: crumbsFor(page, lang, tk, D),
+    crumbsLd: (() => {
+      const c = crumbsFor(page, lang, tk, D);
+      if (!c.length) return null;
+      const base = business.domain ? `https://${business.domain}` : '';
+      return JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: c.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: `${base}${x.href ?? page.path}` })) }).replace(/</g, '\\u003c');
+    })(),
+    // Tour detail page (doc 12, P1).
+    tourPage: page.type === 'tour' ? tourPageContext(tours.find((t) => t.slug === page.slug), tours, D, lang) : null,
     // Header Tours panel: three featured routes.
     navTours: tours.filter((t) => t.featured).slice(0, 3),
     destinations: readJson('destinations').map((d, i) => {
@@ -564,6 +822,8 @@ const helpers = {
   },
 };
 
+const INNER = writeInner();
+
 export default defineConfig({
   plugins: [
     tailwindcss(),
@@ -583,6 +843,7 @@ export default defineConfig({
         roadBook: resolve(root, 'directions/road-book.html'),
         windowSeat: resolve(root, 'directions/window-seat.html'),
         paintedRoads: resolve(root, 'directions/painted-roads.html'),
+        ...Object.fromEntries(INNER.map((p) => [p.file.replace(/\/index\.html$/, '').replace(/[^a-z0-9]+/gi, '_'), resolve(root, p.file)])),
       },
     },
   },

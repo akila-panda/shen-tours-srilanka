@@ -42,17 +42,20 @@ LOOPS = {
 }
 
 OUT.mkdir(parents=True, exist_ok=True)
-want = set(sys.argv[1:])
+# --hd: full-bleed page openings (inner pages) get a 1280 wide, 8 s version, <key>-hd.mp4 / .webp.
+HD = '--hd' in sys.argv
+want = set(a for a in sys.argv[1:] if not a.startswith('--'))
 for key, (src, start, length) in LOOPS.items():
     if want and key not in want:
         continue
-    mp4 = OUT / f'{key}.mp4'
-    vf = f'{GRADE},scale=640:-2:flags=lanczos,fps=30'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(start), '-t', str(length), '-i', str(ROOT / src),
-                    '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-pix_fmt', 'yuv420p',
+    name = f'{key}-hd' if HD else key
+    mp4 = OUT / f'{name}.mp4'
+    vf = f'{GRADE},scale={1280 if HD else 640}:-2:flags=lanczos,fps=30'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(start), '-t', str(8 if HD else length), '-i', str(ROOT / src),
+                    '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '27' if HD else '30', '-pix_fmt', 'yuv420p',
                     '-movflags', '+faststart', str(mp4)], check=True)
     with tempfile.TemporaryDirectory() as tmp:
         jpg = Path(tmp) / 'p.jpg'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(mp4), '-frames:v', '1', '-q:v', '2', str(jpg)], check=True)
-        subprocess.run(['cwebp', '-quiet', '-q', '72', str(jpg), '-o', str(OUT / f'{key}.webp')], check=True)
-    print(f'{key}: {mp4.stat().st_size / 1e6:.2f} MB')
+        subprocess.run(['cwebp', '-quiet', '-q', '72', '-sharp_yuv', str(jpg), '-o', str(OUT / f'{name}.webp')], check=True)
+    print(f'{name}: {mp4.stat().st_size / 1e6:.2f} MB')

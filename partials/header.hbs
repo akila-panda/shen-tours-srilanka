@@ -2,7 +2,7 @@
 
 <header class="site-header" data-section="header">
   <div class="wrap flex h-header items-center justify-between gap-4">
-    <a href="/" class="badge">
+    <a href="{{links.home}}" class="badge">
       <span class="sr-only">{{t 'header.home' name=business.name}}</span>
       <svg class="badge-ring" viewBox="0 0 100 100" aria-hidden="true">
         <defs><path id="badge-path" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" /></defs>
@@ -22,15 +22,15 @@
               <div>
                 <p class="label nav-panel-kicker">{{t 'nav.byType'}}</p>
                 <ul class="nav-panel-types">
-                  <li><a href="#tours" data-nav-filter="all">{{t 'nav.allTours'}} <span>{{tours.length}}</span></a></li>
-                  {{#each tourFilters}}<li><a href="#tours" data-nav-filter="{{key}}">{{label}} <span>{{count}}</span></a></li>{{/each}}
-                  <li><a href="#book" data-need-open="day">{{t 'nav.dayCar'}}</a></li>
+                  <li><a href="{{links.tours}}" data-nav-filter="all">{{t 'nav.allTours'}} <span>{{tours.length}}</span></a></li>
+                  {{#each tourFilters}}<li><a href="{{@root.links.tours}}?type={{key}}" data-nav-filter="{{key}}">{{label}} <span>{{count}}</span></a></li>{{/each}}
+                  <li><a href="{{links.transfers}}?tab=day" data-need-open="day">{{t 'nav.dayCar'}}</a></li>
                 </ul>
               </div>
               <ul class="nav-panel-cards">
                 {{#each navTours}}
                 <li>
-                  <a href="#tours" class="nav-card" data-nav-tour="{{slug}}">
+                  <a href="{{url}}" class="nav-card">
                     {{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="220px" alt="" loading="lazy" width="440" height="300" />{{/with}}
                     <span class="nav-card-meta">{{tn 'tours.days' durationDays}} · {{t 'tours.fromPrice' price=(money pricing.from pricing.currency)}}</span>
                     <span class="nav-card-title">{{tr title}}</span>
@@ -41,11 +41,11 @@
             </div>
           </div>
         </li>
-        <li><a class="nav-link" href="#book" data-need-open="airport">{{t 'nav.transfers'}}</a></li>
-        <li><a class="nav-link" href="#destinations">{{t 'nav.destinations'}}</a></li>
-        <li><a class="nav-link" href="{{quoteUrl}}" data-trip-open>{{t 'nav.plan'}}</a></li>
-        <li><a class="nav-link" href="#before">{{t 'nav.info'}}</a></li>
-        <li><a class="nav-link" href="#guide">{{t 'nav.about'}}</a></li>
+        <li><a class="nav-link" href="{{links.transfers}}" data-need-open="airport">{{t 'nav.transfers'}}</a></li>
+        <li><a class="nav-link" href="{{links.destinations}}">{{t 'nav.destinations'}}</a></li>
+        <li><a class="nav-link" href="{{links.plan}}">{{t 'nav.plan'}}</a></li>
+        <li><a class="nav-link" href="{{links.info}}">{{t 'nav.info'}}</a></li>
+        <li><a class="nav-link" href="{{links.about}}">{{t 'nav.about'}}</a></li>
       </ul>
     </nav>
 
@@ -77,13 +77,13 @@
   </div>
   <nav class="wrap pt-6 pb-12 md:pt-10" aria-label="{{t 'header.main'}}">
     <ul class="menu-links">
-      <li><a href="#tours">{{t 'nav.tours'}} <span class="hand">{{t 'menu.tours.hand'}}</span></a></li>
-      <li><a href="#book" data-need-open="airport">{{t 'nav.transfers'}} <span class="hand">{{t 'menu.transfers.hand'}}</span></a></li>
-      <li><a href="#destinations">{{t 'nav.destinations'}} <span class="hand">{{t 'menu.where.hand'}}</span></a></li>
-      <li><a href="#how">{{t 'nav.how'}} <span class="hand">{{t 'menu.price.hand'}}</span></a></li>
-      <li><a href="#before">{{t 'nav.info'}} <span class="hand">{{t 'menu.info.hand'}}</span></a></li>
-      <li><a href="#guide">{{t 'nav.about'}} <span class="hand">{{t 'menu.guides.hand'}}</span></a></li>
-      <li><a href="#faq">{{t 'menu.faq'}} <span class="hand">{{t 'menu.faq.hand'}}</span></a></li>
+      <li><a href="{{links.tours}}">{{t 'nav.tours'}} <span class="hand">{{t 'menu.tours.hand'}}</span></a></li>
+      <li><a href="{{links.transfers}}" data-need-open="airport">{{t 'nav.transfers'}} <span class="hand">{{t 'menu.transfers.hand'}}</span></a></li>
+      <li><a href="{{links.destinations}}">{{t 'nav.destinations'}} <span class="hand">{{t 'menu.where.hand'}}</span></a></li>
+      <li><a href="{{links.plan}}">{{t 'nav.plan'}} <span class="hand">{{t 'menu.plan.hand'}}</span></a></li>
+      <li><a href="{{links.info}}">{{t 'nav.info'}} <span class="hand">{{t 'menu.info.hand'}}</span></a></li>
+      <li><a href="{{links.about}}">{{t 'nav.about'}} <span class="hand">{{t 'menu.guides.hand'}}</span></a></li>
+      <li><a href="{{links.contact}}">{{t 'menu.contact'}} <span class="hand">WhatsApp</span></a></li>
     </ul>
   </nav>
   <div class="wrap grid gap-6 border-t border-line-light py-8 sm:grid-cols-2">
@@ -94,8 +94,8 @@
 
 <!-- Phone action bar: the four things a visitor comes for, in thumb reach. -->
 <nav class="action-bar" aria-label="{{t 'bar.label'}}">
-  <a href="#tours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM9 7V5h6v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>{{t 'bar.tours'}}</a>
-  <a href="#book" data-need-open="airport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18M5 15l2-6h10l2 6v4H5zM8 19v1.5M16 19v1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>{{t 'bar.transfer'}}</a>
-  <a href="{{quoteUrl}}" data-trip-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>{{t 'bar.plan'}}</a>
+  <a href="{{links.tours}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM9 7V5h6v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>{{t 'bar.tours'}}</a>
+  <a href="{{links.transfers}}" data-need-open="airport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18M5 15l2-6h10l2 6v4H5zM8 19v1.5M16 19v1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>{{t 'bar.transfer'}}</a>
+  <a href="{{links.plan}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>{{t 'bar.plan'}}</a>
   {{#if business.whatsapp}}<a class="is-wa" href="https://wa.me/{{digits business.whatsapp}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z" /></svg>WhatsApp</a>{{/if}}
 </nav>

@@ -1,0 +1,187 @@
+{{#with tourPage}}
+<!-- Tour detail (doc 12, P1). Real data only: unconfirmed prices say "Ask". -->
+<script type="application/ld+json">{{{jsonLd}}}</script>
+<div class="tourpage" data-section="tourpage" data-tour="{{slug}}" data-title="{{title}}" data-from="{{pricing.from}}" data-currency="{{pricing.currency}}" data-whatsapp="{{digits @root.business.whatsapp}}">
+  {{#> opening loop=openLoop photoKey=openPhoto kicker=(tr badge) title=(tr title) lead=(tr summary) crumbs=@root.crumbs}}
+  <ul class="facts">
+    <li><span>{{t 'tp.length'}}</span><b>{{tn 'tours.days' durationDays}} · {{tn 'tours.nights' nights}}</b></li>
+    {{#if group}}<li><span>{{t 'tp.group'}}</span><b>{{t 'tours2.group' min=group.min max=group.max}}</b></li>{{/if}}
+    {{#if difficulty}}<li><span>{{t 'tp.pace'}}</span><b>{{tr difficulty}}</b></li>{{/if}}
+    <li><span>{{t 'tp.best'}}</span><b>{{tr bestMonths}}</b></li>
+    {{#if startPoint}}<li><span>{{t 'tp.start'}}</span><b>{{tr startPoint}}</b></li>{{/if}}
+    <li class="facts-price"><span>{{t 'tours2.from'}}</span><b>{{money pricing.from pricing.currency}}</b><small>{{t 'tours2.pp'}}</small></li>
+  </ul>
+  {{/opening}}
+
+  <nav class="subnav" aria-label="{{t 'tp.sections'}}" data-subnav>
+    <div class="wrap subnav-in">
+      <a href="#overview" data-subnav-link>{{t 'tp.overview'}}</a>
+      <a href="#route" data-subnav-link>{{t 'tp.route'}}</a>
+      <a href="#days" data-subnav-link>{{t 'tours2.dayByDay'}}</a>
+      <a href="#included" data-subnav-link>{{t 'tp.included'}}</a>
+      <a href="#photos" data-subnav-link>{{t 'tp.photos'}}</a>
+      <a href="#questions" data-subnav-link>{{t 'tp.faq'}}</a>
+      <i class="subnav-bar" data-subnav-bar aria-hidden="true"></i>
+    </div>
+  </nav>
+
+  <div class="wrap tp-grid">
+    <div class="tp-main">
+      <section id="overview" class="tp-sec" aria-labelledby="ov-title">
+        <h2 id="ov-title" class="tp-h">{{t 'tp.overview'}}</h2>
+        {{#if intro}}<p class="tp-lead">{{tr intro}}</p>{{/if}}
+        {{#if suits}}<p class="tp-suits"><b>{{t 'tours2.suits'}}</b> {{tr suits}}</p>{{/if}}
+        {{#if highlights.length}}
+        <h3 class="tp-h3">{{t 'tours2.see'}}</h3>
+        <ul class="ticks tp-hl">{{#each highlights}}<li>{{tr this}}</li>{{/each}}</ul>
+        {{/if}}
+      </section>
+
+      <section id="route" class="tp-sec" aria-labelledby="route-title">
+        <h2 id="route-title" class="tp-h">{{t 'tp.route'}}</h2>
+        <p class="tp-note">{{t 'tp.routeNote'}}</p>
+        <div class="routemap" data-routemap>
+          <svg viewBox="{{map.vb}}" role="img" aria-label="{{t 'tp.mapLabel' title=(tr title)}}">
+            <path class="routemap-land" d="{{map.coast}}" />
+            <path class="routemap-line-bg" d="{{map.line}}" />
+            <path class="routemap-line" d="{{map.line}}" data-route-line />
+            {{#each map.stops}}<g class="routemap-stop" data-route-stop="{{key}}" transform="translate({{x}} {{y}})"><circle r="6" /><text x="10" y="4">{{name}}</text></g>{{/each}}
+          </svg>
+          <ol class="routemap-list">
+            {{#each map.stops}}<li data-route-item="{{key}}"><span class="routemap-n">{{n}}</span><span><b>{{name}}</b>{{#if days.length}}<small>{{t 'tp.daysAt'}} {{#each days}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</small>{{/if}}</span></li>{{/each}}
+          </ol>
+        </div>
+      </section>
+
+      <section id="days" class="tp-sec" aria-labelledby="days-title">
+        <h2 id="days-title" class="tp-h">{{t 'tours2.dayByDay'}}</h2>
+        <p class="tp-note">{{t 'tp.daysNote'}}</p>
+        <ol class="days">
+          {{#each days}}
+          <li class="day" data-day data-point="{{point}}">
+            <div class="day-rail" aria-hidden="true"><span>{{n}}</span></div>
+            <article class="day-card">
+              <div class="day-media">
+                {{#if photo}}{{#with (photo @root.photos photo)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 1100px) 46vw, 92vw" alt="{{alt}}" loading="lazy" width="1280" height="853" />{{/with}}{{/if}}
+                {{#if loop}}<img src="/media/loops/{{loop}}.webp" alt="" loading="lazy" width="640" height="360" /><video class="loop" muted loop playsinline preload="none" poster="/media/loops/{{loop}}.webp" data-loop="view" aria-hidden="true"><source src="/media/loops/{{loop}}.mp4" type="video/mp4" /></video>{{/if}}
+                {{#unless photo}}{{#unless loop}}<div class="day-media-road" aria-hidden="true"><svg viewBox="0 0 120 60"><path d="M4 50 C 30 50, 40 12, 64 12 S 100 40, 116 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 6" /></svg></div>{{/unless}}{{/unless}}
+                {{#if placeName}}<span class="pill day-place">{{placeName}}</span>{{/if}}
+              </div>
+              <div class="day-body">
+                <p class="day-kicker">{{t 'tours2.day' n=day}}</p>
+                <h3>{{tr title}}</h3>
+                {{#if text}}<p>{{tr text}}</p>{{/if}}
+                {{#if stops.length}}<ul class="day-stops">{{#each stops}}<li>{{tr this}}</li>{{/each}}</ul>{{/if}}
+              </div>
+            </article>
+          </li>
+          {{/each}}
+        </ol>
+      </section>
+
+      <section id="included" class="tp-sec" aria-labelledby="inc-title">
+        <h2 id="inc-title" class="tp-h">{{t 'tp.included'}}</h2>
+        <div class="tp-inc">
+          <div class="how2-card"><h3>{{t 'how.inH'}}</h3><ul class="ticks">{{#each @root.business.included}}<li>{{tr this}}</li>{{/each}}</ul></div>
+          <div class="how2-card"><h3>{{t 'how.outH'}}</h3><ul class="ticks is-cross">{{#each @root.business.excluded}}<li>{{tr this}}</li>{{/each}}</ul></div>
+        </div>
+        <p class="tp-callout">{{t 'tp.separate'}}</p>
+      </section>
+
+      {{#if gallery.length}}
+      <section id="photos" class="tp-sec" aria-labelledby="ph-title">
+        <h2 id="ph-title" class="tp-h">{{t 'tp.photos'}}</h2>
+        <ul class="sheet" data-sheet>
+          {{#each gallery}}
+          <li class="sheet-item">
+            {{#if loop}}
+            <button type="button" class="sheet-btn" data-sheet-open data-kind="video" data-src="/media/loops/{{loop}}.mp4" data-poster="/media/loops/{{loop}}.webp" aria-label="{{t 'tp.playClip'}}">
+              <img src="/media/loops/{{loop}}.webp" alt="" loading="lazy" width="640" height="360" /><span class="sheet-play" aria-hidden="true">▶</span>
+            </button>
+            {{else}}{{#with (photo @root.photos photo)}}
+            <button type="button" class="sheet-btn" data-sheet-open data-kind="image" data-src="{{src}}" data-alt="{{alt}}" aria-label="{{alt}}">
+              <img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 900px) 22vw, 45vw" alt="" loading="lazy" width="1280" height="853" />
+            </button>
+            {{/with}}{{/if}}
+          </li>
+          {{/each}}
+        </ul>
+      </section>
+      {{/if}}
+
+      <section id="questions" class="tp-sec" aria-labelledby="q-title">
+        <h2 id="q-title" class="tp-h">{{t 'tp.faq'}}</h2>
+        <div class="faq-list">
+          {{#each @root.faqs}}
+          <details class="faq-item" name="tfaq"><summary><span>{{q}}</span><span class="faq-icon" aria-hidden="true"></span></summary><p class="faq-answer">{{a}}</p></details>
+          {{/each}}
+        </div>
+      </section>
+    </div>
+
+    <aside class="tp-aside" aria-label="{{t 'tp.book'}}">
+      <form class="fare" id="book-tour" data-fare>
+        <p class="fare-kicker">{{t 'tp.book'}}</p>
+        <p class="fare-price"><small>{{t 'tours2.from'}}</small><b>{{money pricing.from pricing.currency}}</b><span>{{t 'tours2.pp'}}</span></p>
+        <p class="fare-tiers">{{t 'tours.for1'}}: {{#if tier1}}{{money tier1 pricing.currency}}{{else}}{{t 'common.askPrice'}}{{/if}} · {{t 'tours.for2'}}: {{#if tier2}}{{money tier2 pricing.currency}}{{else}}{{t 'common.askPrice'}}{{/if}}</p>
+        <label class="field"><span>{{t 'form.start'}}</span><input type="date" name="date" /></label>
+        <div class="fare-steppers">
+          <div class="stepper" data-stepper data-min="1" data-max="12">
+            <span class="stepper-label" id="st-adults">{{t 'tp.adults'}}</span>
+            <button type="button" data-step="-1" aria-label="{{t 'tp.less'}}">−</button>
+            <output name="adults" aria-labelledby="st-adults" data-step-value>2</output>
+            <button type="button" data-step="1" aria-label="{{t 'tp.more'}}">+</button>
+          </div>
+          <div class="stepper" data-stepper data-min="0" data-max="10">
+            <span class="stepper-label" id="st-kids">{{t 'tp.kids'}}</span>
+            <button type="button" data-step="-1" aria-label="{{t 'tp.less'}}">−</button>
+            <output name="children" aria-labelledby="st-kids" data-step-value>0</output>
+            <button type="button" data-step="1" aria-label="{{t 'tp.more'}}">+</button>
+          </div>
+        </div>
+        <p class="fare-est" data-fare-est aria-live="polite" data-tpl="{{t 'tp.estimate'}}">{{t 'tp.estimate' price=(money pricing.from pricing.currency) n=2}}</p>
+        <p class="fare-note">{{t 'tp.estimateNote'}}</p>
+        <button type="submit" class="btn-solid is-laterite fare-send">{{t 'form.send'}}</button>
+        <button type="button" class="btn-line trip-add" data-trip-add aria-pressed="false" data-trip-id="tour:{{slug}}" data-trip-kind="tour" data-trip-title="{{title}}" data-trip-ui-title="{{tr title}}" data-trip-detail="{{durationDays}} days, {{nights}} nights" data-trip-ui-detail="{{tn 'tours.days' durationDays}}, {{tn 'tours.nights' nights}}" data-trip-price="{{pricing.from}}" data-trip-basis="per_person" data-trip-tier-1="{{tier1}}" data-trip-tier-2="{{tier2}}">{{t 'common.add'}}</button>
+        {{#if @root.business.booking.replyTime}}<p class="fare-reply">{{t 'trust.reply' time=(tr @root.business.booking.replyTime)}}</p>{{/if}}
+      </form>
+      {{#if @root.offers.length}}
+      <ul class="tours2-offers fare-offers">{{#each @root.offers}}<li><b>−{{discountPercent}}%</b><span>{{tr title}}{{#if terms}} · {{tr terms}}{{/if}}</span></li>{{/each}}</ul>
+      {{/if}}
+    </aside>
+  </div>
+
+  {{#if @root.reviews.length}}
+  <section class="tp-reviews on-dark" aria-labelledby="rv-title">
+    <div class="wrap">
+      <h2 id="rv-title" class="tp-h">{{t 'guide2.reviewsH'}}</h2>
+      <div class="tp-reviews-grid">
+        {{#each @root.reviews}}<figure class="review"><blockquote><p>“{{short}}”</p></blockquote><figcaption><b>{{author}}</b>{{#if sourceUrl}} · <a href="{{sourceUrl}}" rel="noopener">Tripadvisor</a>{{/if}}</figcaption></figure>{{/each}}
+      </div>
+    </div>
+  </section>
+  {{/if}}
+
+  {{#if related.length}}
+  <section class="tp-related" aria-labelledby="rel-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="rel-title"><span class="hand">{{t 'tp.pairsHand'}}</span>{{t 'tp.pairs'}}</h2></div>
+      <ul class="tours2-grid">{{#each related}}{{> tour-card}}{{/each}}</ul>
+    </div>
+  </section>
+  {{/if}}
+
+  <div class="farebar" data-farebar>
+    <p><small>{{t 'tours2.from'}}</small> <b>{{money pricing.from pricing.currency}}</b> <span>{{t 'tours2.pp'}}</span></p>
+    <a class="btn-solid is-laterite" href="#book-tour">{{t 'tp.checkDates'}}</a>
+  </div>
+
+  <dialog class="viewer" data-viewer aria-label="{{t 'tp.photos'}}" data-lenis-prevent>
+    <button type="button" class="qv-close" data-viewer-close aria-label="{{t 'header.close'}}"><span class="menu-icon is-close" aria-hidden="true"><i></i><i></i></span></button>
+    <div class="viewer-stage" data-viewer-stage></div>
+    <button type="button" class="viewer-nav is-prev" data-viewer-prev aria-label="{{t 'tp.prev'}}">‹</button>
+    <button type="button" class="viewer-nav is-next" data-viewer-next aria-label="{{t 'tp.next'}}">›</button>
+    <p class="viewer-count" data-viewer-count></p>
+  </dialog>
+</div>
+{{/with}}
