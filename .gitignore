@@ -5,3 +5,7 @@ dist
 
 # Raw downloaded media (large; processed versions go to public/media)
 assets-src/
+
+# Local archives and Python caches
+*.zip
+__pycache__/

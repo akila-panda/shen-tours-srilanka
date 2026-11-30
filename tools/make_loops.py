@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Short silent loops for the tour cards and the destinations panel (H13).
+
+  python3 tools/make_loops.py            # all
+  python3 tools/make_loops.py galle2     # one
+
+Each clip -> public/media/loops/<key>.mp4 (H.264, 640 wide, ~6 s, no audio, faststart) and
+<key>.webp (first frame, the poster). The page plays them only on hover / when in view, and
+never on Save-Data, 2G or reduced motion (src/js/lib/loops.js).
+"""
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'public' / 'media' / 'loops'
+GRADE = 'eq=contrast=1.06:saturation=1.1:gamma=0.98'
+
+# key: (source, start seconds, length seconds)
+LOOPS = {
+    'sigForest': ('assets-src/video/pixabay-sigForest.mp4', 0, 6),
+    'tea2': ('assets-src/video/pexels-tea2.mp4', 2, 6),
+    'galle2': ('assets-src/video/pexels-galle2.mp4', 0, 6),
+    'el1': ('assets-src/video/pexels-el1.mp4', 0, 6),
+    'nineArchPx': ('assets-src/video/pixabay-nineArchPx.mp4', 0, 6),
+    'kandy3': ('assets-src/video/pexels-kandy3.mp4', 0, 6),
+    'minneriyaHerd': ('assets-src/video/pixabay-minneriyaHerd.mp4', 0, 6),
+    'bch2': ('assets-src/video/pexels-bch2.mp4', 0, 6),
+    'sig8': ('assets-src/video/pexels-sig8.mp4', 2, 6),
+    'mt1': ('assets-src/video/pexels-mt1.mp4', 0, 6),
+}
+
+OUT.mkdir(parents=True, exist_ok=True)
+want = set(sys.argv[1:])
+for key, (src, start, length) in LOOPS.items():
+    if want and key not in want:
+        continue
+    mp4 = OUT / f'{key}.mp4'
+    vf = f'{GRADE},scale=640:-2:flags=lanczos,fps=30'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(start), '-t', str(length), '-i', str(ROOT / src),
+                    '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-pix_fmt', 'yuv420p',
+                    '-movflags', '+faststart', str(mp4)], check=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        jpg = Path(tmp) / 'p.jpg'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(mp4), '-frames:v', '1', '-q:v', '2', str(jpg)], check=True)
+        subprocess.run(['cwebp', '-quiet', '-q', '72', str(jpg), '-o', str(OUT / f'{key}.webp')], check=True)
+    print(f'{key}: {mp4.stat().st_size / 1e6:.2f} MB')
