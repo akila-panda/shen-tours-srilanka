@@ -22,7 +22,7 @@
                 <ul class="nav-panel-types">
                   <li><a href="{{links.tours}}" data-nav-filter="all">{{t 'nav.allTours'}} <span>{{tours.length}}</span></a></li>
                   {{#each tourFilters}}<li><a href="{{@root.links.tours}}?type={{key}}" data-nav-filter="{{key}}">{{label}} <span>{{count}}</span></a></li>{{/each}}
-                  <li><a href="{{links.transfers}}?tab=day" data-need-open="day">{{t 'nav.dayCar'}}</a></li>
+                  <li><a href="{{links.daytrips}}">{{t 'nav.daytrips'}}</a></li>
                 </ul>
               </div>
               <ul class="nav-panel-cards">
@@ -80,6 +80,7 @@
       <li><a href="{{links.destinations}}">{{t 'nav.destinations'}} <span class="hand">{{t 'menu.where.hand'}}</span></a></li>
       <li><a href="{{links.plan}}">{{t 'nav.plan'}} <span class="hand">{{t 'menu.plan.hand'}}</span></a></li>
       <li><a href="{{links.info}}">{{t 'nav.info'}} <span class="hand">{{t 'menu.info.hand'}}</span></a></li>
+      <li><a href="{{links.guides}}">{{t 'nav.guides'}} <span class="hand">{{t 'gd.kicker'}}</span></a></li>
       <li><a href="{{links.about}}">{{t 'nav.about'}} <span class="hand">{{t 'menu.guides.hand'}}</span></a></li>
       <li><a href="{{links.contact}}">{{t 'menu.contact'}} <span class="hand">WhatsApp</span></a></li>
     </ul>

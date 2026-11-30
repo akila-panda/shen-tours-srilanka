@@ -1,0 +1,39 @@
+<!-- Day trips from one town (doc 12). Distances from OpenStreetMap roads. -->
+{{#with dayTripPage}}
+<div data-section="daytrip">
+  {{#> opening loop=loop photoKey=photo kicker=(t 'dt.kicker' price=(money @root.business.dayTripsFromPerDay @root.business.currency)) title=(t 'dt.fromTitle' town=(tr name)) lead=(tr intro) crumbs=@root.crumbs}}
+  <div class="opening-ctas"><a class="btn-ticket" href="{{@root.links.book}}?what=day">{{t 'tl.dayBook'}}</a></div>
+  {{/opening}}
+  <section class="dt">
+    <div class="wrap">
+      <ol class="dt-list">
+        {{#each trips}}
+        <li class="dt-trip">
+          <div class="dt-media">{{#with (photo @root.photos photo)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 900px) 30vw, 92vw" alt="{{alt}}" loading="lazy" width="1280" height="853" />{{/with}}</div>
+          <div class="dt-body">
+            <p class="day-kicker">{{t 'dt.trip' n=(inc @index)}}{{#if km}} · {{t 'dt.km' km=km}}{{/if}}</p>
+            <h2>{{tr title}}</h2>
+            <ul class="day-stops">{{#each see}}<li>{{tr this}}</li>{{/each}}</ul>
+            <div class="dt-actions">
+              {{#if askUrl}}<a class="btn-solid is-laterite" href="{{askUrl}}">{{t 'dt.ask'}}</a>{{/if}}
+              {{#if destUrl}}<a class="btn-line" href="{{destUrl}}">{{t 'dt.about' place=(tr placeName)}}</a>{{/if}}
+              {{#if gmaps}}<a class="link-hand" href="{{gmaps}}" target="_blank" rel="noopener">{{t 'dp.gmapsDir'}}</a>{{/if}}
+            </div>
+          </div>
+          <div class="dt-map">
+            <svg viewBox="{{map.vb}}" role="img" aria-label="{{t 'dt.mapLabel' place=(tr placeName)}}">
+              <rect class="routemap-sea" x="-200" y="-200" width="800" height="1000" />
+              <path class="routemap-land" d="{{map.coast}}" />
+              <path class="routemap-line" d="{{map.line}}" />
+              {{#each map.stops}}<g class="routemap-stop{{#if (eq n 2)}} is-on{{/if}}"><circle cx="{{x}}" cy="{{y}}" r="{{../map.r}}" /><text x="{{lx}}" y="{{ly}}" text-anchor="{{anchor}}" font-size="{{../map.fs}}">{{name}}</text></g>{{/each}}
+            </svg>
+          </div>
+        </li>
+        {{/each}}
+      </ol>
+      <p class="tp-note">{{t 'dt.note'}} <span class="routemap-credit">{{t 'tp.mapCredit'}}</span></p>
+      {{#if others.length}}<nav class="dt-others" aria-label="{{t 'dt.others'}}"><h2 class="label">{{t 'dt.others'}}</h2><ul>{{#each others}}<li><a class="chip" href="{{url}}">{{tr name}}</a></li>{{/each}}</ul></nav>{{/if}}
+    </div>
+  </section>
+</div>
+{{/with}}

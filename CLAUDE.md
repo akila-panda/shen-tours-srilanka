@@ -13,7 +13,9 @@ Lenis · vanilla JS modules · Bun.
 ## Commands
 
 `bun run dev` (Vite, http://localhost:5173) · `bun run build` ·
-`bun run preview`. Lint and format are not set up yet. Every new HTML page needs a row in `pages`
+`bun run preview`. Media/data tools (Python, need ffmpeg/cwebp): `tools/make_frames.py`,
+`tools/make_images.py`, `tools/make_loops.py` (`--hd` for page openings), `tools/fetch_geo.py` (coastline +
+road legs → `src/data/geo/`), `tools/make_og.py` (share images, needs Chrome). Lint and format are not set up yet. Every new HTML page needs a row in `pages`
 (SEO) and an entry in `build.rollupOptions.input`, both in `vite.config.js`.
 
 ## Rules

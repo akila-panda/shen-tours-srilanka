@@ -1,0 +1,17 @@
+<!-- Day trips hub (doc 12) -->
+<div data-section="daytrips">
+  {{#> opening loop="bends18" photoKey="tuktuk" kicker=(t 'dt.kicker' price=(money business.dayTripsFromPerDay business.currency)) title=(t 'dt.title') lead=(t 'dt.lead') crumbs=crumbs}}{{/opening}}
+  <section class="gd">
+    <div class="wrap">
+      <h2 class="tp-h">{{t 'dt.pick'}}</h2>
+      <ul class="gd-grid dt-grid">
+        {{#each dayTripsHub}}
+        <li><a class="gd-card" href="{{url}}">
+          <span class="gd-media">{{#with (photo @root.photos photo)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 900px) 24vw, 92vw" alt="" loading="lazy" width="1280" height="853" />{{/with}}</span>
+          <span class="gd-text"><span class="dh-region">{{t 'dt.from'}}</span><b>{{tr name}}</b><span>{{tn 'dt.ideas' trips.length}}</span></span>
+        </a></li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+</div>

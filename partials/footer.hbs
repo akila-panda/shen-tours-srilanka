@@ -29,6 +29,9 @@
         <li><a href="{{links.info}}" class="underline-offset-4 hover:underline">{{t 'nav.info'}}</a></li>
         <li><a href="{{links.about}}" class="underline-offset-4 hover:underline">{{t 'nav.about'}}</a></li>
         <li><a href="{{links.reviews}}" class="underline-offset-4 hover:underline">{{t 'crumbs.reviews'}}</a></li>
+        <li><a href="{{links.daytrips}}" class="underline-offset-4 hover:underline">{{t 'nav.daytrips'}}</a></li>
+        <li><a href="{{links.guides}}" class="underline-offset-4 hover:underline">{{t 'nav.guides'}}</a></li>
+        <li><a href="{{links.book}}" class="underline-offset-4 hover:underline">{{t 'nav.book'}}</a></li>
         <li><a href="{{links.terms}}" class="underline-offset-4 hover:underline">{{t 'crumbs.terms'}}</a></li>
       </ul>
     </div>
@@ -81,6 +84,7 @@
 
   <div class="wrap flex flex-col gap-3 border-t border-line-light py-6 sm:flex-row sm:justify-between">
     <p class="label footer-soft">© {{year}} {{business.name}}{{#if business.alternateName}} · {{t 'footer.formerly'}} {{business.alternateName}}{{/if}}</p>
+    <p class="label footer-soft"><a href="{{links.privacy}}" class="hover:underline">{{t 'lg.privacy'}}</a> · <a href="{{links.tos}}" class="hover:underline">{{t 'lg.tos'}}</a></p>
     {{#if business.sltdaNumber}}<p class="label footer-soft">{{t 'footer.sltda'}} {{business.sltdaNumber}}</p>{{/if}}
   </div>
 </footer>

@@ -65,3 +65,9 @@ Built: P0–P8 (all pages above, en + pl, 404, sitemap.xml), plus the preloader 
 session) and the iris page transition (`src/js/lib/curtain.js`). Homepage hero sharpness fixed
 with HD settle frames. Remaining (P9): native Polish proofread, automated a11y run (needs
 Playwright), Lighthouse on a real connection, real phone test, removing parked CSS, owner data.
+
+## Added 2026-11-30 (second pass)
+
+Booking request page (`/book/`), privacy policy and terms of service (drafts), guides hub + three
+guides, day trips hub + four towns, Polish 404, a share image for every page
+(`tools/make_og.py`), road-accurate route maps (`tools/fetch_geo.py`), planner on real roads.

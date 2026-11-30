@@ -1,0 +1,16 @@
+<!-- Guides hub (doc 12) -->
+<div data-section="guides">
+  {{#> opening loop="fogLake" photoKey="adamsPeakFog" kicker=(t 'gd.kicker') title=(t 'gd.title') lead=(t 'gd.lead') crumbs=crumbs}}{{/opening}}
+  <section class="gd">
+    <div class="wrap">
+      <ul class="gd-grid">
+        {{#each guidesHub}}
+        <li><a class="gd-card" href="{{url}}">
+          <span class="gd-media">{{#with (photo @root.photos photo)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 900px) 30vw, 92vw" alt="" loading="lazy" width="1280" height="853" />{{/with}}</span>
+          <span class="gd-text"><span class="dh-region">{{kicker}}</span><b>{{title}}</b><span>{{lead}}</span><span class="link-hand">{{t 'gd.read'}}</span></span>
+        </a></li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+</div>

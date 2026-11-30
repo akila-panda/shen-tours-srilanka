@@ -1,0 +1,38 @@
+<!-- Booking request (doc 12): sent to a form service when business.booking.formEndpoint is set,
+     otherwise by email (business.email) or WhatsApp. Nothing is stored on this site. -->
+<form class="breq" data-breq novalidate
+  data-endpoint="{{business.booking.formEndpoint}}" data-key="{{business.booking.formAccessKey}}"
+  data-email="{{business.email}}" data-whatsapp="{{digits business.whatsapp}}" data-ok="{{t 'bk.ok'}}" data-fail="{{t 'bk.fail'}}">
+  <fieldset class="breq-set">
+    <legend>{{t 'bk.trip'}}</legend>
+    <label class="field breq-wide"><span>{{t 'bk.what'}}</span>
+      <select name="what" data-breq-what>
+        <optgroup label="{{t 'nav.tours'}}">{{#each tours}}<option value="tour:{{slug}}" data-label="{{title}} tour">{{tr title}} · {{tn 'tours.days' durationDays}}</option>{{/each}}</optgroup>
+        <option value="airport" data-label="Airport transfer">{{t 'bbox.airport'}}</option>
+        <option value="day" data-label="Car and driver for a day">{{t 'nav.dayCar'}}</option>
+        <option value="tailor" data-label="Tailor-made tour">{{t 'form.tailor'}}</option>
+      </select>
+    </label>
+    <label class="field"><span>{{t 'form.start'}} *</span><input type="date" name="date" required /></label>
+    <label class="field"><span>{{t 'bk.pickup'}} *</span><input type="text" name="pickup" required autocomplete="off" placeholder="{{t 'bk.pickupPh'}}" /></label>
+    <label class="field"><span>{{t 'tp.adults'}} *</span><input type="number" name="adults" min="1" max="30" value="2" required /></label>
+    <label class="field"><span>{{t 'tp.kids'}}</span><input type="number" name="children" min="0" max="20" value="0" /></label>
+    <label class="field breq-wide"><span>{{t 'form.flight'}}</span><input type="text" name="flight" autocomplete="off" placeholder="{{t 'form.flightPh'}}" /></label>
+  </fieldset>
+  <fieldset class="breq-set">
+    <legend>{{t 'bk.you'}}</legend>
+    <label class="field"><span>{{t 'trip.name'}} *</span><input type="text" name="name" required autocomplete="name" /></label>
+    <label class="field"><span>Email *</span><input type="email" name="email" required autocomplete="email" /></label>
+    <label class="field"><span>{{t 'bk.phone'}}</span><input type="tel" name="phone" autocomplete="tel" placeholder="+48 …" /></label>
+    <label class="field"><span>{{t 'bk.country'}}</span><input type="text" name="country" autocomplete="country-name" /></label>
+    <label class="field breq-wide"><span>{{t 'bk.message'}}</span><textarea name="message" rows="4" placeholder="{{t 'bk.messagePh'}}"></textarea></label>
+  </fieldset>
+  <label class="breq-hp" aria-hidden="true">Leave empty<input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+  <label class="breq-consent"><input type="checkbox" name="consent" required /> <span>{{t 'bk.consent'}} <a href="{{links.privacy}}">{{t 'bk.privacy'}}</a>.</span></label>
+  <p class="breq-status" data-breq-status role="status" aria-live="polite"></p>
+  <div class="breq-actions">
+    <button type="submit" class="btn-solid is-laterite">{{t 'bk.send'}}</button>
+    <button type="button" class="btn-line" data-breq-wa>{{t 'bk.wa'}}</button>
+  </div>
+  <p class="breq-note">{{#if business.booking.replyTime}}{{t 'trust.reply' time=(tr business.booking.replyTime)}} · {{/if}}{{t 'bk.noPay'}}</p>
+</form>

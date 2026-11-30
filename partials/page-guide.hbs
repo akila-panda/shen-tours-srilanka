@@ -1,0 +1,38 @@
+<!-- Guide article (doc 12) -->
+{{#with guidePage}}
+<script type="application/ld+json">{{{jsonLd}}}</script>
+<div data-section="guide-page">
+  {{#> opening loop=loop photoKey=photo kicker=kicker title=title lead=lead crumbs=@root.crumbs}}{{/opening}}
+  <div class="wrap gp-grid">
+    <article class="gp-body">
+      {{#each sections}}
+      <section class="gp-sec">
+        <h2>{{h}}</h2>
+        <p>{{p}}</p>
+        {{#if list}}<ul class="ticks">{{#each list}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+      </section>
+      {{/each}}
+      {{#if months}}
+      <section class="gp-sec">
+        <h2>{{t 'dp.when'}}</h2>
+        <p><a class="link-hand" href="{{@root.links.info}}#ti-when">{{t 'gd.chart'}}</a></p>
+      </section>
+      {{/if}}
+    </article>
+    <aside class="gp-aside">
+      <div class="how2-card is-ink">
+        <h2 class="tp-h3">{{t 'gd.askH'}}</h2>
+        <p>{{t 'gd.askP'}}</p>
+        <a class="btn-solid gp-cta" href="{{@root.links.book}}">{{t 'bk.title'}}</a>
+        {{#if @root.business.whatsapp}}<a class="btn-line" href="https://wa.me/{{digits @root.business.whatsapp}}">WhatsApp</a>{{/if}}
+      </div>
+      {{#if others.length}}
+      <nav class="gp-more" aria-label="{{t 'gd.more'}}"><h2 class="label">{{t 'gd.more'}}</h2><ul>{{#each others}}<li><a href="{{url}}">{{title}}</a></li>{{/each}}</ul></nav>
+      {{/if}}
+    </aside>
+  </div>
+  {{#if tours.length}}
+  <section class="tp-related"><div class="wrap"><div class="sec-head"><h2><span class="hand">{{t 'dp.toursHand'}}</span>{{t 'gd.tours'}}</h2></div><ul class="tours2-grid">{{#each tours}}{{> tour-card}}{{/each}}</ul></div></section>
+  {{/if}}
+</div>
+{{/with}}

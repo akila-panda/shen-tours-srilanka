@@ -1,0 +1,506 @@
+[
+ {
+  "path": "/",
+  "lang": "en",
+  "title": "Private Sri Lanka tours",
+  "kicker": "and airport transfers",
+  "photo": "roadPoster"
+ },
+ {
+  "path": "/pl/",
+  "lang": "pl",
+  "title": "Prywatne wycieczki po Sri Lance",
+  "kicker": "i transfery z lotniska",
+  "photo": "roadPoster"
+ },
+ {
+  "path": "/tours/",
+  "lang": "en",
+  "title": "Sri Lanka Tour Packages, Private with a Driver",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "nineArch"
+ },
+ {
+  "path": "/airport-transfers/",
+  "lang": "en",
+  "title": "Colombo Airport Transfers, Private Car or Van",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "roadPoster"
+ },
+ {
+  "path": "/destinations/",
+  "lang": "en",
+  "title": "Places to Visit in Sri Lanka",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "tea"
+ },
+ {
+  "path": "/plan-my-trip/",
+  "lang": "en",
+  "title": "Plan a Private Sri Lanka Tour",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmNineArch"
+ },
+ {
+  "path": "/travel-info/",
+  "lang": "en",
+  "title": "Sri Lanka Travel Tips and Best Time to Visit",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmHaputaleFog"
+ },
+ {
+  "path": "/about/",
+  "lang": "en",
+  "title": "About Shen Tours, Local Driver-Guides",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "tuktuk"
+ },
+ {
+  "path": "/reviews/",
+  "lang": "en",
+  "title": "Guest Reviews",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmLittleAdams"
+ },
+ {
+  "path": "/contact/",
+  "lang": "en",
+  "title": "Contact Shen Tours: WhatsApp, Phone, Address",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "colombo"
+ },
+ {
+  "path": "/payment-terms/",
+  "lang": "en",
+  "title": "Payment and Booking Terms",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmStClairs"
+ },
+ {
+  "path": "/book/",
+  "lang": "en",
+  "title": "Book a Private Sri Lanka Tour or Transfer",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmLittleAdams"
+ },
+ {
+  "path": "/privacy-policy/",
+  "lang": "en",
+  "title": "Privacy Policy",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmHaputaleClouds"
+ },
+ {
+  "path": "/terms-of-service/",
+  "lang": "en",
+  "title": "Terms of Service",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmBakers"
+ },
+ {
+  "path": "/guides/",
+  "lang": "en",
+  "title": "Sri Lanka Travel Guides",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "adamsPeakFog"
+ },
+ {
+  "path": "/day-trips/",
+  "lang": "en",
+  "title": "Sri Lanka Day Trips with a Private Driver",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "tuktuk"
+ },
+ {
+  "path": "/tours/cultural-triangle/",
+  "lang": "en",
+  "title": "Cultural Triangle Tour, 5 Days Private",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "sigiriya"
+ },
+ {
+  "path": "/tours/hill-country/",
+  "lang": "en",
+  "title": "Hill Country Tour, 6 Days Private",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "tea"
+ },
+ {
+  "path": "/tours/south-coast/",
+  "lang": "en",
+  "title": "South Coast Tour, 4 Days Private",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "stilt"
+ },
+ {
+  "path": "/tours/wildlife-safari/",
+  "lang": "en",
+  "title": "Wildlife Safari Tour, 5 Days Private",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmUdaCalf"
+ },
+ {
+  "path": "/tours/complete-sri-lanka/",
+  "lang": "en",
+  "title": "Complete Sri Lanka Tour, 10 Days Private",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "nineArch"
+ },
+ {
+  "path": "/guides/best-time-to-visit-sri-lanka/",
+  "lang": "en",
+  "title": "Best time to visit Sri Lanka",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmHaputaleFog"
+ },
+ {
+  "path": "/guides/sri-lanka-visa-eta/",
+  "lang": "en",
+  "title": "Sri Lanka visa (ETA) guide",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "colombo"
+ },
+ {
+  "path": "/guides/sri-lanka-itineraries/",
+  "lang": "en",
+  "title": "Sri Lanka itineraries: 7, 10 and 14 days",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmNineArch"
+ },
+ {
+  "path": "/day-trips/colombo/",
+  "lang": "en",
+  "title": "Day Trips from Colombo with a Private Driver",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "colombo"
+ },
+ {
+  "path": "/day-trips/negombo/",
+  "lang": "en",
+  "title": "Day Trips from Negombo with a Private Driver",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "tuktuk"
+ },
+ {
+  "path": "/day-trips/kandy/",
+  "lang": "en",
+  "title": "Day Trips from Kandy with a Private Driver",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "tooth"
+ },
+ {
+  "path": "/day-trips/galle/",
+  "lang": "en",
+  "title": "Day Trips from Galle with a Private Driver",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmGalle"
+ },
+ {
+  "path": "/destinations/sigiriya/",
+  "lang": "en",
+  "title": "Sigiriya, Sri Lanka: When to Go and Tours",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "sigiriyaSunset"
+ },
+ {
+  "path": "/destinations/polonnaruwa/",
+  "lang": "en",
+  "title": "Polonnaruwa, Sri Lanka: When to Go and Tours",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmGalVihara"
+ },
+ {
+  "path": "/destinations/minneriya/",
+  "lang": "en",
+  "title": "Minneriya, Sri Lanka: When to Go and Tours",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmGathering"
+ },
+ {
+  "path": "/destinations/kandy/",
+  "lang": "en",
+  "title": "Kandy, Sri Lanka: When to Go and Tours",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmTooth"
+ },
+ {
+  "path": "/destinations/ella/",
+  "lang": "en",
+  "title": "Ella, Sri Lanka: When to Go and Tours",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmNineArch"
+ },
+ {
+  "path": "/destinations/udawalawe/",
+  "lang": "en",
+  "title": "Udawalawe, Sri Lanka: When to Go and Tours",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmUdaElephant"
+ },
+ {
+  "path": "/destinations/yala/",
+  "lang": "en",
+  "title": "Yala, Sri Lanka: When to Go and Tours",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmLeopard"
+ },
+ {
+  "path": "/destinations/galle/",
+  "lang": "en",
+  "title": "Galle, Sri Lanka: When to Go and Tours",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmGalle"
+ },
+ {
+  "path": "/destinations/mirissa/",
+  "lang": "en",
+  "title": "Mirissa, Sri Lanka: When to Go and Tours",
+  "kicker": "Private Sri Lanka tours with a driver-guide",
+  "photo": "wmTangalle"
+ },
+ {
+  "path": "/pl/tours/",
+  "lang": "pl",
+  "title": "Wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "nineArch"
+ },
+ {
+  "path": "/pl/airport-transfers/",
+  "lang": "pl",
+  "title": "Transfery z lotniska w Kolombo, prywatnie",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "roadPoster"
+ },
+ {
+  "path": "/pl/destinations/",
+  "lang": "pl",
+  "title": "Co zobaczyć na Sri Lance",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "tea"
+ },
+ {
+  "path": "/pl/plan-my-trip/",
+  "lang": "pl",
+  "title": "Zaplanuj prywatną wycieczkę po Sri Lance",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmNineArch"
+ },
+ {
+  "path": "/pl/travel-info/",
+  "lang": "pl",
+  "title": "Sri Lanka: kiedy jechać i praktyczne porady",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmHaputaleFog"
+ },
+ {
+  "path": "/pl/about/",
+  "lang": "pl",
+  "title": "O nas: lokalni kierowcy-przewodnicy",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "tuktuk"
+ },
+ {
+  "path": "/pl/reviews/",
+  "lang": "pl",
+  "title": "Opinie gości",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmLittleAdams"
+ },
+ {
+  "path": "/pl/contact/",
+  "lang": "pl",
+  "title": "Kontakt z Shen Tours: WhatsApp, telefon, adres",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "colombo"
+ },
+ {
+  "path": "/pl/payment-terms/",
+  "lang": "pl",
+  "title": "Płatności i warunki rezerwacji",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmStClairs"
+ },
+ {
+  "path": "/pl/book/",
+  "lang": "pl",
+  "title": "Rezerwacja wycieczki lub transferu",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmLittleAdams"
+ },
+ {
+  "path": "/pl/privacy-policy/",
+  "lang": "pl",
+  "title": "Polityka prywatności",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmHaputaleClouds"
+ },
+ {
+  "path": "/pl/terms-of-service/",
+  "lang": "pl",
+  "title": "Regulamin",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmBakers"
+ },
+ {
+  "path": "/pl/guides/",
+  "lang": "pl",
+  "title": "Przewodniki po Sri Lance",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "adamsPeakFog"
+ },
+ {
+  "path": "/pl/day-trips/",
+  "lang": "pl",
+  "title": "Wycieczki jednodniowe z kierowcą",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "tuktuk"
+ },
+ {
+  "path": "/pl/tours/cultural-triangle/",
+  "lang": "pl",
+  "title": "Trójkąt Kulturalny: 5 dni prywatnie",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "sigiriya"
+ },
+ {
+  "path": "/pl/tours/hill-country/",
+  "lang": "pl",
+  "title": "Wyżyny: 6 dni prywatnie",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "tea"
+ },
+ {
+  "path": "/pl/tours/south-coast/",
+  "lang": "pl",
+  "title": "Południowe wybrzeże: 4 dni prywatnie",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "stilt"
+ },
+ {
+  "path": "/pl/tours/wildlife-safari/",
+  "lang": "pl",
+  "title": "Safari z dziką przyrodą: 5 dni prywatnie",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmUdaCalf"
+ },
+ {
+  "path": "/pl/tours/complete-sri-lanka/",
+  "lang": "pl",
+  "title": "Cała Sri Lanka: 10 dni prywatnie",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "nineArch"
+ },
+ {
+  "path": "/pl/guides/best-time-to-visit-sri-lanka/",
+  "lang": "pl",
+  "title": "Kiedy jechać na Sri Lankę",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmHaputaleFog"
+ },
+ {
+  "path": "/pl/guides/sri-lanka-visa-eta/",
+  "lang": "pl",
+  "title": "Wiza na Sri Lankę (ETA)",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "colombo"
+ },
+ {
+  "path": "/pl/guides/sri-lanka-itineraries/",
+  "lang": "pl",
+  "title": "Plany podróży po Sri Lance: 7, 10 i 14 dni",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmNineArch"
+ },
+ {
+  "path": "/pl/day-trips/colombo/",
+  "lang": "pl",
+  "title": "Wycieczki jednodniowe z Kolombo",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "colombo"
+ },
+ {
+  "path": "/pl/day-trips/negombo/",
+  "lang": "pl",
+  "title": "Wycieczki jednodniowe z Negombo",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "tuktuk"
+ },
+ {
+  "path": "/pl/day-trips/kandy/",
+  "lang": "pl",
+  "title": "Wycieczki jednodniowe z Kandy",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "tooth"
+ },
+ {
+  "path": "/pl/day-trips/galle/",
+  "lang": "pl",
+  "title": "Wycieczki jednodniowe z Galle",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmGalle"
+ },
+ {
+  "path": "/pl/destinations/sigiriya/",
+  "lang": "pl",
+  "title": "Sigiriya, Sri Lanka: kiedy jechać i wycieczki",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "sigiriyaSunset"
+ },
+ {
+  "path": "/pl/destinations/polonnaruwa/",
+  "lang": "pl",
+  "title": "Polonnaruwa, Sri Lanka: kiedy jechać i wycieczki",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmGalVihara"
+ },
+ {
+  "path": "/pl/destinations/minneriya/",
+  "lang": "pl",
+  "title": "Minneriya, Sri Lanka: kiedy jechać i wycieczki",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmGathering"
+ },
+ {
+  "path": "/pl/destinations/kandy/",
+  "lang": "pl",
+  "title": "Kandy, Sri Lanka: kiedy jechać i wycieczki",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmTooth"
+ },
+ {
+  "path": "/pl/destinations/ella/",
+  "lang": "pl",
+  "title": "Ella, Sri Lanka: kiedy jechać i wycieczki",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmNineArch"
+ },
+ {
+  "path": "/pl/destinations/udawalawe/",
+  "lang": "pl",
+  "title": "Udawalawe, Sri Lanka: kiedy jechać i wycieczki",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmUdaElephant"
+ },
+ {
+  "path": "/pl/destinations/yala/",
+  "lang": "pl",
+  "title": "Yala, Sri Lanka: kiedy jechać i wycieczki",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmLeopard"
+ },
+ {
+  "path": "/pl/destinations/galle/",
+  "lang": "pl",
+  "title": "Galle, Sri Lanka: kiedy jechać i wycieczki",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmGalle"
+ },
+ {
+  "path": "/pl/destinations/mirissa/",
+  "lang": "pl",
+  "title": "Mirissa, Sri Lanka: kiedy jechać i wycieczki",
+  "kicker": "Prywatne wycieczki po Sri Lance z kierowcą-przewodnikiem",
+  "photo": "wmTangalle"
+ }
+]

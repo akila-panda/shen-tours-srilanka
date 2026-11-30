@@ -15,6 +15,7 @@ const pages = {
       'Private Sri Lanka tours with a local English-speaking driver-guide. Airport pickup, clear prices from $65 per person per day. Plan your route with Shen.',
     path: '/',
     index: true,
+    ogImage: existsSync(resolve(root, 'public/og/index.jpg')) ? '/og/index.jpg' : undefined,
   },
   // Polish version (doc 11, Polish phases): indexable since P3. hreflang pairs and canonicals need
   // business.domain (null until the owner confirms it).
@@ -25,6 +26,7 @@ const pages = {
     path: '/pl/',
     index: true,
     lang: 'pl',
+    ogImage: existsSync(resolve(root, 'public/og/pl/index.jpg')) ? '/og/pl/index.jpg' : undefined,
   },
   // Design-direction explorations (internal, not indexed).
   '/directions/index.html': { title: 'Design directions | Shen Tours', description: 'Internal design review.', path: '/directions/', index: false },
@@ -413,11 +415,19 @@ function crumbsFor(page, lang, tk, D) {
   if (!page.type) return [];
   const L = siteLinks(lang);
   const home = { name: tk('crumbs.home'), href: L.home };
-  const STATIC = { tours: 'nav.tours', transfers: 'nav.transfers', destinations: 'nav.destinations', plan: 'nav.plan', info: 'nav.info', about: 'nav.about', reviews: 'crumbs.reviews', contact: 'menu.contact', terms: 'crumbs.terms' };
+  const STATIC = { book: 'bk.title', privacy: 'lg.privacy', tos: 'lg.tos', guides: 'gd.title', daytrips: 'dt.title', tours: 'nav.tours', transfers: 'nav.transfers', destinations: 'nav.destinations', plan: 'nav.plan', info: 'nav.info', about: 'nav.about', reviews: 'crumbs.reviews', contact: 'menu.contact', terms: 'crumbs.terms' };
   if (STATIC[page.type]) return [home, { name: tk(STATIC[page.type]) }];
   if (page.type === 'tour') {
     const t = readJson('tours').find((x) => x.slug === page.slug);
     return [home, { name: tk('nav.tours'), href: L.tours }, { name: D(t?.title ?? '') }];
+  }
+  if (page.type === 'guide') {
+    const g = readJson('guides').find((x) => x.slug === page.slug);
+    return [home, { name: tk('gd.title'), href: L.guides }, { name: g?.[lang]?.title ?? '' }];
+  }
+  if (page.type === 'daytrip') {
+    const town = readJson('daytrips').towns.find((x) => x.slug === page.slug);
+    return [home, { name: tk('dt.title'), href: L.daytrips }, { name: D(town?.name ?? '') }];
   }
   if (page.type === 'dest') {
     const d = readJson('destinations').find((x) => x.slug === page.slug);
@@ -518,6 +528,19 @@ function tourPageContext(tour, tours, D, lang) {
   };
 }
 
+// Road legs between every pair of planner places, projected into the map box (for plan.js).
+function planLegs() {
+  const keys = ['cmb', ...readJson('destinations').map((d) => d.slug)];
+  const out = {};
+  keys.forEach((a) =>
+    keys.forEach((b) => {
+      const L = a < b ? leg(a, b) : null;
+      if (L) out[`${a}>${b}`] = { km: L.km, p: L.line.map(([lon, lat]) => proj(lat, lon)) };
+    }),
+  );
+  return JSON.stringify(out);
+}
+
 // Header / footer link targets for a language. A page that isn't built yet points at the homepage.
 function siteLinks(lang) {
   const P = lang === 'pl' ? '/pl' : '';
@@ -534,6 +557,11 @@ function siteLinks(lang) {
     reviews: at('reviews', 'reviews', 'guide'),
     contact: at('contact', 'contact', 'contact'),
     terms: at('terms', 'payment-terms', 'how'),
+    book: at('book', 'book', 'book'),
+    privacy: at('privacy', 'privacy-policy', 'contact'),
+    tos: at('tos', 'terms-of-service', 'contact'),
+    guides: at('guides', 'guides', 'before'),
+    daytrips: at('daytrips', 'day-trips', 'book'),
   };
 }
 
@@ -629,6 +657,11 @@ const STATIC_PAGES = [
   ['reviews', 'reviews'],
   ['contact', 'contact'],
   ['terms', 'payment-terms'],
+  ['book', 'book'],
+  ['privacy', 'privacy-policy'],
+  ['tos', 'terms-of-service'],
+  ['guides', 'guides'],
+  ['daytrips', 'day-trips'],
 ];
 const hasPartial = (type) => existsSync(resolve(root, 'partials', `page-${type}.hbs`));
 const clip = (str, n) => (str.length <= n ? str : `${str.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
@@ -653,6 +686,16 @@ function innerPages() {
         slug: t.slug,
         title: clip(tk('seo.tour.title', { title: D(t.title), days: t.durationDays }), 60),
         description: clip(tk('seo.tour.desc', { summary: D(t.summary ?? t.title), price: helpers.money(t.pricing.from, t.pricing.currency) }), 155),
+      });
+    }
+    for (const g of readJson('guides')) {
+      add('guide', `guides/${g.slug}`, { slug: g.slug, title: clip(`${g[lang].title} | Shen Tours`, 60), description: clip(g[lang].lead, 155) });
+    }
+    for (const town of readJson('daytrips').towns) {
+      add('daytrip', `day-trips/${town.slug}`, {
+        slug: town.slug,
+        title: clip(tk('seo.daytrip.title', { town: D(town.name) }), 60),
+        description: clip(tk('seo.daytrip.desc', { town: D(town.name), price: helpers.money(readJson('business').dayTripsFromPerDay, 'USD') }), 155),
       });
     }
     for (const d of dests) {
@@ -684,6 +727,19 @@ const PAGE_SHELL = (type) => `<!doctype html>
 </html>
 `;
 
+// The photo behind a page's share image.
+function ogPhoto(pg) {
+  const t = readJson('tours').find((x) => x.slug === pg.slug && pg.type === 'tour');
+  if (t) return t.photo?.key;
+  const d = readJson('destinations').find((x) => x.slug === pg.slug && pg.type === 'dest');
+  if (d) return d.photo?.key;
+  const g = pg.type === 'guide' ? readJson('guides').find((x) => x.slug === pg.slug) : null;
+  if (g) return g.photo;
+  const town = pg.type === 'daytrip' ? readJson('daytrips').towns.find((x) => x.slug === pg.slug) : null;
+  if (town) return town.photo;
+  return { tours: 'nineArch', transfers: 'roadPoster', destinations: 'tea', plan: 'wmNineArch', info: 'wmHaputaleFog', about: 'tuktuk', reviews: 'wmLittleAdams', contact: 'colombo', terms: 'wmStClairs', book: 'wmLittleAdams', privacy: 'wmHaputaleClouds', tos: 'wmBakers', guides: 'adamsPeakFog', daytrips: 'tuktuk' }[pg.type] ?? 'sigiriya';
+}
+
 // Write (or refresh) the HTML entries, and register their SEO rows. Called once, below `helpers`.
 function writeInner() {
 const INNER = innerPages();
@@ -692,7 +748,8 @@ for (const pg of INNER) {
   const html = PAGE_SHELL(pg.type);
   mkdirSync(dirname(file), { recursive: true });
   if (!existsSync(file) || readFileSync(file, 'utf8') !== html) writeFileSync(file, html);
-  pages[`/${pg.file}`] = { title: pg.title, description: pg.description, path: pg.path, index: true, lang: pg.lang === 'pl' ? 'pl' : undefined, type: pg.type, slug: pg.slug, altPath: pg.altPath, dark: true };
+  const og = `/og${pg.path}index.jpg`;
+  pages[`/${pg.file}`] = { ogImage: existsSync(resolve(root, `public${og}`)) ? og : undefined, title: pg.title, description: pg.description, path: pg.path, index: true, lang: pg.lang === 'pl' ? 'pl' : undefined, type: pg.type, slug: pg.slug, altPath: pg.altPath, dark: true };
 }
 
 // sitemap.xml (needs business.domain; until then a relative list is still useful for checks).
@@ -703,13 +760,26 @@ for (const pg of INNER) {
   mkdirSync(resolve(root, 'public'), { recursive: true });
   writeFileSync(resolve(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 }
-// 404 (English; hosts serve /404.html for unknown paths).
-{
-  const file = resolve(root, '404.html');
+// 404 pages: /404.html and /pl/404.html (hosts such as Cloudflare Pages serve the nearest one).
+for (const [lang, f] of [['en', '404.html'], ['pl', 'pl/404.html']]) {
+  const file = resolve(root, f);
   const html = PAGE_SHELL('notfound');
   if (!existsSync(file) || readFileSync(file, 'utf8') !== html) writeFileSync(file, html);
-  pages['/404.html'] = { title: translate('en', 'seo.notfound.title'), description: translate('en', 'nf.lead'), path: '/404.html', index: false, type: 'notfound', dark: true };
+  pages[`/${f}`] = { title: translate(lang, 'seo.notfound.title'), description: translate(lang, 'nf.lead'), path: `/${f}`, index: false, type: 'notfound', dark: true, lang: lang === 'pl' ? 'pl' : undefined, altPath: lang === 'pl' ? '/404.html' : '/pl/404.html' };
 }
+// Share images (tools/make_og.py renders public/og/<path>.jpg from this list).
+writeFileSync(
+  resolve(root, 'tools/og-pages.json'),
+  JSON.stringify(
+    [
+      { path: '/', lang: 'en', title: translate('en', 'hero.h1a'), kicker: translate('en', 'hero.h1b'), photo: 'roadPoster' },
+      { path: '/pl/', lang: 'pl', title: translate('pl', 'hero.h1a'), kicker: translate('pl', 'hero.h1b'), photo: 'roadPoster' },
+      ...INNER.map((pg) => ({ path: pg.path, lang: pg.lang, title: pg.title.split(' | ')[0], kicker: translate(pg.lang, 'og.kicker'), photo: ogPhoto(pg) })),
+    ],
+    null,
+    1,
+  ),
+);
 return INNER;
 }
 
@@ -838,7 +908,7 @@ function context(pagePath) {
     destHub: page.type === 'destinations' ? destHubContext(tours, D, lang) : null,
     destPage: page.type === 'dest' ? destPageContext(page.slug, tours, D, lang, waLink) : null,
     // Plan my trip, travel info (doc 12, P5–P6).
-    planPlaces: page.type === 'plan' ? { list: destList(D, lang), map: { w: MAP.w, h: MAP.h, coast: COAST_PATH }, airport: proj(7.18, 79.88) } : null,
+    planPlaces: page.type === 'plan' ? { list: destList(D, lang), map: { w: MAP.w, h: MAP.h, coast: COAST_PATH }, airport: proj(7.18, 79.88), legsJson: planLegs() } : null,
     seasonChart: page.type === 'info' ? (() => {
       const data = readJson('seasons');
       const locale = lang === 'pl' ? 'pl-PL' : 'en-GB';
@@ -849,6 +919,37 @@ function context(pagePath) {
     })() : null,
     tripadvisorWrite: 'https://www.tripadvisor.co.uk/UserReviewEdit-g293962-d33357940-Ceylon_Shen_Tours-Colombo_Western_Province.html',
     mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${business.address.street}, ${business.address.locality} ${business.address.postalCode}, Sri Lanka`)}`,
+    // Privacy policy and terms of service (src/data/legal.json, drafts for the owner's approval).
+    legalPage: page.type === 'privacy' || page.type === 'tos' ? (() => {
+      const L = readJson('legal');
+      return { updated: L.updated, draft: L.draft, sections: L[page.type][lang], title: tk(page.type === 'privacy' ? 'lg.privacy' : 'lg.tos'), photo: page.type === 'privacy' ? 'wmHaputaleClouds' : 'wmBakers' };
+    })() : null,
+    // Guides (doc 12): hub and article pages, content per language in src/data/guides.json.
+    guidesHub: page.type === 'guides' ? readJson('guides').map((g) => ({ ...g[lang], slug: g.slug, photo: g.photo, url: `${lang === 'pl' ? '/pl' : ''}/guides/${g.slug}/` })) : null,
+    guidePage: page.type === 'guide' ? (() => {
+      const g = readJson('guides').find((x) => x.slug === page.slug);
+      if (!g) return null;
+      const others = readJson('guides').filter((x) => x.slug !== g.slug).map((x) => ({ ...x[lang], photo: x.photo, url: `${lang === 'pl' ? '/pl' : ''}/guides/${x.slug}/` }));
+      return { ...g[lang], slug: g.slug, photo: g.photo, loop: g.loop, months: g.months, others, tours: tours.filter((t) => g.tours.includes(t.slug)),
+        jsonLd: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: g[lang].title, description: g[lang].lead, inLanguage: lang, dateModified: '2026-11-30', author: { '@type': 'Organization', name: business.name } }).replace(/</g, '\\u003c') };
+    })() : null,
+    // Day trips from a town (doc 12): demo data in src/data/daytrips.json.
+    dayTripsHub: page.type === 'daytrips' ? readJson('daytrips').towns.map((t) => ({ ...t, url: `${lang === 'pl' ? '/pl' : ''}/day-trips/${t.slug}/` })) : null,
+    dayTripPage: page.type === 'daytrip' ? (() => {
+      const town = readJson('daytrips').towns.find((x) => x.slug === page.slug);
+      if (!town) return null;
+      const places = readJson('places');
+      const dests = readJson('destinations');
+      return {
+        ...town,
+        trips: town.trips.map((tr) => {
+          const L = leg(town.slug, tr.to);
+          const dest = dests.find((d) => d.slug === tr.to);
+          return { ...tr, km: L?.km ?? null, placeName: places[tr.to]?.name ?? tr.to, destUrl: dest ? `${lang === 'pl' ? '/pl' : ''}/destinations/${dest.slug}/` : null, gmaps: gmapsDir([town.slug, tr.to]), map: routeMap([town.slug, tr.to], D), askUrl: waLink(`Hi Shen, I'm staying in ${town.name} and I'd like a day trip: ${tr.title}.`) };
+        }),
+        others: readJson('daytrips').towns.filter((x) => x.slug !== town.slug).map((x) => ({ ...x, url: `${lang === 'pl' ? '/pl' : ''}/day-trips/${x.slug}/` })),
+      };
+    })() : null,
     // Tour detail page (doc 12, P1).
     tourPage: page.type === 'tour' ? tourPageContext(tours.find((t) => t.slug === page.slug), tours, D, lang) : null,
     monthOptions: Array.from({ length: 12 }, (_, i) => {
@@ -966,6 +1067,7 @@ const helpers = {
     }).format(cents / 100),
   eq: (a, b) => a === b,
   gt: (a, b) => a > b,
+  inc: (n) => Number(n) + 1,
   odd: (n) => n % 2 === 1,
   initials: (name) => String(name ?? '').split(/\s+/).map((w) => w[0]).slice(0, 2).join(''),
   firstName: (name) => String(name ?? '').split(/\s+/)[0],
@@ -1001,6 +1103,7 @@ export default defineConfig({
         windowSeat: resolve(root, 'directions/window-seat.html'),
         paintedRoads: resolve(root, 'directions/painted-roads.html'),
         notFound: resolve(root, '404.html'),
+        notFoundPl: resolve(root, 'pl/404.html'),
         ...Object.fromEntries(INNER.map((p) => [p.file.replace(/\/index\.html$/, '').replace(/[^a-z0-9]+/gi, '_'), resolve(root, p.file)])),
       },
     },

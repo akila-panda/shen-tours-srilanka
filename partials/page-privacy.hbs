@@ -1,0 +1,14 @@
+{{#with legalPage}}
+<div data-section="legal">
+  {{#> opening photoKey=photo kicker=(t 'lg.kicker' date=updated) title=title crumbs=@root.crumbs}}{{/opening}}
+  <section class="lg">
+    <div class="wrap lg-grid">
+      <nav class="lg-toc" aria-label="{{t 'tp.sections'}}"><ol>{{#each sections}}<li><a href="#s{{@index}}">{{h}}</a></li>{{/each}}</ol></nav>
+      <article class="lg-body">
+        {{#if draft}}<p class="tp-callout">{{t 'lg.draft'}}</p>{{/if}}
+        {{#each sections}}<section id="s{{@index}}" class="lg-sec"><h2>{{h}}</h2><p>{{p}}</p></section>{{/each}}
+      </article>
+    </div>
+  </section>
+</div>
+{{/with}}

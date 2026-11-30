@@ -1,5 +1,6 @@
 <!-- Plan my trip (doc 12, P5): pick places on the map, set days, see a starting estimate, send on WhatsApp. -->
 {{#with planPlaces}}
+<script type="application/json" data-plan-legs>{{{legsJson}}}</script>
 <div class="plan" data-section="plan" data-whatsapp="{{digits @root.business.whatsapp}}" data-perday="{{@root.business.fromPricePerPersonPerDay}}" data-currency="{{@root.business.currency}}" data-ax="{{airport.[0]}}" data-ay="{{airport.[1]}}">
   {{#> opening loop="arch1" photoKey="wmNineArch" kicker=(t 'pp.kicker') title=(t 'pp.title') lead=(t 'pp.lead') crumbs=@root.crumbs}}{{/opening}}
   <section class="wrap plan-grid" aria-label="{{t 'pp.title'}}">
@@ -15,7 +16,7 @@
       <h2 class="tp-h">{{t 'pp.step1'}}</h2>
       <ul class="plan-places">
         {{#each list}}
-        <li class="plan-place" data-plan-place="{{slug}}" data-x="{{x}}" data-y="{{y}}" data-name="{{name}}">
+        <li class="plan-place" data-plan-place="{{slug}}" data-key="{{slug}}" data-x="{{x}}" data-y="{{y}}" data-name="{{name}}">
           <button type="button" class="plan-toggle" aria-pressed="false" data-plan-toggle>
             <span class="plan-thumb">{{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="4rem" alt="" loading="lazy" width="640" height="427" />{{/with}}</span>
             <span><b>{{tr name}}</b><small>{{#if days}}{{t 'dest.stay' days=(tr days)}}{{else}}{{tr region}}{{/if}}</small></span>
@@ -32,7 +33,7 @@
       </ul>
       <form class="fare plan-sum" data-plan-form>
         <p class="fare-kicker">{{t 'pp.step2'}}</p>
-        <p class="plan-total"><b data-plan-days>0</b> <span data-plan-days-label data-one="{{t 'pp.day'}}" data-many="{{t 'pp.days'}}">{{t 'pp.days'}}</span></p>
+        <p class="plan-total"><b data-plan-days>0</b> <span data-plan-days-label data-one="{{t 'pp.day'}}" data-many="{{t 'pp.days'}}">{{t 'pp.days'}}</span> <small class="plan-km" data-plan-km data-tpl="{{t 'pp.km'}}"></small></p>
         <ol class="plan-order" data-plan-order></ol>
         <label class="field"><span>{{t 'form.start'}}</span><input type="date" name="date" /></label>
         <div class="fare-steppers">

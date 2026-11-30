@@ -151,6 +151,7 @@
         <p class="fare-note">{{t 'tp.estimateNote'}}</p>
         <button type="submit" class="btn-solid is-laterite fare-send">{{t 'form.send'}}</button>
         <button type="button" class="btn-line trip-add" data-trip-add aria-pressed="false" data-trip-id="tour:{{slug}}" data-trip-kind="tour" data-trip-title="{{title}}" data-trip-ui-title="{{tr title}}" data-trip-detail="{{durationDays}} days, {{nights}} nights" data-trip-ui-detail="{{tn 'tours.days' durationDays}}, {{tn 'tours.nights' nights}}" data-trip-price="{{pricing.from}}" data-trip-basis="per_person" data-trip-tier-1="{{tier1}}" data-trip-tier-2="{{tier2}}">{{t 'common.add'}}</button>
+        <a class="link-hand fare-email" href="{{@root.links.book}}?tour={{slug}}">{{t 'tp.emailReq'}}</a>
         {{#if @root.business.booking.replyTime}}<p class="fare-reply">{{t 'trust.reply' time=(tr @root.business.booking.replyTime)}}</p>{{/if}}
       </form>
       {{#if @root.offers.length}}

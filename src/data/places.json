@@ -83,5 +83,15 @@
   "name": "Mirissa",
   "lat": 5.95,
   "lon": 80.46
+ },
+ "negombo": {
+  "name": "Negombo",
+  "lat": 7.2086,
+  "lon": 79.8358
+ },
+ "bentota": {
+  "name": "Bentota",
+  "lat": 6.4256,
+  "lon": 79.9958
  }
 }

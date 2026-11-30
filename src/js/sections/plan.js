@@ -32,9 +32,31 @@ export function init(root) {
   };
   const nights = (el) => stepValue(el.querySelector('[data-stepper]'));
 
+  // Real road legs between places (src/data/geo, embedded by the page); a curve where one is missing.
+  let legs = {};
+  try {
+    legs = JSON.parse(document.querySelector('[data-plan-legs]')?.textContent || '{}');
+  } catch {}
+  const kmEl = root.querySelector('[data-plan-km]');
+  const roadLeg = (a, b) => {
+    const L = legs[a < b ? `${a}>${b}` : `${b}>${a}`];
+    if (!L) return null;
+    return { km: L.km, p: a < b ? L.p : [...L.p].reverse() };
+  };
   const render = () => {
-    const pts = [[ax, ay], ...order.map((el) => [Number(el.dataset.x), Number(el.dataset.y)]), ...(order.length ? [[ax, ay]] : [])];
-    line.setAttribute('d', path(pts));
+    const keys = ['cmb', ...order.map((el) => el.dataset.key), ...(order.length ? ['cmb'] : [])];
+    const xy = (k) => (k === 'cmb' ? [ax, ay] : [Number(order.find((el) => el.dataset.key === k).dataset.x), Number(order.find((el) => el.dataset.key === k).dataset.y)]);
+    let d = '';
+    let km = 0;
+    for (let i = 1; i < keys.length; i++) {
+      const L = roadLeg(keys[i - 1], keys[i]);
+      if (L) {
+        d += `M${L.p.map((p) => p.join(',')).join('L')}`;
+        km += L.km;
+      } else d += path([xy(keys[i - 1]), xy(keys[i])]);
+    }
+    line.setAttribute('d', d);
+    if (kmEl) kmEl.textContent = km ? kmEl.dataset.tpl.replace('{km}', km) : '';
     if (order.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const len = line.getTotalLength();
       gsap.fromTo(line, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' });

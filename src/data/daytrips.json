@@ -1,0 +1,191 @@
+{
+  "_demo": "Pickup towns and trip ideas are DEMO for the client meeting: confirm which towns Shen picks up from and which trips he runs. Distances come from OpenStreetMap roads.",
+  "towns": [
+    {
+      "slug": "colombo",
+      "name": "Colombo",
+      "photo": "colombo",
+      "loop": null,
+      "intro": "Staying in Colombo? A car and driver for the day takes you out of the city to the coast, the hill capital or the Cultural Triangle, and back to your hotel in the evening.",
+      "trips": [
+        {
+          "to": "galle",
+          "title": "Galle Fort and the south coast",
+          "see": [
+            "Galle Fort walk",
+            "Unawatuna beach",
+            "Sunset on the ramparts"
+          ],
+          "photo": "galleFort"
+        },
+        {
+          "to": "kandy",
+          "title": "Kandy, the hill capital",
+          "see": [
+            "Temple of the Sacred Tooth Relic",
+            "Kandy Lake",
+            "Royal Botanical Gardens"
+          ],
+          "photo": "tooth"
+        },
+        {
+          "to": "bentota",
+          "title": "Bentota and the west coast beaches",
+          "see": [
+            "Beach time",
+            "River boat ride",
+            "Coast road"
+          ],
+          "photo": "stilt"
+        },
+        {
+          "to": "sigiriya",
+          "title": "Sigiriya and Dambulla (a long day)",
+          "see": [
+            "Sigiriya Rock climb",
+            "Dambulla Cave Temple"
+          ],
+          "photo": "sigiriya"
+        }
+      ]
+    },
+    {
+      "slug": "negombo",
+      "name": "Negombo",
+      "photo": "tuktuk",
+      "loop": null,
+      "intro": "Negombo is 20 minutes from Colombo airport and close to our base in Minuwangoda, so it's the easiest place to start a day out.",
+      "trips": [
+        {
+          "to": "colombo",
+          "title": "Colombo city tour",
+          "see": [
+            "Galle Face Green",
+            "Pettah market",
+            "Gangaramaya Temple"
+          ],
+          "photo": "colombo"
+        },
+        {
+          "to": "kandy",
+          "title": "Kandy, the hill capital",
+          "see": [
+            "Temple of the Sacred Tooth Relic",
+            "Kandy Lake"
+          ],
+          "photo": "wmTooth"
+        },
+        {
+          "to": "sigiriya",
+          "title": "Sigiriya and Dambulla",
+          "see": [
+            "Sigiriya Rock climb",
+            "Dambulla Cave Temple"
+          ],
+          "photo": "wmPidurangala"
+        },
+        {
+          "to": "galle",
+          "title": "Galle Fort",
+          "see": [
+            "Galle Fort walk",
+            "Southern Expressway"
+          ],
+          "photo": "wmGalle"
+        }
+      ]
+    },
+    {
+      "slug": "kandy",
+      "name": "Kandy",
+      "photo": "tooth",
+      "loop": "kandy3",
+      "intro": "Kandy sits between the Cultural Triangle and the tea country, so the island's best-known sights are a day out from here.",
+      "trips": [
+        {
+          "to": "sigiriya",
+          "title": "Sigiriya and Dambulla",
+          "see": [
+            "Sigiriya Rock climb",
+            "Dambulla Cave Temple"
+          ],
+          "photo": "sigiriyaSunset"
+        },
+        {
+          "to": "nuwara-eliya",
+          "title": "Tea country and Nuwara Eliya",
+          "see": [
+            "Tea factory and tasting",
+            "Waterfalls on the way",
+            "Gregory Lake"
+          ],
+          "photo": "tea"
+        },
+        {
+          "to": "minneriya",
+          "title": "Minneriya elephant safari",
+          "see": [
+            "Afternoon jeep safari",
+            "The Gathering (July to October)"
+          ],
+          "photo": "wmGathering"
+        },
+        {
+          "to": "polonnaruwa",
+          "title": "Polonnaruwa ancient city",
+          "see": [
+            "Gal Vihara rock carvings",
+            "Royal Palace and Council Chamber"
+          ],
+          "photo": "wmGalVihara"
+        }
+      ]
+    },
+    {
+      "slug": "galle",
+      "name": "Galle",
+      "photo": "wmGalle",
+      "loop": "galle2",
+      "intro": "From Galle the south coast's beaches, the stilt fishermen and the national parks are all within a day's drive.",
+      "trips": [
+        {
+          "to": "mirissa",
+          "title": "Mirissa and the south coast",
+          "see": [
+            "Stilt fishermen",
+            "Coconut Tree Hill",
+            "Whale watching (seasonal)"
+          ],
+          "photo": "wmStilt"
+        },
+        {
+          "to": "udawalawe",
+          "title": "Udawalawe elephant safari",
+          "see": [
+            "Jeep safari",
+            "Elephant Transit Home"
+          ],
+          "photo": "wmUdaCalf"
+        },
+        {
+          "to": "yala",
+          "title": "Yala leopard safari (a long day)",
+          "see": [
+            "Dawn safari",
+            "Leopards and sloth bears"
+          ],
+          "photo": "yalaLeopard2"
+        },
+        {
+          "to": "bentota",
+          "title": "Bentota and the coast road",
+          "see": [
+            "Beach time",
+            "River boat ride"
+          ],
+          "photo": "wmTangalle"
+        }
+      ]
+    }
+  ]
+}

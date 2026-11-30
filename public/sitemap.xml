@@ -11,11 +11,23 @@
   <url><loc>/reviews/</loc></url>
   <url><loc>/contact/</loc></url>
   <url><loc>/payment-terms/</loc></url>
+  <url><loc>/book/</loc></url>
+  <url><loc>/privacy-policy/</loc></url>
+  <url><loc>/terms-of-service/</loc></url>
+  <url><loc>/guides/</loc></url>
+  <url><loc>/day-trips/</loc></url>
   <url><loc>/tours/cultural-triangle/</loc></url>
   <url><loc>/tours/hill-country/</loc></url>
   <url><loc>/tours/south-coast/</loc></url>
   <url><loc>/tours/wildlife-safari/</loc></url>
   <url><loc>/tours/complete-sri-lanka/</loc></url>
+  <url><loc>/guides/best-time-to-visit-sri-lanka/</loc></url>
+  <url><loc>/guides/sri-lanka-visa-eta/</loc></url>
+  <url><loc>/guides/sri-lanka-itineraries/</loc></url>
+  <url><loc>/day-trips/colombo/</loc></url>
+  <url><loc>/day-trips/negombo/</loc></url>
+  <url><loc>/day-trips/kandy/</loc></url>
+  <url><loc>/day-trips/galle/</loc></url>
   <url><loc>/destinations/sigiriya/</loc></url>
   <url><loc>/destinations/polonnaruwa/</loc></url>
   <url><loc>/destinations/minneriya/</loc></url>
@@ -34,11 +46,23 @@
   <url><loc>/pl/reviews/</loc></url>
   <url><loc>/pl/contact/</loc></url>
   <url><loc>/pl/payment-terms/</loc></url>
+  <url><loc>/pl/book/</loc></url>
+  <url><loc>/pl/privacy-policy/</loc></url>
+  <url><loc>/pl/terms-of-service/</loc></url>
+  <url><loc>/pl/guides/</loc></url>
+  <url><loc>/pl/day-trips/</loc></url>
   <url><loc>/pl/tours/cultural-triangle/</loc></url>
   <url><loc>/pl/tours/hill-country/</loc></url>
   <url><loc>/pl/tours/south-coast/</loc></url>
   <url><loc>/pl/tours/wildlife-safari/</loc></url>
   <url><loc>/pl/tours/complete-sri-lanka/</loc></url>
+  <url><loc>/pl/guides/best-time-to-visit-sri-lanka/</loc></url>
+  <url><loc>/pl/guides/sri-lanka-visa-eta/</loc></url>
+  <url><loc>/pl/guides/sri-lanka-itineraries/</loc></url>
+  <url><loc>/pl/day-trips/colombo/</loc></url>
+  <url><loc>/pl/day-trips/negombo/</loc></url>
+  <url><loc>/pl/day-trips/kandy/</loc></url>
+  <url><loc>/pl/day-trips/galle/</loc></url>
   <url><loc>/pl/destinations/sigiriya/</loc></url>
   <url><loc>/pl/destinations/polonnaruwa/</loc></url>
   <url><loc>/pl/destinations/minneriya/</loc></url>

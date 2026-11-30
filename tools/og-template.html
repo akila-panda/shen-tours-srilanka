@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Big+Shoulders+Text:wght@700&family=Schibsted+Grotesk:wght@600&display=block" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #16231b; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(22,35,27,.92) 0%, rgba(22,35,27,.7) 42%, rgba(22,35,27,.08) 75%), linear-gradient(to top, rgba(22,35,27,.6), transparent 40%); }
+  .brand { position: absolute; left: 64px; top: 56px; display: flex; align-items: center; gap: 16px; }
+  .brand img.e { width: 76px; height: 76px; border-radius: 50%; box-shadow: 0 0 0 3px #fff; }
+  .brand img.w { height: 34px; }
+  .text { position: absolute; left: 64px; right: 380px; bottom: 64px; color: #fff; }
+  .kicker { font: 700 22px/1.2 'Big Shoulders Text', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #f6e7a6; margin-bottom: 14px; }
+  h1 { font: 900 92px/.88 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; text-wrap: balance; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: #b4532a; }
+</style>
+</head>
+<body>
+<img class="bg" id="bg" />
+<div class="shade"></div>
+<div class="brand"><img class="e" src="../public/brand/emblem.webp" /><img class="w" src="../public/brand/wordmark-light.webp" /></div>
+<div class="text"><p class="kicker" id="k"></p><h1 id="t"></h1></div>
+<div class="bar"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('bg').src = q.get('photo');
+  document.getElementById('t').textContent = q.get('title');
+  document.getElementById('k').textContent = q.get('kicker');
+  const h = document.getElementById('t');
+  if (h.textContent.length > 26) h.style.fontSize = '74px';
+</script>
+</body>
+</html>

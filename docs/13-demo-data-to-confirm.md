@@ -14,3 +14,13 @@ them with the owner, then remove the `_demo` notes.
 | `src/data/destinations.json` | Polonnaruwa, Minneriya, Udawalawe, Yala: tagline, text, stay, best months, sights | General park and site facts | UNESCO / Department of Wildlife Conservation; Yala Block 1 closure Sep–Oct |
 
 Facts, not demo: hotels are not included (live site), road distances (OpenStreetMap via OSRM).
+| `src/data/daytrips.json` | Pickup towns (Colombo, Negombo, Kandy, Galle) and the trip ideas | Based on the live site's day tours (Colombo, Galle, Kandy, Sigiriya) and the base near the airport | Confirm which towns Shen picks up from |
+| `src/data/legal.json` | Privacy policy and terms of service | Drafts (shown with a "draft" note) | Owner to review; payment and cancellation terms point to the booking confirmation |
+| `src/data/guides.json` | ETA facts | Free tourist ETA for 40 countries incl. Poland since 25 May 2026, 30 days, double entry | Travel press; check eta.gov.lk before launch |
+
+## Booking request form
+
+`/book/` works without a backend: it opens an email (when `business.email` is set) or WhatsApp.
+To receive requests by email directly, create a free form endpoint (Web3Forms or Formspree) for
+the owner's inbox and put it in `business.json` → `booking.formEndpoint` (and `formAccessKey` for
+Web3Forms).

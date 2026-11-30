@@ -1,7 +1,268 @@
 [
-  { "name": "Shashen Bhanuka", "role": "Founder and driver-guide", "years": 6, "quote": null },
-  { "name": "Ramesh Heshan", "role": "Driver-guide", "years": 5 },
-  { "name": "Dinesh Maduranga", "role": "Driver-guide", "years": 5 },
-  { "name": "Chethana Charindu", "role": "Driver-guide", "years": 6 },
-  { "name": "Kaveesha Sham Adithya", "role": "Driver-guide", "years": 6 }
+ {
+  "slug": "best-time-to-visit-sri-lanka",
+  "photo": "wmHaputaleFog",
+  "loop": "fogRidge",
+  "tours": [
+   "south-coast",
+   "cultural-triangle",
+   "wildlife-safari"
+  ],
+  "months": true,
+  "en": {
+   "title": "Best time to visit Sri Lanka",
+   "kicker": "Month by month",
+   "lead": "Two monsoons hit opposite coasts at different times of year, so there is always a dry corner of the island. Here is where to go, month by month, and when the wildlife is at its best.",
+   "sections": [
+    {
+     "h": "Two monsoons, two coasts",
+     "p": "The south-west monsoon brings rain to the west and south coasts and the hill country from about May to September. The north-east monsoon brings rain to the east and north from about October to January. Between them, October and November are changeable across the island."
+    },
+    {
+     "h": "December to April: west, south and the hills",
+     "p": "The classic season. The west and south coasts, Colombo, Kandy and the hill country are at their driest, the sea is calm on the south coast and the Kandy to Ella train runs through clear tea country. It is also the busiest time, so book hotels and train seats early.",
+     "list": [
+      "Best for: Galle, Mirissa, Ella, Nuwara Eliya, Kandy",
+      "Book two to three months ahead for December to March"
+     ]
+    },
+    {
+     "h": "May to September: the east coast and the Cultural Triangle",
+     "p": "The east coast (Trincomalee, Arugam Bay) is dry and the Cultural Triangle stays dry for most of the year apart from October to December. Prices are lower on the south-west, where showers come and go.",
+     "list": [
+      "Best for: Sigiriya, Polonnaruwa, Minneriya, the east coast",
+      "Green-season offers often apply"
+     ]
+    },
+    {
+     "h": "October and November: in between",
+     "p": "Rain moves around the island in short, heavy showers. Many trips still work well: ask us which route fits your dates."
+    },
+    {
+     "h": "Wildlife calendar",
+     "p": "Plan around the animals you most want to see.",
+     "list": [
+      "Minneriya: the Gathering of elephants, usually July to October",
+      "Yala: leopards all year, best February to July; Blocks 1 and 2 usually close for part of September and October",
+      "Udawalawe: wild elephants all year",
+      "Mirissa: blue whales and dolphins, November to April"
+     ]
+    }
+   ]
+  },
+  "pl": {
+   "title": "Kiedy jechać na Sri Lankę",
+   "kicker": "Miesiąc po miesiącu",
+   "lead": "Dwa monsuny docierają na przeciwległe wybrzeża w różnych porach roku, więc zawsze jest jakiś suchy zakątek wyspy. Oto gdzie jechać w każdym miesiącu i kiedy najlepiej oglądać przyrodę.",
+   "sections": [
+    {
+     "h": "Dwa monsuny, dwa wybrzeża",
+     "p": "Monsun południowo-zachodni przynosi deszcze na zachodnie i południowe wybrzeże oraz wyżyny mniej więcej od maja do września. Monsun północno-wschodni przynosi deszcze na wschód i północ mniej więcej od października do stycznia. Między nimi październik i listopad są zmienne na całej wyspie."
+    },
+    {
+     "h": "Grudzień–kwiecień: zachód, południe i wyżyny",
+     "p": "Klasyczny sezon. Zachodnie i południowe wybrzeże, Kolombo, Kandy i wyżyny są najsuchsze, morze na południu jest spokojne, a pociąg z Kandy do Elli jedzie wśród herbaty przy czystym niebie. To także najbardziej oblegany czas, więc hotele i miejsca w pociągu rezerwuj wcześnie.",
+     "list": [
+      "Najlepiej: Galle, Mirissa, Ella, Nuwara Eliya, Kandy",
+      "Na grudzień–marzec rezerwuj 2–3 miesiące wcześniej"
+     ]
+    },
+    {
+     "h": "Maj–wrzesień: wschodnie wybrzeże i Trójkąt Kulturowy",
+     "p": "Wschodnie wybrzeże (Trincomalee, Arugam Bay) jest suche, a Trójkąt Kulturowy pozostaje suchy przez większość roku poza październikiem–grudniem. Na południowym zachodzie ceny są niższe, a deszcz przychodzi i odchodzi.",
+     "list": [
+      "Najlepiej: Sigiriya, Polonnaruwa, Minneriya, wschodnie wybrzeże",
+      "Często obowiązują oferty zielonego sezonu"
+     ]
+    },
+    {
+     "h": "Październik i listopad: pomiędzy",
+     "p": "Deszcz przemieszcza się po wyspie w krótkich, intensywnych ulewach. Wiele tras nadal się sprawdza: zapytaj nas, która pasuje do Twoich dat."
+    },
+    {
+     "h": "Kalendarz przyrody",
+     "p": "Zaplanuj podróż pod zwierzęta, które najbardziej chcesz zobaczyć.",
+     "list": [
+      "Minneriya: wielkie zgromadzenie słoni, zwykle lipiec–październik",
+      "Yala: lamparty przez cały rok, najlepiej luty–lipiec; strefy 1 i 2 są zwykle zamknięte przez część września i października",
+      "Udawalawe: dzikie słonie przez cały rok",
+      "Mirissa: płetwale błękitne i delfiny, listopad–kwiecień"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sri-lanka-visa-eta",
+  "photo": "colombo",
+  "loop": null,
+  "tours": [
+   "complete-sri-lanka"
+  ],
+  "en": {
+   "title": "Sri Lanka visa (ETA) guide",
+   "kicker": "Before you fly",
+   "lead": "Most visitors need an Electronic Travel Authorisation (ETA) before they travel. For Polish citizens and many other nationalities the tourist ETA is now free, but you still have to apply.",
+   "sections": [
+    {
+     "h": "Apply online before you fly",
+     "p": "Apply on the official site, eta.gov.lk. Approval usually comes by email; keep a copy on your phone and a printout with your passport."
+    },
+    {
+     "h": "Free for many nationalities",
+     "p": "Since 25 May 2026 the tourist ETA is free for nationals of 40 countries, including Poland. It is valid for 30 days with a double entry. Other nationalities pay a fee. Rules change often, so check eta.gov.lk for your passport before you book flights."
+    },
+    {
+     "h": "What you need",
+     "p": "Have these ready when you apply and when you land.",
+     "list": [
+      "A passport valid for at least six months from your arrival date",
+      "Your flight details and the address of your first night",
+      "An onward or return ticket",
+      "The approved ETA (email or printout)"
+     ]
+    },
+    {
+     "h": "Use the official site",
+     "p": "Search results include agency sites that charge extra for the same form. Only eta.gov.lk issues the ETA."
+    },
+    {
+     "h": "When you land",
+     "p": "At Bandaranaike International Airport (CMB) go through immigration and collect your bags. If you have booked a transfer, your driver meets you in the arrivals hall."
+    }
+   ]
+  },
+  "pl": {
+   "title": "Wiza na Sri Lankę (ETA)",
+   "kicker": "Przed wylotem",
+   "lead": "Większość podróżnych potrzebuje przed wyjazdem elektronicznego zezwolenia ETA. Dla obywateli Polski i wielu innych krajów turystyczne ETA jest teraz bezpłatne, ale nadal trzeba o nie wystąpić.",
+   "sections": [
+    {
+     "h": "Złóż wniosek przed wylotem",
+     "p": "Wniosek składasz na oficjalnej stronie eta.gov.lk. Potwierdzenie zwykle przychodzi e-mailem; zachowaj kopię w telefonie i wydruk przy paszporcie."
+    },
+    {
+     "h": "Bezpłatnie dla wielu krajów",
+     "p": "Od 25 maja 2026 r. turystyczne ETA jest bezpłatne dla obywateli 40 krajów, w tym Polski. Jest ważne 30 dni i uprawnia do dwukrotnego wjazdu. Obywatele innych krajów płacą opłatę. Przepisy często się zmieniają, więc przed zakupem lotów sprawdź eta.gov.lk dla swojego paszportu."
+    },
+    {
+     "h": "Co jest potrzebne",
+     "p": "Przygotuj to przy składaniu wniosku i po przylocie.",
+     "list": [
+      "Paszport ważny co najmniej sześć miesięcy od daty przylotu",
+      "Dane lotu i adres pierwszego noclegu",
+      "Bilet powrotny lub dalszy",
+      "Zatwierdzone ETA (e-mail lub wydruk)"
+     ]
+    },
+    {
+     "h": "Korzystaj z oficjalnej strony",
+     "p": "W wynikach wyszukiwania są strony pośredników, które pobierają dodatkową opłatę za ten sam formularz. ETA wydaje tylko eta.gov.lk."
+    },
+    {
+     "h": "Po wylądowaniu",
+     "p": "Na lotnisku Bandaranaike (CMB) przejdź kontrolę paszportową i odbierz bagaż. Jeśli zarezerwowałeś transfer, kierowca czeka w hali przylotów."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sri-lanka-itineraries",
+  "photo": "wmNineArch",
+  "loop": "arch1",
+  "tours": [
+   "cultural-triangle",
+   "hill-country",
+   "complete-sri-lanka",
+   "south-coast"
+  ],
+  "en": {
+   "title": "Sri Lanka itineraries: 7, 10 and 14 days",
+   "kicker": "Sample routes",
+   "lead": "Three routes our guests like, built from our tours. Every trip is private, so treat these as a starting point and change anything you want.",
+   "sections": [
+    {
+     "h": "7 days: culture and the hill capital",
+     "p": "Ancient cities, Sigiriya and Kandy, with a day to rest at the end.",
+     "list": [
+      "Day 1: airport to Sigiriya (about 4 hours)",
+      "Day 2: Sigiriya Rock early, village safari in the afternoon",
+      "Day 3: Polonnaruwa",
+      "Day 4: Dambulla Cave Temple, on to Kandy",
+      "Day 5: Temple of the Tooth and Kandy Lake",
+      "Day 6: Royal Botanical Gardens and a tea factory",
+      "Day 7: back to the airport (about 3 hours)"
+     ]
+    },
+    {
+     "h": "10 days: the classic loop",
+     "p": "Our Complete Sri Lanka tour: culture, tea country, a safari and the south coast.",
+     "list": [
+      "Days 1–3: Colombo, Sigiriya and Polonnaruwa",
+      "Days 4–6: Kandy, Nuwara Eliya and the train to Ella",
+      "Days 7–8: Yala safari, then the coast to Galle",
+      "Days 9–10: the south coast, then the airport"
+     ]
+    },
+    {
+     "h": "14 days: slower, with beach time",
+     "p": "The 10-day loop plus extra nights where guests most often want them.",
+     "list": [
+      "Add a night in Ella for Little Adam's Peak and the Nine Arch Bridge",
+      "Add a second safari day (Udawalawe or Yala)",
+      "End with three or four nights on the south coast",
+      "Trips of 14 days or more get our long-stay offer"
+     ]
+    },
+    {
+     "h": "Tips for planning",
+     "p": "Roads are slow away from the expressways: plan on 3–4 hours between most stops. Climb Sigiriya before 9am, book the Kandy to Ella train early in peak season, and leave a free afternoon every few days."
+    }
+   ]
+  },
+  "pl": {
+   "title": "Plany podróży po Sri Lance: 7, 10 i 14 dni",
+   "kicker": "Przykładowe trasy",
+   "lead": "Trzy trasy, które lubią nasi goście, ułożone z naszych wycieczek. Każda podróż jest prywatna, więc traktuj je jako punkt wyjścia i zmieniaj, co chcesz.",
+   "sections": [
+    {
+     "h": "7 dni: kultura i królewskie Kandy",
+     "p": "Starożytne miasta, Sigiriya i Kandy, z dniem odpoczynku na koniec.",
+     "list": [
+      "Dzień 1: z lotniska do Sigiriyi (około 4 godzin)",
+      "Dzień 2: rano Sigiriya, po południu wiejskie safari",
+      "Dzień 3: Polonnaruwa",
+      "Dzień 4: świątynia w jaskiniach Dambulla, dalej do Kandy",
+      "Dzień 5: Świątynia Zęba i jezioro Kandy",
+      "Dzień 6: Królewski Ogród Botaniczny i fabryka herbaty",
+      "Dzień 7: powrót na lotnisko (około 3 godzin)"
+     ]
+    },
+    {
+     "h": "10 dni: klasyczna pętla",
+     "p": "Nasza wycieczka Cała Sri Lanka: kultura, region herbaciany, safari i południowe wybrzeże.",
+     "list": [
+      "Dni 1–3: Kolombo, Sigiriya i Polonnaruwa",
+      "Dni 4–6: Kandy, Nuwara Eliya i pociąg do Elli",
+      "Dni 7–8: safari w Yala, potem wybrzeżem do Galle",
+      "Dni 9–10: południowe wybrzeże, potem lotnisko"
+     ]
+    },
+    {
+     "h": "14 dni: wolniej, z czasem na plażę",
+     "p": "Pętla 10-dniowa plus noce tam, gdzie goście najczęściej ich chcą.",
+     "list": [
+      "Dodaj noc w Elli na Little Adam's Peak i Most Dziewięciu Łuków",
+      "Dodaj drugi dzień safari (Udawalawe lub Yala)",
+      "Zakończ trzema lub czterema nocami na południowym wybrzeżu",
+      "Podróże od 14 dni obejmuje nasza oferta długiego pobytu"
+     ]
+    },
+    {
+     "h": "Wskazówki",
+     "p": "Poza autostradami drogi są wolne: między większością miejsc licz 3–4 godziny. Na Sigiriyę wejdź przed 9:00, pociąg z Kandy do Elli w sezonie rezerwuj wcześnie i co kilka dni zostaw wolne popołudnie."
+    }
+   ]
+  }
+ }
 ]

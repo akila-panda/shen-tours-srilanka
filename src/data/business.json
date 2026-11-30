@@ -86,7 +86,10 @@
     "depositPercent": null,
     "balanceDueDaysBefore": null,
     "cancellation": null,
-    "replyTime": "within 2–3 hours"
+    "replyTime": "within 2–3 hours",
+    "formEndpoint": null,
+    "formAccessKey": null,
+    "_formNote": "Email backup for booking requests: set formEndpoint to a form service URL (e.g. https://api.web3forms.com/submit with formAccessKey, or a Formspree URL https://formspree.io/f/…). Until then the form falls back to email (if email is set) or WhatsApp."
   },
   "rating": null,
   "groupSize": {

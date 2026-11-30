@@ -1,0 +1,18 @@
+<!-- Booking request page (doc 12). -->
+<div data-section="book-page">
+  {{#> opening photoKey="wmLittleAdams" kicker=(t 'bk.kicker') title=(t 'bk.title') lead=(t 'bk.lead') crumbs=crumbs}}{{/opening}}
+  <section class="bk">
+    <div class="wrap bk-grid">
+      {{> booking-form}}
+      <aside class="how2-card bk-aside">
+        <h2 class="tp-h3">{{t 'how.title'}}</h2>
+        <ol class="bk-steps">
+          <li><b>{{t 'how.s1h'}}</b>{{t 'bk.s1'}}</li>
+          <li><b>{{t 'how.s2h'}}</b>{{#if business.booking.replyTime}}{{t 'how.s2p' time=(tr business.booking.replyTime)}}{{else}}{{t 'how.s2pNoTime'}}{{/if}}</li>
+          <li><b>{{t 'how.s3h'}}</b>{{t 'how.s3p'}}</li>
+        </ol>
+        {{#if business.whatsapp}}<a class="btn-line" href="https://wa.me/{{digits business.whatsapp}}">WhatsApp {{business.whatsapp}}</a>{{/if}}
+      </aside>
+    </div>
+  </section>
+</div>

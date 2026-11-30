@@ -72,6 +72,17 @@ def legs():
     for d in dests:
         if d['slug'] in places:
             pairs.add(('cmb', d['slug']))
+    # Plan my trip: every pair of destinations (and the airport).
+    keys = ['cmb'] + [d['slug'] for d in dests if d['slug'] in places]
+    for i, a in enumerate(keys):
+        for b in keys[i + 1:]:
+            pairs.add((a, b))
+    # Day trips: each pickup town to each trip.
+    dt = ROOT / 'src/data/daytrips.json'
+    if dt.exists():
+        for town in json.loads(dt.read_text())['towns']:
+            for trip in town['trips']:
+                pairs.add((town['slug'], trip['to']))
     cache_file = OUT / 'legs.json'
     cache = json.loads(cache_file.read_text())['legs'] if cache_file.exists() else {}
     for a, b in sorted(pairs):
@@ -90,6 +101,7 @@ def legs():
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / 'coast.json').write_text(json.dumps(coast()))
+    if not (OUT / 'coast.json').exists():
+        (OUT / 'coast.json').write_text(json.dumps(coast()))
     (OUT / 'legs.json').write_text(json.dumps(legs()))
     print('done')
