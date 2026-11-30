@@ -1,0 +1,75 @@
+<!-- Airport transfers (doc 12, P2). Route prices show only when confirmed (transfers.json). -->
+<div class="xfer" data-section="xfer">
+  {{#> opening loop="bends18" photoKey="roadPoster" kicker=(t 'xf.kicker') title=(t 'xf.title') lead=(t 'xf.lead') crumbs=crumbs}}
+  <ul class="facts">
+    <li class="facts-price"><span>{{t 'tours2.from'}}</span><b>{{money business.transfersFrom business.currency}}</b><small>{{t 'xf.perTransfer'}}</small></li>
+    {{#if transfers.extras.meetAndGreet}}<li><span>{{t 'xf.atArrivals'}}</span><b>{{t 'book.meet'}}</b></li>{{/if}}
+    {{#if transfers.extras.flightTracking}}<li><span>{{t 'xf.delays'}}</span><b>{{t 'xf.tracked'}}</b></li>{{/if}}
+    <li><span>{{t 'xf.cars'}}</span><b>{{t 'xf.carsV'}}</b></li>
+  </ul>
+  <div class="opening-ctas"><a class="btn-ticket" href="#book">{{t 'hero.bookTransfer'}}</a></div>
+  {{/opening}}
+
+  {{> h-book}}
+
+  <section class="land" aria-labelledby="land-title" data-land>
+    <div class="wrap land-grid">
+      <div class="land-sticky">
+        <h2 id="land-title" class="tp-h"><span class="hand">{{t 'xf.landHand'}}</span>{{t 'xf.landTitle'}}</h2>
+        <div class="land-dial" aria-hidden="true"><b data-land-n>1</b><span>/ 4</span></div>
+        <svg class="land-road" viewBox="0 0 200 420" aria-hidden="true"><path d="M100 10 C 20 80, 180 140, 100 210 S 20 340, 100 410" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="7 8" opacity=".25" /><path data-land-road d="M100 10 C 20 80, 180 140, 100 210 S 20 340, 100 410" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></svg>
+      </div>
+      <ol class="land-steps">
+        <li data-land-step><span class="land-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 16l20-6-2-3-7 2-6-6-2 1 4 6-5 2-2-2-1 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg></span><h3>{{t 'xf.l1h'}}</h3><p>{{t 'xf.l1p'}}</p></li>
+        <li data-land-step><span class="land-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H4zM8 19h8M12 15v4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></span><h3>{{t 'xf.l2h'}}</h3><p>{{t 'xf.l2p'}}</p></li>
+        <li data-land-step><span class="land-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></span><h3>{{t 'xf.l3h'}}</h3><p>{{t 'xf.l3p'}}</p></li>
+        <li data-land-step><span class="land-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 15h18M5 15l2-6h10l2 6v4H5zM8 19v1.5M16 19v1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg></span><h3>{{t 'xf.l4h'}}</h3><p>{{t 'xf.l4p'}}</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="xf-routes" aria-labelledby="xr-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="xr-title"><span class="hand">{{t 'xf.routesHand'}}</span>{{t 'xf.routesTitle'}}</h2><p>{{t 'xf.routesLead'}}</p></div>
+      <div class="xf-table" role="table" aria-label="{{t 'xf.routesTitle'}}">
+        <div class="xf-row is-head" role="row"><span role="columnheader">{{t 'xf.colTo'}}</span><span role="columnheader">{{t 'xf.colTime'}}</span><span role="columnheader">{{t 'common.car'}}</span><span role="columnheader">{{t 'common.van'}}</span><span role="columnheader"><span class="sr-only">{{t 'xf.colBook'}}</span></span></div>
+        {{#each transfers.rows}}
+        <div class="xf-row" role="row">
+          <span role="cell"><b>{{tr to}}</b><small>{{t 'xf.fromCmb'}}</small></span>
+          <span role="cell">{{driveText}}</span>
+          <span role="cell">{{#if carCents}}{{money carCents @root.transfers.currency}}{{else}}{{t 'book.askTime'}}{{/if}}</span>
+          <span role="cell">{{#if vanCents}}{{money vanCents @root.transfers.currency}}{{else}}{{t 'book.askTime'}}{{/if}}</span>
+          <span role="cell"><a class="btn-line" href="#book" data-book-route-link="{{to}}">{{t 'xf.book'}}</a></span>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  <section class="fleet" aria-labelledby="fl-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="fl-title"><span class="hand">{{t 'xf.fleetHand'}}</span>{{t 'xf.fleetTitle'}}</h2><p>{{t 'xf.fleetLead'}}</p></div>
+      <ul class="fleet-grid">
+        {{#each transfers.vehicles}}
+        <li class="fleet-card">
+          <svg class="fleet-art" viewBox="0 0 240 90" aria-hidden="true">
+            {{#if (eq kind 'Van')}}<path d="M14 66V30q0-10 10-10h120q14 0 26 12l22 18h20q14 0 14 14v2" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" /><path d="M40 20v26M78 20v26M116 20v26M150 26l18 20" stroke="currentColor" stroke-width="2" opacity=".5" />{{else}}{{#if (eq kind 'Hatchback')}}<path d="M16 66v-8q0-8 8-10l26-6 30-20h66q16 0 24 14l8 12 26 4q12 2 12 14v0" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />{{else}}<path d="M14 66v-8q0-8 8-10l34-6 34-20h64q14 0 24 12l14 14 26 4q10 2 10 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />{{/if}}{{/if}}
+            <path d="M8 66h224" stroke="currentColor" stroke-width="2" opacity=".35" />
+            <circle cx="62" cy="68" r="12" fill="var(--color-paper)" stroke="currentColor" stroke-width="3" /><circle cx="182" cy="68" r="12" fill="var(--color-paper)" stroke="currentColor" stroke-width="3" />
+          </svg>
+          <h3>{{name}}</h3>
+          <p class="fleet-kind">{{tr kind}}</p>
+          <ul class="fleet-specs"><li>{{tn 'book.seats' seats}}</li><li>{{t 'book.bags' n=bags}}</li><li>{{t 'xf.ac'}}</li></ul>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" class="faq py-section" aria-labelledby="xfaq-title">
+    <div class="wrap faq-grid">
+      <div><h2 id="xfaq-title">{{t 'faq.title'}}</h2></div>
+      <div class="faq-list">{{#each faqs}}<details class="faq-item" name="xfaq"><summary><span>{{q}}</span><span class="faq-icon" aria-hidden="true"></span></summary><p class="faq-answer">{{a}}</p></details>{{/each}}</div>
+    </div>
+  </section>
+</div>

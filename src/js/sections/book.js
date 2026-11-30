@@ -8,6 +8,9 @@ export function init(section) {
   const place = section.querySelector('[data-book-place]');
 
   const select = (key) => form._enquiry?.select(key);
+  // /airport-transfers/?tab=day opens that tab.
+  const tab = new URLSearchParams(location.search).get('tab');
+  if (tab) queueMicrotask(() => select(tab));
   document.addEventListener('need:open', (e) => {
     const key = e.detail?.key;
     if (key === 'airport' || key === 'day' || key === 'city') select(key);

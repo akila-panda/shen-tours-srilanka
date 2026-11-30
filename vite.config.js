@@ -179,6 +179,7 @@ const PHOTOS = {
   wmHaputaleFog: { alt: 'Tea fields in fog near Haputale', credit: 'Vyacheslav Argenberg, Wikimedia Commons, CC BY 4.0' },
   wmSlothBear: { alt: 'A sloth bear in Yala National Park', credit: 'Charles J. Sharp, Wikimedia Commons, CC BY-SA 4.0' },
   yalaLeopard2: { alt: 'A leopard crossing the road in Yala' },
+  roadPoster: { src: '/media/road/poster-d.webp', srcset: '/media/road/poster-d.webp 1280w, /media/road/poster-hd.webp 1920w', alt: "A white car on a hill road through tea and forest in Sri Lanka's hill country" },
   wmDambulla: { alt: 'Buddha statues inside the Dambulla cave temple', credit: 'Balou46, Wikimedia Commons, CC BY-SA 3.0' },
   wmMinneriyaTank: { alt: 'An elephant walking back to the herd at Minneriya', credit: 'Eli Solidum, Wikimedia Commons, CC BY-SA 4.0' },
   wmBakers: { alt: "Baker's Falls in Horton Plains National Park", credit: 'A.Savin, Wikimedia Commons, FAL' },
