@@ -10,7 +10,7 @@ import { createFrameSequence, canLoadFrames } from '../lib/frames.js';
 // (the first frame of the same shot), which is also the LCP image.
 
 const SETS = {
-  desktop: { base: '/media/road/d/', count: 120, pin: '+=240%' },
+  desktop: { base: '/media/road/d/', count: 120, pin: '+=240%', hd: { base: '/media/road/hd/', step: 2 } },
   mobile: { base: '/media/road/m/', count: 56, pin: '+=170%' },
 };
 
@@ -47,7 +47,7 @@ export function init(hero) {
     measure();
     ScrollTrigger.addEventListener('refreshInit', measure);
 
-    const seq = createFrameSequence(canvas, { base: set.base, count: set.count });
+    const seq = createFrameSequence(canvas, { base: set.base, count: set.count, hd: set.hd });
     seq.focus(0.4, 0.5); // matches the poster's object-position
 
     gsap.set(captions, { autoAlpha: 0, y: 24 });
@@ -87,20 +87,19 @@ export function init(hero) {
       .to(title, { yPercent: 0, opacity: 1, duration: 0.12, ease: 'power2.out' }, 0.86)
       .to(foot, { y: 0, opacity: 1, duration: 0.1, ease: 'power2.out' }, 0.9);
 
-    // Cursor: the footage tilts a degree toward the pointer; the paper note lags behind it, as if
-    // it's stuck on the glass in front.
+    // Cursor: the footage drifts a few pixels toward the pointer (2D only: a 3D tilt resamples the
+    // canvas and softens it); the paper note lags behind, as if stuck on the glass in front.
     let onMove;
     if (conditions.desktop) {
-      gsap.set(frame, { transformPerspective: 1400, scale: 1.02 });
-      const rx = gsap.quickTo(frame, 'rotationX', { duration: 1.2, ease: 'power3.out' });
-      const ry = gsap.quickTo(frame, 'rotationY', { duration: 1.2, ease: 'power3.out' });
+      const fx = gsap.quickTo(frame, 'x', { duration: 1.4, ease: 'power3.out' });
+      const fy = gsap.quickTo(frame, 'y', { duration: 1.4, ease: 'power3.out' });
       const nx = gsap.quickTo(note, 'x', { duration: 1.8, ease: 'power3.out' });
       const ny = gsap.quickTo(note, 'y', { duration: 1.8, ease: 'power3.out' });
       onMove = (e) => {
         const dx = e.clientX / innerWidth - 0.5;
         const dy = e.clientY / innerHeight - 0.5;
-        ry(dx * 2.4);
-        rx(-dy * 1.6);
+        fx(dx * -10);
+        fy(dy * -6);
         nx(dx * -18);
         ny(dy * -12);
       };

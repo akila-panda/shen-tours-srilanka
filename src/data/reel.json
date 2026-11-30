@@ -1,0 +1,14 @@
+[
+  { "loop": "arch1", "caption": "The blue train over Nine Arch Bridge", "tour": "hill-country", "size": "wide" },
+  { "loop": "fogRidge", "caption": "Mist on the ridges above Nuwara Eliya", "tour": "hill-country", "size": "tall" },
+  { "loop": "sigForest", "caption": "Forest around Sigiriya", "tour": "cultural-triangle" },
+  { "loop": "minneriyaHerd", "caption": "Elephants at Minneriya", "tour": "wildlife-safari" },
+  { "photo": "yalaLeopard2", "caption": "A leopard crossing the road in Yala", "tour": "wildlife-safari", "size": "tall" },
+  { "loop": "wf5", "caption": "A cascade in the green hills", "tour": "hill-country" },
+  { "loop": "galle2", "caption": "The walls of Galle Fort", "tour": "south-coast", "size": "wide" },
+  { "loop": "boat", "caption": "Fishing boats at dawn", "tour": "south-coast" },
+  { "loop": "coconutHill", "caption": "Coconut Tree Hill, Mirissa", "tour": "south-coast" },
+  { "loop": "kandy3", "caption": "An elephant at the Temple of the Tooth, Kandy", "tour": "hill-country" },
+  { "loop": "wfTea", "caption": "A waterfall in tea country", "tour": "hill-country" },
+  { "loop": "bends18", "caption": "The hairpin road down from the hills", "tour": null, "size": "wide" }
+]

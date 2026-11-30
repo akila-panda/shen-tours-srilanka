@@ -29,6 +29,16 @@ LOOPS = {
     'bch2': ('assets-src/video/pexels-bch2.mp4', 0, 6),
     'sig8': ('assets-src/video/pexels-sig8.mp4', 2, 6),
     'mt1': ('assets-src/video/pexels-mt1.mp4', 0, 6),
+    'arch1': ('assets-src/video/pexels-arch1.mp4', 0, 6),
+    'fogRidge': ('assets-src/video/pixabay-fogRidge.mp4', 0, 6),
+    'wf5': ('assets-src/video/pexels-wf5.mp4', 0, 6),
+    'boat': ('assets-src/video/pexels-boat.mp4', 0, 6),
+    'bch3': ('assets-src/video/pexels-bch3.mp4', 0, 6),
+    'coconutHill': ('assets-src/video/pixabay-coconutHill.mp4', 0, 6),
+    'bends18': ('assets-src/video/pixabay-bends18.mp4', 0, 6),
+    'wfTea': ('assets-src/video/pixabay-wfTea.mp4', 0, 6),
+    'fogLake': ('assets-src/video/pixabay-fogLake.mp4', 0, 6),
+    'mt3': ('assets-src/video/pexels-mt3.mp4', 0, 6),
 }
 
 OUT.mkdir(parents=True, exist_ok=True)

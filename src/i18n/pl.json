@@ -676,5 +676,21 @@
  "data.Stilt fishermen at Koggala on the south coast": "Rybacy na palach w Koggali na południowym wybrzeżu",
  "data.Tea fields in fog near Haputale": "Pola herbaty we mgle koło Haputale",
  "data.A sloth bear in Yala National Park": "Wargacz w Parku Narodowym Yala",
- "data.A leopard crossing the road in Yala": "Lampart przechodzący przez drogę w Yala"
+ "data.A leopard crossing the road in Yala": "Lampart przechodzący przez drogę w Yala",
+ "reel.hand": "co zobaczysz po drodze",
+ "reel.title": "Za oknem samochodu",
+ "reel.lead": "Każde z tych miejsc to przystanek na trasie Shen Tours. Kliknij etykietę, aby zobaczyć wycieczkę.",
+ "reel.tour": "Wycieczka: {title}",
+ "reel.transfer": "Zarezerwuj przejazd",
+ "data.The blue train over Nine Arch Bridge": "Niebieski pociąg na Moście Dziewięciu Łuków",
+ "data.Mist on the ridges above Nuwara Eliya": "Mgła na grzbietach nad Nuwara Eliya",
+ "data.Forest around Sigiriya": "Las wokół Sigiriyi",
+ "data.Elephants at Minneriya": "Słonie w Minneriyi",
+ "data.A cascade in the green hills": "Kaskada wśród zielonych wzgórz",
+ "data.The walls of Galle Fort": "Mury fortu Galle",
+ "data.Fishing boats at dawn": "Łodzie rybackie o świcie",
+ "data.Coconut Tree Hill, Mirissa": "Wzgórze Palm Kokosowych, Mirissa",
+ "data.An elephant at the Temple of the Tooth, Kandy": "Słoń przy Świątyni Zęba w Kandy",
+ "data.A waterfall in tea country": "Wodospad w regionie herbacianym",
+ "data.The hairpin road down from the hills": "Serpentyny zjeżdżające z gór"
 }

@@ -14,8 +14,9 @@
 const PASSES = [16, 8, 4, 2, 1];
 const PARALLEL = 6;
 
-export function createFrameSequence(canvas, { base, count, ext = 'webp', onFirstFrame, lazy = null } = {}) {
+export function createFrameSequence(canvas, { base, count, ext = 'webp', onFirstFrame, lazy = null, hd = null } = {}) {
   const ctx = canvas.getContext('2d', { alpha: false });
+  ctx.imageSmoothingQuality = 'high';
   const frames = new Array(count);
   const url = (i) => `${base}${String(i + 1).padStart(4, '0')}.${ext}`;
 
@@ -76,6 +77,36 @@ export function createFrameSequence(canvas, { base, count, ext = 'webp', onFirst
     begin();
   }
 
+  // Sharp settle frames (`hd: { base, step }`): the scrub set is small and soft so it streams fast;
+  // when the scroll rests for a moment on a large screen, the full-width frame for that spot is
+  // fetched and drawn over it. Only frames you actually stop on are downloaded.
+  const sharp = new Map();
+  let settle = 0;
+  let sharpOn = -1;
+  const wantHd = () => hd && canvas.width > 1300 && canLoadFrames();
+  const hdIndex = (i) => Math.floor(i / hd.step);
+  const loadHd = (k) => {
+    if (sharp.has(k)) return sharp.get(k);
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = `${hd.base}${String(k + 1).padStart(4, '0')}.${ext}`;
+    const p = img.decode().then(() => img, () => null);
+    sharp.set(k, p);
+    if (sharp.size > 16) sharp.delete(sharp.keys().next().value);
+    return p;
+  };
+  const queueSettle = () => {
+    clearTimeout(settle);
+    if (!wantHd()) return;
+    settle = setTimeout(async () => {
+      const k = hdIndex(wanted);
+      const img = await loadHd(k);
+      if (!img || dead || hdIndex(wanted) !== k) return;
+      sharpOn = k;
+      paint(img);
+    }, 160);
+  };
+
   const nearest = (i) => {
     if (frames[i]) return i;
     for (let d = 1; d < count; d++) {
@@ -88,18 +119,24 @@ export function createFrameSequence(canvas, { base, count, ext = 'webp', onFirst
   // Cover-fit, like object-fit: cover, with an optional focus point (0–1).
   let focusX = 0.5;
   let focusY = 0.5;
-  const draw = () => {
-    raf = 0;
-    const i = nearest(wanted);
-    if (i < 0) return;
-    const img = frames[i];
+  const paint = (img) => {
     const cw = canvas.width;
     const ch = canvas.height;
     const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
     const w = img.naturalWidth * scale;
     const h = img.naturalHeight * scale;
     ctx.drawImage(img, (cw - w) * focusX, (ch - h) * focusY, w, h);
+  };
+  const draw = () => {
+    raf = 0;
+    const i = nearest(wanted);
+    if (i < 0) return;
+    // Keep a sharp frame on screen while the wanted spot hasn't moved off it.
+    if (sharpOn >= 0 && hd && hdIndex(wanted) === sharpOn && i === drawn) return;
+    sharpOn = -1;
+    paint(frames[i]);
     drawn = i;
+    queueSettle();
   };
   const schedule = () => {
     if (!raf && !dead) raf = requestAnimationFrame(draw);
@@ -111,7 +148,9 @@ export function createFrameSequence(canvas, { base, count, ext = 'webp', onFirst
     const { width, height } = canvas.getBoundingClientRect();
     canvas.width = Math.max(1, Math.round(width * dpr));
     canvas.height = Math.max(1, Math.round(height * dpr));
+    ctx.imageSmoothingQuality = 'high';
     drawn = -1;
+    sharpOn = -1;
     schedule();
   };
   const ro = new ResizeObserver(resize);
@@ -128,10 +167,12 @@ export function createFrameSequence(canvas, { base, count, ext = 'webp', onFirst
       focusX = x;
       focusY = y;
       drawn = -1;
+      sharpOn = -1;
       schedule();
     },
     destroy() {
       dead = true;
+      clearTimeout(settle);
       io?.disconnect();
       queue.length = 0;
       cancelAnimationFrame(raf);

@@ -41,7 +41,8 @@
         <div class="tours-frame">
           {{#each destinations}}
           <figure class="print tours-photo{{#if @first}} is-active{{/if}}" style="--r: {{#if (odd @index)}}2deg{{else}}-2deg{{/if}}" data-dest-photo>
-            {{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="40vw" alt="" loading="lazy" width="1280" height="853" />{{/with}}
+            {{#with (photo @root.photos photo.key)}}<img class="dest-slide is-on" src="{{src}}" srcset="{{srcset}}" sizes="40vw" alt="" loading="lazy" width="1280" height="853" />{{/with}}
+            {{#each gallery}}{{#with (photo @root.photos this)}}<img class="dest-slide" src="{{src}}" srcset="{{srcset}}" sizes="40vw" alt="" loading="lazy" width="1280" height="853" />{{/with}}{{/each}}
             {{#if loop}}<video class="loop" muted loop playsinline preload="none" poster="/media/loops/{{loop}}.webp" data-loop="panel" aria-hidden="true"><source src="/media/loops/{{loop}}.mp4" type="video/mp4" /></video>{{/if}}
             <figcaption>{{tr name}}{{#if tagline}} · {{tr tagline}}{{/if}}</figcaption>
             {{#if bestText}}<span class="stamp">{{t 'dest.stamp' months=bestText}}</span>{{/if}}

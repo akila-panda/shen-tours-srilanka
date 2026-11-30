@@ -29,7 +29,13 @@
     ],
     "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
     "area": "culture",
-    "loop": "sig8"
+    "loop": "sig8",
+    "gallery": [
+      "wmPidurangala",
+      "wmWaterGarden",
+      "wmLionsPaw",
+      "sigiriya"
+    ]
   },
   {
     "slug": "polonnaruwa",
@@ -43,7 +49,11 @@
     },
     "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
     "area": "culture",
-    "loop": null
+    "loop": null,
+    "gallery": [
+      "polonnaruwa",
+      "galVihara"
+    ]
   },
   {
     "slug": "minneriya",
@@ -57,7 +67,11 @@
     },
     "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
     "area": "wildlife",
-    "loop": "minneriyaHerd"
+    "loop": "minneriyaHerd",
+    "gallery": [
+      "minneriya",
+      "wmMinneriyaTank"
+    ]
   },
   {
     "slug": "kandy",
@@ -85,7 +99,11 @@
     ],
     "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
     "area": "hills",
-    "loop": "kandy3"
+    "loop": "kandy3",
+    "gallery": [
+      "tooth",
+      "wmTooth"
+    ]
   },
   {
     "slug": "ella",
@@ -112,7 +130,13 @@
     },
     "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
     "area": "hills",
-    "loop": "nineArchPx"
+    "loop": "nineArchPx",
+    "gallery": [
+      "nineArchField",
+      "blueTrain",
+      "wmLittleAdams",
+      "wmRavana"
+    ]
   },
   {
     "slug": "udawalawe",
@@ -126,7 +150,13 @@
     },
     "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
     "area": "wildlife",
-    "loop": null
+    "loop": null,
+    "gallery": [
+      "udaHerd",
+      "udaGrazing",
+      "wmUdaCalf",
+      "udaGrass"
+    ]
   },
   {
     "slug": "yala",
@@ -140,7 +170,12 @@
     },
     "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
     "area": "wildlife",
-    "loop": null
+    "loop": null,
+    "gallery": [
+      "yala",
+      "yalaLeopard2",
+      "wmSlothBear"
+    ]
   },
   {
     "slug": "galle",
@@ -169,7 +204,12 @@
     ],
     "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
     "area": "coast",
-    "loop": "galle2"
+    "loop": "galle2",
+    "gallery": [
+      "galleFort",
+      "galleSteps",
+      "tuktuk"
+    ]
   },
   {
     "slug": "mirissa",
@@ -198,6 +238,10 @@
     },
     "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
     "area": "coast",
-    "loop": "bch2"
+    "loop": "bch2",
+    "gallery": [
+      "stilt",
+      "wmStilt"
+    ]
   }
 ]

@@ -1,0 +1,28 @@
+<!-- Out of the car window: a bento reel of the clips and photos, each one linked to its tour.
+     Clips play while on screen (lib/loops.js, data-loop="view"); posters show otherwise. -->
+<section id="reel" class="reel on-dark" data-section="reel" aria-labelledby="reel-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="reel-title"><span class="hand">{{t 'reel.hand'}}</span>{{t 'reel.title'}}</h2>
+      <p>{{t 'reel.lead'}}</p>
+    </div>
+    <ul class="reel-grid">
+      {{#each reel}}
+      <li class="reel-tile{{#if size}} is-{{size}}{{/if}}">
+        <figure>
+          {{#if loop}}
+          <img src="/media/loops/{{loop}}.webp" alt="" loading="lazy" width="640" height="360" />
+          <video class="loop" muted loop playsinline preload="none" poster="/media/loops/{{loop}}.webp" data-loop="view" aria-hidden="true"><source src="/media/loops/{{loop}}.mp4" type="video/mp4" /></video>
+          {{else}}
+          {{#with (photo @root.photos photo)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 900px) 25vw, 50vw" alt="" loading="lazy" width="1280" height="853" />{{/with}}
+          {{/if}}
+          <figcaption>
+            <span class="hand">{{tr caption}}</span>
+            {{#if tourTitle}}<a class="pill" href="#tours" data-qv-open="{{tour}}" aria-haspopup="dialog">{{t 'reel.tour' title=(tr tourTitle)}}</a>{{else}}<a class="pill" href="#book" data-need-open="airport">{{t 'reel.transfer'}}</a>{{/if}}
+          </figcaption>
+        </figure>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+</section>

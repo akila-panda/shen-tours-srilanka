@@ -14,6 +14,9 @@
 <meta property="og:site_name" content="{{business.name}}" />
 <meta property="og:title" content="{{page.title}}" />
 <meta property="og:description" content="{{page.description}}" />
+<meta property="og:image" content="{{#if business.domain}}https://{{business.domain}}{{/if}}{{#if page.ogImage}}{{page.ogImage}}{{else}}/og/home.jpg{{/if}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#B4532A" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

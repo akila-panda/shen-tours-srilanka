@@ -15,6 +15,7 @@ import { createFrameSequence, canLoadFrames } from '../lib/frames.js';
 const SETS = {
   desktop: {
     base: '/media/sig/d/',
+    hd: { base: '/media/sig/hd/', step: 2 },
     pin: '+=560%',
     chapters: [
       { film: 30, len: 1 },
@@ -59,7 +60,7 @@ export function init(section) {
     stage.classList.add('is-climb');
 
     const total = set.chapters.reduce((n, c) => n + c.film, 0);
-    const seq = canLoadFrames() ? createFrameSequence(canvas, { base: set.base, count: total, lazy: stage }) : null;
+    const seq = canLoadFrames() ? createFrameSequence(canvas, { base: set.base, count: total, lazy: stage, hd: set.hd }) : null;
     const film = { p: 0 };
 
     gsap.set(chapters, { autoAlpha: 0 });
@@ -134,7 +135,7 @@ export function init(section) {
       looks.forEach(([from, to]) => {
         tl.to(amp, { v: 1, duration: 0.1 }, from + WIPE).to(amp, { v: 0, duration: 0.1 }, to - WIPE - 0.1);
       });
-      gsap.set(pan, { scale: 1.12 });
+      gsap.set(pan, { scale: 1.06 });
       const px = gsap.quickTo(pan, 'x', { duration: 1.1, ease: 'power3.out' });
       const py = gsap.quickTo(pan, 'y', { duration: 1.1, ease: 'power3.out' });
       onMove = (e) => {

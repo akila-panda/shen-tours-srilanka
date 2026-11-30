@@ -577,7 +577,7 @@
     min-height: 0;
   }
   .is-scrub .hero-frame {
-    inset: -3%; /* bleed, so the cursor tilt never shows an edge */
+    inset: -12px; /* bleed, so the cursor drift never shows an edge */
   }
   .is-scrub .hero-slab {
     position: absolute;

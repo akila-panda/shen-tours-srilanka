@@ -435,6 +435,11 @@ function context(pagePath) {
     // Before you land: month names + good regions for the client-side "this month" line.
     seasonsLite: seasonsContext(lang, D, waLink).map((m) => ({ long: m.long, regions: m.regions })),
     travelBasics: readJson('travel-basics').map((b) => ({ ...b, icon: BASIC_ICONS[b.slug] ?? '' })),
+    // Homepage reel: clips and photos from the road, each linked to the tour that goes there.
+    reel: readJson('reel').map((r) => {
+      const tour = tours.find((t) => t.slug === r.tour);
+      return { ...r, tourTitle: tour?.title ?? null };
+    }),
     // Header Tours panel: three featured routes.
     navTours: tours.filter((t) => t.featured).slice(0, 3),
     destinations: readJson('destinations').map((d, i) => {

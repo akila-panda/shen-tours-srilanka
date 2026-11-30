@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # A small grade so the grey overcast footage sits with the laterite and ink palette.
 GRADE = 'eq=contrast=1.06:saturation=1.1:gamma=0.98'
+HD = f'{GRADE},scale=1920:-2:flags=lanczos,unsharp=5:5:0.5'
 
 # start/end in seconds; count = frames in the set; vf = ffmpeg crop/scale for that set.
 SEQUENCES = {
@@ -34,6 +35,9 @@ SEQUENCES = {
             'd': {'count': 120, 'vf': f'{GRADE},scale=1280:-2:flags=lanczos,gblur=sigma=0.8', 'q': 44},
             # Portrait 9:16 crop, a little left of centre so the car is in the opening frame.
             'm': {'count': 56, 'vf': f'{GRADE},crop=ih*9/16:ih:iw*0.25:0,scale=540:-2:flags=lanczos,gblur=sigma=0.5', 'q': 44},
+            # Sharp "settle" frames (frames.js `hd`): every 2nd frame of the d set at full 1920 width,
+            # loaded one at a time only when the scroll stops on a large screen.
+            'hd': {'count': 60, 'vf': HD, 'q': 62},
         },
     },
     # Sigiriya climb (R4, doc 09 moment 2): one sequence, one block of frames per chapter that has
@@ -64,6 +68,13 @@ SEQUENCES = {
                 {'src': 'assets-src/video/pexels-sig5.mp4', 'start': 0.0, 'end': 12.0, 'count': 30},
                 {'src': 'assets-src/video/pexels-sig2.mp4', 'start': 0.0, 'end': 11.0, 'count': 30},
                 {'src': 'assets-src/video/pexels-sig9.mp4', 'start': 0.0, 'end': 20.0, 'count': 30},
+            ]},
+            'hd': {'q': 62, 'vf': HD, 'parts': [
+                {'src': 'assets-src/video/pexels-sig7.mp4', 'start': 0.0, 'end': 9.0, 'count': 15},
+                {'src': 'assets-src/video/pexels-sig8.mp4', 'start': 0.0, 'end': 16.0, 'count': 15},
+                {'src': 'assets-src/video/pexels-sig5.mp4', 'start': 0.0, 'end': 12.0, 'count': 15},
+                {'src': 'assets-src/video/pexels-sig2.mp4', 'start': 0.0, 'end': 11.0, 'count': 15},
+                {'src': 'assets-src/video/pexels-sig9.mp4', 'start': 0.0, 'end': 20.0, 'count': 15},
             ]},
             'm': {'q': 44, 'vf': f'{GRADE},scale=540:-2:flags=lanczos,gblur=sigma=0.5', 'parts': [
                 {'src': 'assets-src/video/pexels-sig6.mp4', 'start': 0.0, 'end': 2.85, 'count': 24},
@@ -112,7 +123,7 @@ def make(name, set_key):
             offset += extract(part, cfg['vf'], tmp, offset)
         frames = sorted(Path(tmp).glob('*.jpg'))
         for f in frames:
-            run(['cwebp', '-quiet', '-q', str(cfg['q']), '-m', '6', str(f), '-o', str(out / f'{f.stem}.webp')])
+            run(['cwebp', '-quiet', '-q', str(cfg['q']), '-m', '6', '-sharp_yuv', str(f), '-o', str(out / f'{f.stem}.webp')])
         run(['cwebp', '-quiet', '-q', '78', '-m', '6', str(frames[0]),
              '-o', str(out.parent / f'poster-{set_key}.webp')])
     total = sum(p.stat().st_size for p in out.glob('*.webp'))

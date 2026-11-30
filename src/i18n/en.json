@@ -386,5 +386,10 @@
  "before.none": "An in-between monsoon month: rain moves around, so ask Shen which route works best.",
  "before.official": "Official site",
  "faq.all": "Show all {n} questions",
- "cta.title": "Ready when you are"
+ "cta.title": "Ready when you are",
+ "reel.hand": "what you'll see on the way",
+ "reel.title": "Out of the car window",
+ "reel.lead": "Every one of these is a stop on a Shen Tours route. Tap a label to see that tour.",
+ "reel.tour": "{title} tour",
+ "reel.transfer": "Book a ride"
 }
