@@ -29,6 +29,7 @@
   --color-margin: rgb(180 83 42 / 0.45);
   --color-transparent: transparent;
   --color-current: currentColor;
+  --color-tea: #4b7a4f; /* hill-country pins on the destinations map */
   --color-wash: #f3f6f2; /* very light tea wash behind card grids (H3) */
 
   --font-display: 'Big Shoulders Display', Impact, sans-serif;

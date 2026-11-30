@@ -58,3 +58,10 @@ Wildlife tour, route map → tour route lines.
 Prices for 1 and 2 people, start times, hotels included or not, transfer prices and drive times,
 SLTDA number, legal name, deposit and cancellation terms, team and vehicle photos, legal text,
 more written reviews and the guest videos. Until then: "Ask" or hidden, never invented.
+
+## Status (2026-11-30)
+
+Built: P0–P8 (all pages above, en + pl, 404, sitemap.xml), plus the preloader (first visit per
+session) and the iris page transition (`src/js/lib/curtain.js`). Homepage hero sharpness fixed
+with HD settle frames. Remaining (P9): native Polish proofread, automated a11y run (needs
+Playwright), Lighthouse on a real connection, real phone test, removing parked CSS, owner data.

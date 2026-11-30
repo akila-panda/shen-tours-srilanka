@@ -1,0 +1,19 @@
+<!-- Reviews (doc 12, P7): only real, attributable reviews (reviews.json) and where to read more. -->
+<div data-section="reviews">
+  {{#> opening photoKey="wmLittleAdams" kicker=(t 'rv.kicker') title=(t 'guide2.reviewsH') lead=(t 'rv.lead') crumbs=crumbs}}{{/opening}}
+  <section class="rv" aria-label="{{t 'guide2.reviewsH'}}">
+    <div class="wrap rv-grid">
+      {{#each reviews}}
+      <figure class="review rv-card"><blockquote><p>“{{short}}”</p></blockquote><figcaption><b>{{author}}</b>{{#if sourceUrl}} · <a href="{{sourceUrl}}" rel="noopener">Tripadvisor</a>{{/if}}</figcaption></figure>
+      {{/each}}
+      <div class="rv-cta">
+        <h2 class="tp-h">{{t 'rv.more'}}</h2>
+        <p>{{t 'rv.moreLead'}}</p>
+        <div class="dp-actions">
+          {{#if business.socials.tripadvisor}}<a class="btn-solid" href="{{business.socials.tripadvisor}}" rel="noopener">{{t 'journal.ta'}}</a>{{/if}}
+          <a class="btn-line" href="{{tripadvisorWrite}}" rel="noopener">{{t 'rv.write'}}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

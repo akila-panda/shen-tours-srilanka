@@ -1,0 +1,70 @@
+<!-- Destination page (doc 12, P4). Months, stay and sights come from the current site's guides. -->
+{{#with destPage}}
+<div data-section="destpage">
+  {{#> opening loop=openLoop photoKey=photo.key kicker=(tr region) title=(tr name) lead=(tr tagline) crumbs=@root.crumbs}}
+  <ul class="facts">
+    {{#if days}}<li><span>{{t 'dp.stay'}}</span><b>{{tr days}}</b></li>{{/if}}
+    {{#if bestText}}<li><span>{{t 'tp.best'}}</span><b>{{bestText}}</b></li>{{/if}}
+    {{#if drive}}<li><span>{{t 'dp.fromAirport'}}</span><b>{{drive}}</b></li>{{/if}}
+    {{#if tours.length}}<li class="facts-price"><span>{{t 'dp.tours'}}</span><b>{{tours.length}}</b></li>{{/if}}
+  </ul>
+  {{/opening}}
+
+  <div class="wrap dp-grid">
+    <div class="dp-main">
+      <section class="tp-sec" aria-labelledby="dp-about">
+        <h2 id="dp-about" class="tp-h">{{t 'dp.about' name=(tr name)}}</h2>
+        {{#if text}}<p class="tp-lead">{{tr text}}</p>{{/if}}
+        {{#if sights.length}}<h3 class="tp-h3">{{t 'dest.sights'}}</h3><ul class="ticks tp-hl">{{#each sights}}<li>{{tr this}}</li>{{/each}}</ul>{{/if}}
+      </section>
+      {{#if hasMonths}}
+      <section class="tp-sec" aria-labelledby="dp-when">
+        <h2 id="dp-when" class="tp-h">{{t 'dp.when'}}</h2>
+        <ol class="mstrip" aria-label="{{t 'dp.when'}}">{{#each months}}<li class="{{#if good}}is-good{{/if}}"><span>{{short}}</span><i aria-hidden="true"></i><small class="sr-only">{{#if good}}{{t 'dp.good'}}{{else}}{{t 'dp.lessGood'}}{{/if}}</small></li>{{/each}}</ol>
+        <p class="tp-note">{{t 'dp.whenNote'}}</p>
+      </section>
+      {{/if}}
+      {{#if gallery.length}}
+      <section class="tp-sec" aria-labelledby="dp-ph"><h2 id="dp-ph" class="tp-h">{{t 'tp.photos'}}</h2>{{> sheet gallery}}</section>
+      {{/if}}
+    </div>
+    <aside class="dp-aside">
+      <div class="dp-mapcard">
+        <svg viewBox="{{map.vb}}" role="img" aria-label="{{t 'dp.mapLabel' name=(tr name)}}">
+          <path class="routemap-land" d="{{map.coast}}" />
+          <path class="routemap-line" d="{{map.line}}" />
+          {{#each map.stops}}<g class="routemap-stop{{#if (eq n 2)}} is-on{{/if}}" transform="translate({{x}} {{y}})"><circle r="6" /><text x="10" y="4">{{name}}</text></g>{{/each}}
+        </svg>
+        <p class="dp-mapnote">{{#if drive}}{{t 'dp.driveNote' time=drive}}{{else}}{{t 'dp.driveAsk'}}{{/if}}</p>
+        <div class="dp-actions">
+          <a class="btn-solid is-laterite" href="{{@root.links.transfers}}">{{t 'hero.bookTransfer'}}</a>
+          {{#if askUrl}}<a class="btn-line" href="{{askUrl}}">{{t 'dest.ask'}}</a>{{/if}}
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  {{#if tours.length}}
+  <section class="tp-related" aria-labelledby="dp-tours">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="dp-tours"><span class="hand">{{t 'dp.toursHand'}}</span>{{t 'dp.toursTitle' name=(tr name)}}</h2></div>
+      <ul class="tours2-grid">{{#each tours}}{{> tour-card}}{{/each}}</ul>
+    </div>
+  </section>
+  {{/if}}
+
+  {{#if nearby.length}}
+  <section class="dp-near" aria-labelledby="dp-near">
+    <div class="wrap">
+      <h2 id="dp-near" class="tp-h">{{t 'dp.nearby'}}</h2>
+      <ul class="dh-list dp-near-list">
+        {{#each nearby}}
+        <li class="dh-item"><a href="{{url}}" class="dh-card"><span class="dh-media">{{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="30vw" alt="" loading="lazy" width="1280" height="853" />{{/with}}</span><span class="dh-text"><span class="dh-region">{{tr region}}</span><b>{{tr name}}</b>{{#if tagline}}<span class="dh-tag">{{tr tagline}}</span>{{/if}}</span></a></li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+  {{/if}}
+  {{> viewer}}
+</div>
+{{/with}}

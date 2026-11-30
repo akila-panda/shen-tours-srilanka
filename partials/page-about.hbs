@@ -1,0 +1,35 @@
+<!-- About (doc 12, P7): who drives you, the numbers, the cars. Facts from business.json / guides.json. -->
+<div data-section="about">
+  {{#> opening loop="galle2" photoKey="tuktuk" kicker=(t 'ab.kicker' year=business.foundedYear) title=(t 'ab.title') lead=(t 'guide2.lead' name=founder.name years=founder.years year=business.foundedYear) crumbs=crumbs}}{{/opening}}
+  <section class="ab-numbers" aria-label="{{t 'ab.numbers'}}">
+    <div class="wrap ab-num-grid">
+      {{#each stats}}<div class="ab-num"><b data-count="{{value}}" data-suffix="{{suffix}}"{{#if noCount}} data-nocount{{/if}}>{{value}}{{suffix}}</b><span>{{label}}</span></div>{{/each}}
+    </div>
+  </section>
+  <section class="ab-team" aria-labelledby="ab-team">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="ab-team"><span class="hand">{{t 'guide2.hand'}}</span>{{t 'guide2.team'}}</h2><p>{{t 'ab.teamLead'}}</p></div>
+      <ul class="ab-team-grid">
+        {{#each guides}}<li class="ab-person"><span class="ab-stamp" aria-hidden="true">{{initials name}}</span><h3>{{name}}</h3><p>{{tr role}}</p><p class="ab-years">{{tn 'guide2.years' years}}</p></li>{{/each}}
+      </ul>
+      <p class="tp-note">{{t 'ab.photos'}}</p>
+    </div>
+  </section>
+  <section class="ab-why" aria-labelledby="ab-why">
+    <div class="wrap ab-why-grid">
+      <h2 id="ab-why" class="tp-h">{{t 'ab.whyTitle'}}</h2>
+      <div class="fcard"><h3>{{t 'reasons.r1h'}}</h3><p>{{t 'reasons.r1p'}}</p></div>
+      <div class="fcard"><h3>{{t 'reasons.r2h'}}</h3><p>{{tn 'reasons.r2p' business.stats.guides y=guideYearsMin}}</p></div>
+      <div class="fcard"><h3>{{t 'reasons.r3h'}}</h3><p>{{t 'reasons.r3p' price=(money business.fromPricePerPersonPerDay business.currency)}}</p></div>
+    </div>
+  </section>
+  <section class="ab-links" aria-label="{{t 'footer.follow'}}">
+    <div class="wrap ab-links-in">
+      <a class="btn-line" href="{{links.transfers}}#fl-title">{{t 'xf.fleetTitle'}}</a>
+      <a class="btn-line" href="{{links.reviews}}">{{t 'guide2.reviewsH'}}</a>
+      {{#if business.socials.instagram}}<a class="btn-line" href="{{business.socials.instagram}}" rel="noopener">Instagram</a>{{/if}}
+      {{#if business.socials.tiktok}}<a class="btn-line" href="{{business.socials.tiktok}}" rel="noopener">TikTok</a>{{/if}}
+      {{#if business.socials.facebook}}<a class="btn-line" href="{{business.socials.facebook}}" rel="noopener">Facebook</a>{{/if}}
+    </div>
+  </section>
+</div>

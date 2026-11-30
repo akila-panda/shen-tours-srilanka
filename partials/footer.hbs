@@ -5,8 +5,8 @@
       <h2 class="footer-cta-title">{{t 'cta.title'}}</h2>
       <div class="footer-cta-actions">
         {{#if quoteUrl}}<a class="btn-ticket" href="{{quoteUrl}}" data-trip-open>{{t 'header.plan'}}</a>{{/if}}
-        <a class="btn-line" href="#book" data-need-open="airport">{{t 'hero.bookTransfer'}}</a>
-        <a class="btn-line" href="#tours">{{t 'nav.allTours'}}</a>
+        <a class="btn-line" href="{{links.transfers}}" data-need-open="airport">{{t 'hero.bookTransfer'}}</a>
+        <a class="btn-line" href="{{links.tours}}">{{t 'nav.allTours'}}</a>
       </div>
     </div>
     {{#if business.whatsapp}}
@@ -15,7 +15,20 @@
     {{/if}}
   </div>
 
-  <div class="wrap grid gap-10 border-t border-line-light py-14 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="wrap grid gap-10 border-t border-line-light py-14 sm:grid-cols-2 lg:grid-cols-5">
+    <div>
+      <p class="label">{{t 'footer.site'}}</p>
+      <ul class="mt-4 space-y-1 footer-soft">
+        <li><a href="{{links.tours}}" class="underline-offset-4 hover:underline">{{t 'nav.tours'}}</a></li>
+        <li><a href="{{links.transfers}}" class="underline-offset-4 hover:underline">{{t 'nav.transfers'}}</a></li>
+        <li><a href="{{links.destinations}}" class="underline-offset-4 hover:underline">{{t 'nav.destinations'}}</a></li>
+        <li><a href="{{links.plan}}" class="underline-offset-4 hover:underline">{{t 'nav.plan'}}</a></li>
+        <li><a href="{{links.info}}" class="underline-offset-4 hover:underline">{{t 'nav.info'}}</a></li>
+        <li><a href="{{links.about}}" class="underline-offset-4 hover:underline">{{t 'nav.about'}}</a></li>
+        <li><a href="{{links.reviews}}" class="underline-offset-4 hover:underline">{{t 'crumbs.reviews'}}</a></li>
+        <li><a href="{{links.terms}}" class="underline-offset-4 hover:underline">{{t 'crumbs.terms'}}</a></li>
+      </ul>
+    </div>
     <div>
       <p class="label">{{t 'footer.visit'}}</p>
       <address class="mt-4 not-italic footer-soft">

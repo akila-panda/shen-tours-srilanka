@@ -1,5 +1,5 @@
 <!-- Tour card (homepage grid, tours list, "pairs well with"). Context: one tour from `tours`. -->
-<li class="tcard" data-tour-item data-filters="{{filterKeys}}" data-slug="{{slug}}">
+<li class="tcard" data-tour-item data-filters="{{filterKeys}}" data-slug="{{slug}}" data-months="{{monthList}}" data-price="{{pricing.from}}" data-days="{{durationDays}}">
   <article class="tcard-in">
     <a class="tcard-media" href="{{#if (eq url '#tours')}}{{itineraryUrl}}{{else}}{{url}}{{/if}}"{{#if (eq url '#tours')}} data-qv-open="{{slug}}"{{/if}} tabindex="-1" aria-hidden="true">
       {{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" alt="{{alt}}" loading="lazy" width="1280" height="853" />{{/with}}

@@ -1,0 +1,49 @@
+<!-- Plan my trip (doc 12, P5): pick places on the map, set days, see a starting estimate, send on WhatsApp. -->
+{{#with planPlaces}}
+<div class="plan" data-section="plan" data-whatsapp="{{digits @root.business.whatsapp}}" data-perday="{{@root.business.fromPricePerPersonPerDay}}" data-currency="{{@root.business.currency}}" data-ax="{{airport.[0]}}" data-ay="{{airport.[1]}}">
+  {{#> opening loop="arch1" photoKey="wmNineArch" kicker=(t 'pp.kicker') title=(t 'pp.title') lead=(t 'pp.lead') crumbs=@root.crumbs}}{{/opening}}
+  <section class="wrap plan-grid" aria-label="{{t 'pp.title'}}">
+    <div class="plan-mapcard">
+      <svg class="plan-map" viewBox="0 0 {{map.w}} {{map.h}}" role="img" aria-label="{{t 'pp.mapLabel'}}">
+        <path class="routemap-land" d="{{map.coast}}" />
+        <path class="routemap-line" data-plan-line d="" />
+        <g class="routemap-stop is-on" transform="translate({{airport.[0]}} {{airport.[1]}})"><circle r="6" /><text x="10" y="4">CMB</text></g>
+        {{#each list}}<g class="plan-pin" data-plan-pin="{{slug}}" transform="translate({{x}} {{y}})"><circle r="7" /><text x="11" y="4">{{tr name}}</text><text class="plan-pin-n" x="0" y="4" text-anchor="middle" data-plan-n></text></g>{{/each}}
+      </svg>
+    </div>
+    <div class="plan-side">
+      <h2 class="tp-h">{{t 'pp.step1'}}</h2>
+      <ul class="plan-places">
+        {{#each list}}
+        <li class="plan-place" data-plan-place="{{slug}}" data-x="{{x}}" data-y="{{y}}" data-name="{{name}}">
+          <button type="button" class="plan-toggle" aria-pressed="false" data-plan-toggle>
+            <span class="plan-thumb">{{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="4rem" alt="" loading="lazy" width="640" height="427" />{{/with}}</span>
+            <span><b>{{tr name}}</b><small>{{#if days}}{{t 'dest.stay' days=(tr days)}}{{else}}{{tr region}}{{/if}}</small></span>
+            <span class="plan-check" aria-hidden="true"></span>
+          </button>
+          <div class="stepper plan-days" data-stepper data-min="1" data-max="7" hidden>
+            <span class="stepper-label">{{t 'pp.nights'}}</span>
+            <button type="button" data-step="-1" aria-label="{{t 'tp.less'}}">−</button>
+            <output data-step-value>2</output>
+            <button type="button" data-step="1" aria-label="{{t 'tp.more'}}">+</button>
+          </div>
+        </li>
+        {{/each}}
+      </ul>
+      <form class="fare plan-sum" data-plan-form>
+        <p class="fare-kicker">{{t 'pp.step2'}}</p>
+        <p class="plan-total"><b data-plan-days>0</b> <span data-plan-days-label data-one="{{t 'pp.day'}}" data-many="{{t 'pp.days'}}">{{t 'pp.days'}}</span></p>
+        <ol class="plan-order" data-plan-order></ol>
+        <label class="field"><span>{{t 'form.start'}}</span><input type="date" name="date" /></label>
+        <div class="fare-steppers">
+          <div class="stepper" data-stepper data-min="1" data-max="12" data-plan-adults><span class="stepper-label">{{t 'tp.adults'}}</span><button type="button" data-step="-1" aria-label="{{t 'tp.less'}}">−</button><output data-step-value>2</output><button type="button" data-step="1" aria-label="{{t 'tp.more'}}">+</button></div>
+          <div class="stepper" data-stepper data-min="0" data-max="10" data-plan-kids><span class="stepper-label">{{t 'tp.kids'}}</span><button type="button" data-step="-1" aria-label="{{t 'tp.less'}}">−</button><output data-step-value>0</output><button type="button" data-step="1" aria-label="{{t 'tp.more'}}">+</button></div>
+        </div>
+        <p class="fare-est" data-plan-est data-tpl="{{t 'pp.estimate'}}" data-short="{{t 'pp.estimateShort'}}" aria-live="polite">{{t 'pp.pick'}}</p>
+        <p class="fare-note">{{t 'pp.note'}}</p>
+        <button type="submit" class="btn-solid is-laterite">{{t 'form.send'}}</button>
+      </form>
+    </div>
+  </section>
+</div>
+{{/with}}

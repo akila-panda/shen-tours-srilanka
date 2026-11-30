@@ -179,6 +179,8 @@ const PHOTOS = {
   wmHaputaleFog: { alt: 'Tea fields in fog near Haputale', credit: 'Vyacheslav Argenberg, Wikimedia Commons, CC BY 4.0' },
   wmSlothBear: { alt: 'A sloth bear in Yala National Park', credit: 'Charles J. Sharp, Wikimedia Commons, CC BY-SA 4.0' },
   yalaLeopard2: { alt: 'A leopard crossing the road in Yala' },
+  bends18: { alt: 'The 18 Bends hairpin road from above' },
+  adamsPeakFog: { alt: "The Adam's Peak range in fog" },
   roadPoster: { src: '/media/road/poster-d.webp', srcset: '/media/road/poster-d.webp 1280w, /media/road/poster-hd.webp 1920w', alt: "A white car on a hill road through tea and forest in Sri Lanka's hill country" },
   wmDambulla: { alt: 'Buddha statues inside the Dambulla cave temple', credit: 'Balou46, Wikimedia Commons, CC BY-SA 3.0' },
   wmMinneriyaTank: { alt: 'An elephant walking back to the herd at Minneriya', credit: 'Eli Solidum, Wikimedia Commons, CC BY-SA 4.0' },
@@ -258,6 +260,21 @@ function monthRange(months, lang) {
   const b = name(months[months.length - 1]);
   return months.length === 1 ? a : lang === 'pl' ? `${a}–${b}` : `${a} to ${b}`;
 }
+function monthsFromText(text) {
+  const names = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  const m = String(text ?? '').toLowerCase().match(/(\w+) to (\w+)/);
+  if (!m) return [];
+  const a = names.indexOf(m[1]);
+  const b = names.indexOf(m[2]);
+  if (a < 0 || b < 0) return [];
+  const out = [];
+  for (let i = a; ; i = (i + 1) % 12) {
+    out.push(i + 1);
+    if (i === b) break;
+  }
+  return out;
+}
+
 // Line icons for the travel basics tiles (24×24 paths).
 const BASIC_ICONS = {
   visa: 'M5 3h11l3 3v15H5zM9 9h6M9 13h6M9 17h3',
@@ -339,6 +356,47 @@ function crumbsFor(page, lang, tk, D) {
     return [home, { name: tk('nav.destinations'), href: L.destinations }, { name: D(d?.name ?? '') }];
   }
   return [home];
+}
+
+// Destinations: every place on one map, and a page per place.
+const AREA_LABEL = { culture: 'dest.culture', hills: 'dest.hills', wildlife: 'dest.wildlife', coast: 'dest.coast' };
+function destList(D, lang) {
+  const places = readJson('places');
+  const P = lang === 'pl' ? '/pl' : '';
+  return readJson('destinations').map((d) => {
+    const pl = places[d.slug];
+    const [x, y] = pl ? proj(pl.lat, pl.lon) : [0, 0];
+    return { ...d, x, y, url: `${P}/destinations/${d.slug}/`, bestText: monthRange(d.bestMonths, lang), monthList: (d.bestMonths ?? []).join(' ') };
+  });
+}
+function destHubContext(tours, D, lang) {
+  const list = destList(D, lang).map((d) => ({ ...d, tourCount: tours.filter((t) => t.stops?.includes(d.slug)).length }));
+  return { list, map: { w: MAP.w, h: MAP.h, coast: COAST_PATH } };
+}
+function destPageContext(slug, tours, D, lang, waLink) {
+  const list = destList(D, lang);
+  const d = list.find((x) => x.slug === slug);
+  if (!d) return null;
+  const route = readJson('transfers').routes.find((r) => r.destination === slug);
+  const months = Array.from({ length: 12 }, (_, i) => ({
+    n: i + 1,
+    short: new Date(2026, i, 1).toLocaleString(lang === 'pl' ? 'pl-PL' : 'en-GB', { month: 'short' }).replace('.', ''),
+    good: (d.bestMonths ?? []).includes(i + 1),
+  }));
+  const photos = [d.photo?.key, ...(d.gallery ?? [])].filter((k, i, a) => k && PHOTOS[k] && a.indexOf(k) === i);
+  return {
+    ...d,
+    months,
+    hasMonths: (d.bestMonths ?? []).length > 0,
+    areaLabel: AREA_LABEL[d.area],
+    tours: tours.filter((t) => t.stops?.includes(slug)),
+    nearby: list.filter((x) => x.area === d.area && x.slug !== slug),
+    map: routeMap(['cmb', slug], D),
+    drive: route?.driveTime ? D(route.driveTime) : null,
+    gallery: [...(d.loop ? [{ loop: d.loop }] : []), ...photos.map((k) => ({ photo: k }))],
+    openLoop: ['sig8', 'minneriyaHerd', 'kandy3', 'nineArchPx', 'galle2', 'bch2'].includes(d.loop) ? d.loop : null,
+    askUrl: waLink(`Hi Shen, I'd like to visit ${d.name}. Could you suggest a plan?`),
+  };
 }
 
 // Tour detail: day media, route map, gallery and "pairs well with".
@@ -546,6 +604,7 @@ const PAGE_SHELL = (type) => `<!doctype html>
     <script type="module" src="/src/js/main.js"></script>
   </head>
   <body class="page-inner page-${type}">
+    {{> curtain}}
     {{> header}}
     {{> trip-slip}}
     <main id="main">
@@ -574,6 +633,13 @@ for (const pg of INNER) {
   const urls = ['/', '/pl/', ...INNER.map((p) => p.path)].map((u) => `  <url><loc>${base}${u}</loc></url>`).join('\n');
   mkdirSync(resolve(root, 'public'), { recursive: true });
   writeFileSync(resolve(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+}
+// 404 (English; hosts serve /404.html for unknown paths).
+{
+  const file = resolve(root, '404.html');
+  const html = PAGE_SHELL('notfound');
+  if (!existsSync(file) || readFileSync(file, 'utf8') !== html) writeFileSync(file, html);
+  pages['/404.html'] = { title: translate('en', 'seo.notfound.title'), description: translate('en', 'nf.lead'), path: '/404.html', index: false, type: 'notfound', dark: true };
 }
 return INNER;
 }
@@ -610,6 +676,8 @@ function context(pagePath) {
       stopNames: (t.stops ?? []).map((s) => destNames[s]).filter(Boolean),
       badge: (t.tags ?? []).length > 1 ? 'Island highlights' : TOUR_BADGE[t.tags?.[0]] ?? null,
       topHighlights: (t.highlights ?? []).slice(0, 3),
+      // "January to September" → [1..9] for the travel-month filter on /tours/.
+      monthList: monthsFromText(t.bestMonths).join(' '),
       hotelsText: t.hotelsIncluded === true ? tk('tours.hotelsIn') : t.hotelsIncluded === false ? tk('tours.hotelsOut') : null,
       itineraryUrl: waLink(`Hi Shen, could you send me the itinerary for the ${t.title} tour?`),
       url: hasPartial('tour') ? `${lang === 'pl' ? '/pl' : ''}/tours/${t.slug}/` : '#tours',
@@ -697,8 +765,27 @@ function context(pagePath) {
       const base = business.domain ? `https://${business.domain}` : '';
       return JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: c.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: `${base}${x.href ?? page.path}` })) }).replace(/</g, '\\u003c');
     })(),
+    // Destinations hub and place pages (doc 12, P4).
+    destHub: page.type === 'destinations' ? destHubContext(tours, D, lang) : null,
+    destPage: page.type === 'dest' ? destPageContext(page.slug, tours, D, lang, waLink) : null,
+    // Plan my trip, travel info (doc 12, P5–P6).
+    planPlaces: page.type === 'plan' ? { list: destList(D, lang), map: { w: MAP.w, h: MAP.h, coast: COAST_PATH }, airport: proj(7.18, 79.88) } : null,
+    seasonChart: page.type === 'info' ? (() => {
+      const data = readJson('seasons');
+      const locale = lang === 'pl' ? 'pl-PL' : 'en-GB';
+      return {
+        months: Array.from({ length: 12 }, (_, i) => new Date(2026, i, 1).toLocaleString(locale, { month: 'short' }).replace('.', '')),
+        rows: data.regions.map((r) => ({ name: D(r.name), cells: Array.from({ length: 12 }, (_, i) => r.months.includes(i + 1)) })),
+      };
+    })() : null,
+    tripadvisorWrite: 'https://www.tripadvisor.co.uk/UserReviewEdit-g293962-d33357940-Ceylon_Shen_Tours-Colombo_Western_Province.html',
+    mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${business.address.street}, ${business.address.locality} ${business.address.postalCode}, Sri Lanka`)}`,
     // Tour detail page (doc 12, P1).
     tourPage: page.type === 'tour' ? tourPageContext(tours.find((t) => t.slug === page.slug), tours, D, lang) : null,
+    monthOptions: Array.from({ length: 12 }, (_, i) => {
+      const n = new Date(2026, i, 1).toLocaleString(lang === 'pl' ? 'pl-PL' : 'en-GB', { month: 'long' });
+      return { n: i + 1, name: n.charAt(0).toUpperCase() + n.slice(1) };
+    }),
     // Header Tours panel: three featured routes.
     navTours: tours.filter((t) => t.featured).slice(0, 3),
     destinations: readJson('destinations').map((d, i) => {
@@ -844,6 +931,7 @@ export default defineConfig({
         roadBook: resolve(root, 'directions/road-book.html'),
         windowSeat: resolve(root, 'directions/window-seat.html'),
         paintedRoads: resolve(root, 'directions/painted-roads.html'),
+        notFound: resolve(root, '404.html'),
         ...Object.fromEntries(INNER.map((p) => [p.file.replace(/\/index\.html$/, '').replace(/[^a-z0-9]+/gi, '_'), resolve(root, p.file)])),
       },
     },

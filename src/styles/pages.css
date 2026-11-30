@@ -254,7 +254,7 @@
   .routemap svg {
     width: 100%;
     max-height: 34rem;
-    overflow: visible;
+    overflow: hidden;
   }
   .routemap-land {
     fill: var(--color-paper);
@@ -919,5 +919,786 @@
     background: var(--color-wash);
     font-size: 0.8rem;
     font-weight: 600;
+  }
+}
+
+/* ---------- All tours ---------- */
+@layer components {
+  .tl {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+  .tl-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1rem;
+  }
+  .tl-selects {
+    display: flex;
+    gap: 0.75rem;
+    width: 100%;
+  }
+  @media (min-width: 768px) {
+    .tl-selects {
+      width: auto;
+    }
+  }
+  .tl-selects .field {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+  .tl .tours2-count {
+    margin-bottom: 1.25rem;
+  }
+  .tl-day {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .tl-day .tcard-sum,
+  .tl-day .tcard-price small,
+  .tl-day .tcard-price span {
+    color: rgb(255 255 255 / 0.75);
+  }
+  .tl-day .day-kicker {
+    color: var(--color-ticket-yellow);
+  }
+  .tl-day .tcard-foot {
+    border-color: var(--color-line-light);
+  }
+  .tl-day .btn-solid {
+    background: var(--color-ticket-yellow);
+    color: var(--color-ink);
+  }
+  .tl-day-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  .tl-day-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tl-empty {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+  }
+  @media (max-width: 767.98px) {
+    .tl-grid {
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      grid-template-columns: 1fr;
+      overflow: visible;
+      margin-inline: 0;
+      padding: 0;
+    }
+  }
+}
+
+/* ---------- Destinations hub + place pages ---------- */
+@layer components {
+  .dh {
+    padding-block: clamp(2.5rem, 5vw, 4rem) var(--spacing-section);
+  }
+  .dh-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  @media (min-width: 1000px) {
+    .dh-grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+    .dh-mapwrap {
+      position: sticky;
+      top: calc(var(--spacing-header) + 1.5rem);
+      align-self: start;
+    }
+  }
+  .dh-mapwrap {
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-wash);
+  }
+  .dh-map {
+    width: 100%;
+    max-height: calc(100svh - var(--spacing-header) - 5rem);
+    overflow: visible;
+  }
+  .dh-pin circle {
+    fill: var(--color-laterite);
+    stroke: var(--color-paper);
+    stroke-width: 3;
+    transition: r var(--duration-fast) var(--ease-out);
+  }
+  .dh-pin.is-hills circle { fill: var(--color-tea); }
+  .dh-pin.is-wildlife circle { fill: var(--color-ink); }
+  .dh-pin.is-coast circle { fill: var(--color-ballpoint); }
+  .dh-pin text {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    fill: var(--color-ink);
+    paint-order: stroke;
+    stroke: var(--color-wash);
+    stroke-width: 4px;
+  }
+  .dh-pin.is-on circle,
+  .dh-pin:hover circle,
+  .dh-pin:focus-visible circle {
+    r: 11;
+  }
+  .dh-pin.is-dim {
+    opacity: 0.25;
+  }
+  .dh-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block: 1.25rem 1.5rem;
+  }
+  .dh-month {
+    flex: 1 1 11rem;
+    min-width: 0;
+  }
+  .dh-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+  .dh-item {
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+  .dh-item.is-dim {
+    opacity: 0.3;
+  }
+  .dh-card {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+    box-shadow: 0 1px 0 var(--color-line), 0 18px 40px -34px rgb(22 35 27 / 0.6);
+    text-decoration: none;
+    transition: translate var(--duration-base) var(--ease-out-expo);
+  }
+  .dh-item.is-on .dh-card,
+  .dh-card:hover {
+    translate: 0 -4px;
+  }
+  .dh-media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-mist);
+  }
+  .dh-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale var(--duration-slow) var(--ease-out-expo);
+  }
+  .dh-card:hover img {
+    scale: 1.05;
+  }
+  .dh-text {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.9rem 1rem 1.1rem;
+  }
+  .dh-region {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-laterite-deep);
+  }
+  .dh-text b {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.9rem;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .dh-tag,
+  .dh-meta {
+    font-size: var(--text-small);
+    color: var(--color-ink-soft);
+  }
+
+  .dp-grid {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem) var(--spacing-section);
+  }
+  @media (min-width: 1000px) {
+    .dp-grid {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+    .dp-aside {
+      position: sticky;
+      top: calc(var(--spacing-header) + 1.5rem);
+    }
+  }
+  .dp-mapcard {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-wash);
+  }
+  .dp-mapcard svg {
+    width: 100%;
+    max-height: 26rem;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+  .dp-mapnote {
+    font-size: var(--text-small);
+    color: var(--color-ink-soft);
+  }
+  .dp-actions {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .mstrip {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0.3rem;
+    margin-top: 1.25rem;
+  }
+  .mstrip li {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: center;
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+  }
+  .mstrip i {
+    display: block;
+    width: 100%;
+    height: 2.6rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-wash);
+    border: 1px solid var(--color-line);
+  }
+  .mstrip .is-good i {
+    background: var(--color-laterite);
+    border-color: var(--color-laterite);
+  }
+  .dp-near {
+    padding-block: var(--spacing-section);
+  }
+  .dp-near-list {
+    margin-top: 2rem;
+  }
+}
+
+/* ---------- Preloader and iris transitions ---------- */
+@property --r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@layer components {
+  .pre,
+  .iris {
+    --x: 50%;
+    --y: 50%;
+    --r: 0px;
+    --rot: 0deg;
+    color: var(--color-paper);
+    /* Aperture blades: soft stripes that turn as the hole opens or closes. */
+    background-image: repeating-conic-gradient(from var(--rot) at var(--x) var(--y), rgb(255 255 255 / 0.05) 0deg 30deg, transparent 30deg 60deg);
+    -webkit-mask: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));
+    mask: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));
+  }
+  .pre-in {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1rem;
+    padding: 2rem;
+  }
+  .pre-badge {
+    grid-area: 1 / 1;
+    width: 9.5rem;
+    height: 9.5rem;
+    color: var(--color-ticket-yellow);
+    overflow: visible;
+  }
+  .pre-badge text {
+    fill: currentColor;
+    font-family: var(--font-ticket);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pre-mark,
+  .iris-mark {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 2.3rem;
+    line-height: 0.85;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--color-paper);
+  }
+  .pre-mark {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+  .iris-mark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    opacity: 0;
+  }
+  .pre-hand {
+    margin-top: 0.5rem;
+    font-family: var(--font-hand);
+    font-size: var(--text-hand-lg);
+    color: var(--color-ticket-yellow);
+  }
+  .pre-road {
+    width: min(22rem, 70vw);
+  }
+  .pre-road svg {
+    width: 100%;
+    height: 3.5rem;
+    overflow: visible;
+  }
+  .pre-road path {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .pre-road-bg {
+    stroke: rgb(255 255 255 / 0.18);
+    stroke-dasharray: 6 8;
+  }
+  .pre-road-line {
+    stroke: var(--color-laterite);
+  }
+  .pre-km {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .pre-km b {
+    font-size: 1.4rem;
+    color: var(--color-paper);
+  }
+}
+
+/* ---------- Plan my trip ---------- */
+@layer components {
+  .plan-grid {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem) var(--spacing-section);
+  }
+  @media (min-width: 1000px) {
+    .plan-grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+    }
+    .plan-mapcard {
+      position: sticky;
+      top: calc(var(--spacing-header) + 1.5rem);
+      align-self: start;
+    }
+  }
+  .plan-mapcard {
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-wash);
+  }
+  .plan-map {
+    width: 100%;
+    max-height: calc(100svh - var(--spacing-header) - 5rem);
+    overflow: visible;
+  }
+  .plan-pin {
+    cursor: pointer;
+  }
+  .plan-pin circle {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 2.5;
+    transition: r var(--duration-fast) var(--ease-out), fill var(--duration-fast);
+  }
+  .plan-pin text {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    fill: var(--color-ink);
+    paint-order: stroke;
+    stroke: var(--color-wash);
+    stroke-width: 4px;
+  }
+  .plan-pin .plan-pin-n {
+    font-size: 10px;
+    fill: var(--color-paper);
+    stroke: none;
+  }
+  .plan-pin.is-on circle {
+    r: 10;
+    fill: var(--color-laterite);
+    stroke: var(--color-laterite);
+  }
+  .plan-places {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0.6rem;
+    margin-block: 1.25rem 1.75rem;
+  }
+  .plan-place {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .plan-toggle {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.45rem 0.8rem 0.45rem 0.45rem;
+    border: 1.5px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast);
+  }
+  .plan-toggle b {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.35rem;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .plan-toggle small {
+    color: var(--color-ink-soft);
+  }
+  .plan-thumb img {
+    width: 3.5rem;
+    height: 3.5rem;
+    object-fit: cover;
+    border-radius: calc(var(--radius-md) - 3px);
+  }
+  .plan-check {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-pill);
+  }
+  .plan-toggle[aria-pressed='true'] {
+    border-color: var(--color-ink);
+    background: var(--color-wash);
+  }
+  .plan-toggle[aria-pressed='true'] .plan-check {
+    border-color: var(--color-laterite);
+    background: var(--color-laterite) radial-gradient(circle, var(--color-paper) 28%, transparent 30%);
+  }
+  .plan-days[hidden] {
+    display: none;
+  }
+  .plan-total b {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 3rem;
+    line-height: 0.9;
+  }
+  .plan-order {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    counter-reset: o;
+  }
+  .plan-order li {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-wash);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .plan-order li::before {
+    counter-increment: o;
+    content: counter(o) '. ';
+    color: var(--color-laterite-deep);
+  }
+}
+
+/* ---------- Travel info ---------- */
+@layer components {
+  .ti-when,
+  .ti-basics {
+    padding-block: var(--spacing-section);
+  }
+  .ti-basics {
+    background: var(--color-wash);
+  }
+  .mchart {
+    position: relative; /* keeps the cells' screen-reader text inside the scroller */
+    max-width: 100%;
+    margin-top: 2rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .chart-row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 1.6fr) repeat(12, minmax(2.1rem, 1fr));
+    gap: 0.25rem;
+    min-width: 40rem;
+    margin-bottom: 0.25rem;
+  }
+  .chart-row > span {
+    display: grid;
+    place-items: center;
+    min-height: 2.6rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-small);
+  }
+  .chart-row [role='rowheader'] {
+    justify-items: start;
+    padding-right: 0.5rem;
+    font-weight: 600;
+  }
+  .chart-row [role='cell'] {
+    background: var(--color-wash);
+    border: 1px solid var(--color-line);
+  }
+  .chart-row [role='cell'].is-good {
+    background: var(--color-laterite);
+    border-color: var(--color-laterite);
+  }
+  .chart-row.is-head span {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    text-transform: uppercase;
+    min-height: 2rem;
+  }
+  .chart-row .is-now {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 1px;
+  }
+  .ti-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .ti-card {
+    display: grid;
+    align-content: start;
+    gap: 0.7rem;
+    padding: 1.4rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+  }
+  .ti-card h3 {
+    font-size: var(--text-display-sm);
+  }
+  .ti-card p {
+    color: var(--color-ink-soft);
+  }
+}
+
+/* ---------- About, reviews, contact, terms ---------- */
+@layer components {
+  .ab-numbers {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    background: var(--color-laterite);
+    color: var(--color-paper);
+  }
+  .ab-num-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1.5rem;
+  }
+  .ab-num b {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(3rem, 7vw, 5rem);
+    line-height: 0.9;
+  }
+  .ab-num span {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .ab-team,
+  .ab-why,
+  .rv,
+  .ct,
+  .tm {
+    padding-block: var(--spacing-section);
+  }
+  .ab-why {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .ab-team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+    margin-block: 2rem 1rem;
+  }
+  .ab-person {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1.4rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-wash);
+  }
+  .ab-stamp {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 0.6rem;
+    border: 2.5px solid var(--color-laterite-deep);
+    border-radius: var(--radius-pill);
+    color: var(--color-laterite-deep);
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 1.3rem;
+    rotate: -8deg;
+  }
+  .ab-person h3 {
+    font-size: var(--text-display-sm);
+  }
+  .ab-person p {
+    color: var(--color-ink-soft);
+  }
+  .ab-years {
+    font-weight: 600;
+  }
+  .ab-why-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 900px) {
+    .ab-why-grid {
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      align-items: start;
+    }
+  }
+  .ab-links {
+    padding-block: 2.5rem;
+    background: var(--color-wash);
+  }
+  .ab-links-in {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .rv-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 900px) {
+    .rv-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .rv-card {
+    background: var(--color-wash);
+  }
+  .rv-cta {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .rv-cta .btn-solid {
+    background: var(--color-ticket-yellow);
+    color: var(--color-ink);
+  }
+  .ct-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+  }
+  .ct-card {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-wash);
+    text-decoration: none;
+    transition: translate var(--duration-base) var(--ease-out-expo);
+  }
+  a.ct-card:hover {
+    translate: 0 -4px;
+  }
+  .ct-card b {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .ct-card > span:last-child {
+    color: var(--color-ink-soft);
+    font-size: var(--text-small);
+  }
+  .ct-card.is-main {
+    grid-column: 1 / -1;
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .ct-card.is-main b {
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    color: var(--color-ticket-yellow);
+  }
+  .ct-card.is-main > span:last-child {
+    color: rgb(255 255 255 / 0.8);
+  }
+  .tm-grid {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 1000px) {
+    .tm-grid {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      align-items: start;
+    }
+    .tm-aside {
+      position: sticky;
+      top: calc(var(--spacing-header) + 1.5rem);
+    }
+  }
+  .tm-steps {
+    margin-top: 0;
+    margin-bottom: 2rem;
   }
 }

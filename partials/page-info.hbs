@@ -1,0 +1,32 @@
+<!-- Travel info (doc 12, P6): when to go (month-by-region chart), basics, full FAQ. -->
+<div data-section="info">
+  {{#> opening loop="fogLake" photoKey="wmHaputaleFog" kicker=(t 'before.hand') title=(t 'ti.title') lead=(t 'before.lead') crumbs=crumbs}}{{/opening}}
+  <section class="ti-when" aria-labelledby="ti-when">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="ti-when"><span class="hand">{{t 'ti.whenHand'}}</span>{{t 'dp.when'}}</h2><p>{{t 'ti.whenLead'}}</p></div>
+      <div class="mchart" role="table" aria-label="{{t 'dp.when'}}">
+        <div class="chart-row is-head" role="row"><span role="columnheader"><span class="sr-only">{{t 'ti.region'}}</span></span>{{#each seasonChart.months}}<span role="columnheader" data-chart-month="{{@index}}">{{this}}</span>{{/each}}</div>
+        {{#each seasonChart.rows}}
+        <div class="chart-row" role="row"><span role="rowheader">{{name}}</span>{{#each cells}}<span role="cell" class="{{#if this}}is-good{{/if}}" data-chart-month="{{@index}}"><span class="sr-only">{{#if this}}{{t 'dp.good'}}{{else}}{{t 'dp.lessGood'}}{{/if}}</span></span>{{/each}}</div>
+        {{/each}}
+      </div>
+      <p class="tp-note">{{t 'ti.chartNote'}}</p>
+    </div>
+  </section>
+  <section class="ti-basics" aria-labelledby="ti-b">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="ti-b"><span class="hand">{{t 'ti.basicsHand'}}</span>{{t 'ti.basics'}}</h2></div>
+      <ul class="ti-grid">
+        {{#each travelBasics}}
+        <li class="ti-card"><span class="before-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="{{icon}}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span><h3>{{tr title}}</h3><p>{{tr text}}</p>{{#if link}}<a class="link-hand" href="{{link}}" rel="noopener">{{t 'before.official'}}</a>{{/if}}</li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+  <section id="faq" class="faq py-section" aria-labelledby="tifaq">
+    <div class="wrap faq-grid">
+      <div><h2 id="tifaq">{{t 'faq.title'}}</h2>{{#if business.whatsapp}}<p class="mt-6 max-w-[22rem] text-body text-ink-soft">{{t 'faq.cant'}} <a href="https://wa.me/{{digits business.whatsapp}}" class="underline underline-offset-4">{{t 'faq.msg'}}</a> {{t 'faq.reply'}}</p>{{/if}}</div>
+      <div class="faq-list">{{#each faqs}}<details class="faq-item" name="tif"><summary><span>{{q}}</span><span class="faq-icon" aria-hidden="true"></span></summary><p class="faq-answer">{{a}}</p></details>{{/each}}</div>
+    </div>
+  </section>
+</div>

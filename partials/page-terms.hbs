@@ -1,0 +1,30 @@
+<!-- Payment and terms (doc 12, P7). Terms the owner hasn't confirmed say "ask" (business.booking). -->
+<div data-section="terms">
+  {{#> opening photoKey="wmStClairs" kicker=(t 'how.hand') title=(t 'crumbs.terms') lead=(t 'tm.lead') crumbs=crumbs}}{{/opening}}
+  <section class="tm" aria-label="{{t 'crumbs.terms'}}">
+    <div class="wrap tm-grid">
+      <div class="tm-main">
+        <ol class="how2-steps tm-steps">
+          <li><span class="how2-n">1</span><h3>{{t 'how.s1h'}}</h3><p>{{t 'how.s1p'}}</p></li>
+          <li><span class="how2-n">2</span><h3>{{t 'how.s2h'}}</h3><p>{{#if business.booking.replyTime}}{{t 'how.s2p' time=(tr business.booking.replyTime)}}{{else}}{{t 'how.s2pNoTime'}}{{/if}}</p></li>
+          <li><span class="how2-n">3</span><h3>{{t 'how.s3h'}}</h3><p>{{t 'how.s3p'}}</p></li>
+        </ol>
+        <div class="tp-inc">
+          <div class="how2-card"><h3>{{t 'how.inH'}}</h3><ul class="ticks">{{#each business.included}}<li>{{tr this}}</li>{{/each}}</ul></div>
+          <div class="how2-card"><h3>{{t 'how.outH'}}</h3><ul class="ticks is-cross">{{#each business.excluded}}<li>{{tr this}}</li>{{/each}}</ul></div>
+        </div>
+      </div>
+      <aside class="how2-card is-ink tm-aside">
+        <h2 class="tp-h3">{{t 'how.termsH'}}</h2>
+        <dl class="how2-terms">
+          <div><dt>{{t 'price.payment'}}</dt><dd>{{#if bookingTerms.payment}}{{bookingTerms.payment}}{{else}}{{#if bookingTerms.askUrl}}<a href="{{bookingTerms.askUrl}}">{{t 'how.ask'}}</a>{{/if}}{{/if}}</dd></div>
+          <div><dt>{{t 'how.cancel'}}</dt><dd>{{#if bookingTerms.cancellation}}{{tr bookingTerms.cancellation}}{{else}}{{#if bookingTerms.askUrl}}<a href="{{bookingTerms.askUrl}}">{{t 'how.ask'}}</a>{{/if}}{{/if}}</dd></div>
+          <div><dt>{{t 'how.kids'}}</dt><dd>{{t 'how.kidsV'}}</dd></div>
+          <div><dt>{{t 'how.hotels'}}</dt><dd>{{t 'how.hotelsV'}}</dd></div>
+          <div><dt>{{t 'tm.rate'}}</dt><dd>{{t 'tm.rateV' price=(money business.fromPricePerPersonPerDay business.currency)}}</dd></div>
+        </dl>
+        {{#if offers.length}}<h3 class="tp-h3">{{t 'tours2.offers'}}</h3><ul class="tours2-offers">{{#each offers}}<li><b>−{{discountPercent}}%</b><span>{{tr title}}{{#if terms}} · {{tr terms}}{{/if}}</span></li>{{/each}}</ul>{{/if}}
+      </aside>
+    </div>
+  </section>
+</div>

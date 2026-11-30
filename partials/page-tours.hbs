@@ -1,0 +1,46 @@
+<!-- All tours (doc 12, P3): every tour, filters by type, travel month and sort. -->
+{{#> opening loop="nineArchPx" photoKey="nineArch" kicker=(t 'tl.kicker') title=(t 'tl.title') lead=(t 'tours2.lead') crumbs=crumbs}}
+<ul class="facts">
+  <li><span>{{t 'tl.routes'}}</span><b>{{tours.length}}</b></li>
+  <li><span>{{t 'tp.length'}}</span><b>{{t 'tl.lengthV'}}</b></li>
+  <li><span>{{t 'tp.group'}}</span><b>{{t 'tours2.group' min=business.groupSize.min max=business.groupSize.max}}</b></li>
+  <li class="facts-price"><span>{{t 'tours2.from'}}</span><b>{{money business.fromPricePerPersonPerDay business.currency}}</b><small>{{t 'hero.noteUnit'}}</small></li>
+</ul>
+{{/opening}}
+
+<section id="tours" class="tours2 tl" data-section="tours" aria-labelledby="tl-title">
+  <div class="wrap">
+    <h2 id="tl-title" class="sr-only">{{t 'tl.title'}}</h2>
+    <div class="tl-bar">
+      <div class="tour-chips" data-tour-filters role="group" aria-label="{{t 'tours.filter'}}">
+        <button type="button" class="chip" data-tour-filter="all" aria-pressed="true">{{t 'tours.all'}} <span>{{tours.length}}</span></button>
+        {{#each tourFilters}}<button type="button" class="chip" data-tour-filter="{{key}}" aria-pressed="false">{{label}} <span>{{count}}</span></button>{{/each}}
+      </div>
+      <div class="tl-selects">
+        <label class="field"><span>{{t 'tl.month'}}</span><select data-tour-month><option value="">{{t 'tl.anyMonth'}}</option>{{#each monthOptions}}<option value="{{n}}">{{name}}</option>{{/each}}</select></label>
+        <label class="field"><span>{{t 'tl.sort'}}</span><select data-tour-sort><option value="">{{t 'tl.sortDefault'}}</option><option value="price">{{t 'tl.sortPrice'}}</option><option value="days">{{t 'tl.sortDays'}}</option></select></label>
+      </div>
+    </div>
+    <p class="tours2-count" data-tour-count role="status">{{tn 'tours.count' tours.length}}</p>
+    <ul class="tours2-grid tl-grid" data-tours-list>
+      {{#each tours}}{{> tour-card}}{{/each}}
+      <li class="tcard tl-extra">
+        <article class="tcard-in tl-day">
+          <div class="tl-day-media">{{#with (photo @root.photos 'tuktuk')}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 1100px) 30vw, 92vw" alt="" loading="lazy" width="1280" height="853" />{{/with}}</div>
+          <div class="tcard-body">
+            <p class="day-kicker">{{t 'tl.dayKicker'}}</p>
+            <h3 class="tcard-title">{{t 'nav.dayCar'}}</h3>
+            <p class="tcard-sum">{{t 'tl.dayText'}}</p>
+            <div class="tcard-foot"><p class="tcard-price"><small>{{t 'tours2.from'}}</small><b>{{money business.dayTripsFromPerDay business.currency}}</b><span>{{t 'tl.perDay'}}</span></p></div>
+            <div class="tcard-actions"><a class="btn-solid" href="{{links.transfers}}?tab=day">{{t 'tl.dayBook'}}</a><a class="btn-line" href="{{links.plan}}">{{t 'nav.plan'}}</a></div>
+          </div>
+        </article>
+      </li>
+    </ul>
+    <p class="tl-empty" data-tour-empty hidden>{{t 'tl.empty'}} {{#if quoteUrl}}<a class="link-hand" href="{{quoteUrl}}">{{t 'trip.ask'}}</a>{{/if}}</p>
+    <div class="tours2-foot">
+      {{#if offers.length}}<ul class="tours2-offers" aria-label="{{t 'tours2.offers'}}">{{#each offers}}<li><b>−{{discountPercent}}%</b><span>{{tr title}}{{#if terms}} · {{tr terms}}{{/if}}</span></li>{{/each}}</ul>{{/if}}
+      <p class="tours2-tailor">{{t 'tours2.tailor'}} <a class="link-hand" href="{{links.plan}}">{{t 'tours2.tailorLink'}}</a></p>
+    </div>
+  </div>
+</section>

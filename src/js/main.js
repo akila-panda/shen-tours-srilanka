@@ -2,6 +2,9 @@ import '../styles/main.css';
 import { ScrollTrigger } from './motion.js';
 import { initEnquiry } from './lib/enquiry.js';
 import { initLoops } from './lib/loops.js';
+import { initCurtain } from './lib/curtain.js';
+
+initCurtain();
 
 // One module per homepage section (src/js/sections/), each exporting init().
 // Sections initialise in page order: ScrollTrigger needs pins higher on the page created before

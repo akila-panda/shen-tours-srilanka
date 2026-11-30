@@ -26,4 +26,24 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Text:wght@500;700&family=Kalam:wght@400;700&family=Schibsted+Grotesk:wght@400;500;600&display=swap" /></noscript>
 {{#if jsonLd}}<script type="application/ld+json">{{{jsonLd}}}</script>{{/if}}
 {{#if crumbsLd}}<script type="application/ld+json">{{{crumbsLd}}}</script>{{/if}}
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  /* js class; first visit in a session → preloader; arriving via an internal link → iris opens. */
+  (function () {
+    var d = document.documentElement, s;
+    d.classList.add('js');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try {
+      s = sessionStorage;
+      if (s.getItem('shen-iris')) { d.classList.add('iris-closed'); s.removeItem('shen-iris'); }
+      else if (!s.getItem('shen-seen')) { d.classList.add('is-preloading'); s.setItem('shen-seen', '1'); }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  /* Critical: the curtains must cover the page before the stylesheet arrives. Both clear
+     themselves after 4 s even if JavaScript fails. */
+  .pre, .iris { position: fixed; inset: 0; z-index: 100; display: none; background-color: #16231b; }
+  .is-preloading .pre, .iris-closed .iris { display: block; animation: curtain-safety 0s 4s forwards; }
+  .iris-closing .iris { display: block; }
+  @keyframes curtain-safety { to { visibility: hidden; } }
+</style>

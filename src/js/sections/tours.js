@@ -17,14 +17,30 @@ export function init(section) {
   if (!items.length) return;
   const animate = () => !matchMedia(MQ.reduced).matches;
 
+  const monthSel = section.querySelector('[data-tour-month]');
+  const sortSel = section.querySelector('[data-tour-sort]');
+  const empty = section.querySelector('[data-tour-empty]');
+  let currentKey = 'all';
   const apply = (requested, label) => {
     const isChip = chips.some((c) => c.dataset.tourFilter === requested);
     const isStop = !isChip && items.some((el) => el.dataset.filters.split(' ').includes(requested));
     const key = isChip || isStop ? requested : 'all';
     const state = animate() ? Flip.getState(items) : null;
+    currentKey = key;
+    const month = monthSel?.value;
     items.forEach((el) => {
-      el.hidden = key !== 'all' && !el.dataset.filters.split(' ').includes(key);
+      const byKey = key === 'all' || el.dataset.filters.split(' ').includes(key);
+      const byMonth = !month || (el.dataset.months ?? '').split(' ').includes(month);
+      el.hidden = !(byKey && byMonth);
     });
+    // Sort (tours list page): price or days, otherwise the data order.
+    if (sortSel?.value) {
+      const k = sortSel.value === 'price' ? 'price' : 'days';
+      [...items].sort((a, b) => Number(a.dataset[k]) - Number(b.dataset[k])).forEach((el) => grid.insertBefore(el, grid.querySelector('.tl-extra')));
+    } else if (sortSel) {
+      items.forEach((el) => grid.insertBefore(el, grid.querySelector('.tl-extra')));
+    }
+    if (empty) empty.hidden = items.some((el) => !el.hidden);
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tourFilter === key)));
     const n = items.filter((el) => !el.hidden).length;
     if (count) {
@@ -46,6 +62,11 @@ export function init(section) {
     }
   };
   chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.tourFilter)));
+  monthSel?.addEventListener('change', () => apply(currentKey));
+  sortSel?.addEventListener('change', () => apply(currentKey));
+  // /tours/?type=culture (header Tours panel) opens filtered.
+  const type = new URLSearchParams(location.search).get('type');
+  if (type) apply(type);
   document.addEventListener('tours:filter', (e) => apply(e.detail?.key ?? 'all', e.detail?.label));
 
   // Cards rise in, a row at a time.

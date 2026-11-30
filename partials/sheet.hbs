@@ -1,0 +1,11 @@
+<ul class="sheet" data-sheet>
+  {{#each this}}
+  <li class="sheet-item">
+    {{#if loop}}
+    <button type="button" class="sheet-btn" data-sheet-open data-kind="video" data-src="/media/loops/{{loop}}.mp4" data-poster="/media/loops/{{loop}}.webp" aria-label="{{t 'tp.playClip'}}"><img src="/media/loops/{{loop}}.webp" alt="" loading="lazy" width="640" height="360" /><span class="sheet-play" aria-hidden="true">▶</span></button>
+    {{else}}{{#with (photo @root.photos photo)}}
+    <button type="button" class="sheet-btn" data-sheet-open data-kind="image" data-src="{{src}}" data-alt="{{alt}}" aria-label="{{alt}}"><img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 900px) 22vw, 45vw" alt="" loading="lazy" width="1280" height="853" /></button>
+    {{/with}}{{/if}}
+  </li>
+  {{/each}}
+</ul>

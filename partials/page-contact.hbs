@@ -1,0 +1,13 @@
+<!-- Contact (doc 12, P7): every channel from business.json; null fields render nowhere. -->
+<div data-section="contact">
+  {{#> opening photoKey="colombo" kicker=(t 'ct.kicker') title=(t 'menu.contact') lead=(t 'ct.lead') crumbs=crumbs}}{{/opening}}
+  <section class="ct" aria-label="{{t 'menu.contact'}}">
+    <div class="wrap ct-grid">
+      {{#if business.whatsapp}}<a class="ct-card is-main" href="https://wa.me/{{digits business.whatsapp}}"><span class="label">WhatsApp</span><b>{{business.whatsapp}}</b><span>{{#if business.booking.replyTime}}{{t 'trust.reply' time=(tr business.booking.replyTime)}}{{else}}{{t 'ct.fastest'}}{{/if}}</span></a>{{/if}}
+      {{#if business.phone}}<a class="ct-card" href="tel:+{{digits business.phone}}"><span class="label">{{t 'menu.phone'}}</span><b>{{business.phone}}</b><span>{{t 'ct.call'}}</span></a>{{/if}}
+      {{#if business.email}}<a class="ct-card" href="mailto:{{business.email}}"><span class="label">Email</span><b>{{business.email}}</b></a>{{/if}}
+      <a class="ct-card" href="{{mapsUrl}}" rel="noopener"><span class="label">{{t 'footer.visit'}}</span><b>{{business.address.street}}, {{business.address.locality}}</b><span>{{tr business.address.nearby}} · {{t 'ct.map'}}</span></a>
+      <div class="ct-card"><span class="label">{{t 'footer.hours'}}</span><ul>{{#each business.hours}}<li>{{tr days}}: {{opens}}–{{closes}}</li>{{/each}}<li>{{tr business.closed}}: {{t 'footer.closed'}}</li></ul><span>{{t 'ct.support'}}</span></div>
+    </div>
+  </section>
+</div>

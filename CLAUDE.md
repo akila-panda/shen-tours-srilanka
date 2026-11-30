@@ -33,7 +33,7 @@ Lenis · vanilla JS modules · Bun.
   (`js.` keys in `pl.json`); data strings from `src/data/` get a `data.<English text>` key in `pl.json`
   (`{{tr x}}`); plurals use `{{tn}}` / `tn()`. Never hard-code new visitor text in a partial or section module.
 - **Content renders without JavaScript.** Animations add motion to content already visible in
-  the HTML. Never hide LCP text behind a JS reveal. No blocking preloader.
+  the HTML. Never hide LCP text behind a JS reveal. The preloader (first visit per session, max ~3.5 s) and the iris page transition live in `src/js/lib/curtain.js`; both clear themselves after 4 s without JS and are skipped with reduced motion.
 - **One Lenis instance** (`src/js/motion.js`). All GSAP work goes through `gsap.matchMedia()`,
   respects `prefers-reduced-motion`, and is simplified on mobile. One module per section in
   `src/js/sections/`, each exporting `init()`.

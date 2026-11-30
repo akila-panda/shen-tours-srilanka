@@ -1,0 +1,41 @@
+<!-- Destinations hub (doc 12, P4): every place on one map, area tabs, and a good-in-month filter. -->
+{{#with destHub}}
+<div data-section="desthub">
+  {{#> opening loop="fogRidge" photoKey="tea" kicker=(t 'dh.kicker') title=(t 'dh.title') lead=(t 'dest.lead') crumbs=@root.crumbs}}{{/opening}}
+  <section class="dh" aria-labelledby="dh-h">
+    <div class="wrap dh-grid">
+      <div class="dh-mapwrap">
+        <svg class="dh-map" viewBox="0 0 {{map.w}} {{map.h}}" role="img" aria-labelledby="dh-h">
+          <path class="routemap-land" d="{{map.coast}}" />
+          {{#each list}}<a href="{{url}}" class="dh-pin is-{{area}}" data-pin="{{slug}}" transform="translate({{x}} {{y}})"><circle r="7" /><text x="11" y="4">{{tr name}}</text></a>{{/each}}
+        </svg>
+      </div>
+      <div>
+        <h2 id="dh-h" class="tp-h">{{t 'dh.mapTitle'}}</h2>
+        <div class="dh-bar">
+          <div class="tour-chips" role="group" aria-label="{{t 'dest.filter'}}" data-dh-areas>
+            {{#each @root.destAreas}}<button type="button" class="chip" data-dh-area="{{key}}" aria-pressed="{{#if (eq key 'all')}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}
+          </div>
+          <label class="field dh-month"><span>{{t 'dh.goodIn'}}</span><select data-dh-month><option value="">{{t 'tl.anyMonth'}}</option>{{#each @root.monthOptions}}<option value="{{n}}">{{name}}</option>{{/each}}</select></label>
+        </div>
+        <ul class="dh-list">
+          {{#each list}}
+          <li class="dh-item" data-dh-item="{{slug}}" data-area="{{area}}" data-months="{{monthList}}">
+            <a href="{{url}}" class="dh-card">
+              <span class="dh-media">{{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 1100px) 18vw, 40vw" alt="" loading="lazy" width="1280" height="853" />{{/with}}</span>
+              <span class="dh-text">
+                <span class="dh-region">{{tr region}}</span>
+                <b>{{tr name}}</b>
+                {{#if tagline}}<span class="dh-tag">{{tr tagline}}</span>{{/if}}
+                <span class="dh-meta">{{#if bestText}}{{t 'dest.best' months=bestText}}{{/if}}{{#if tourCount}}{{#if bestText}} · {{/if}}{{tn 'where.toursStop' tourCount}}{{/if}}</span>
+              </span>
+            </a>
+          </li>
+          {{/each}}
+        </ul>
+      </div>
+    </div>
+  </section>
+  {{> h-reel @root}}
+</div>
+{{/with}}
