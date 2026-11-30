@@ -3,7 +3,7 @@
 Website for **Shen Tours Sri Lanka** (confirmed brand name; the current site trades as "Ceylon Shen
 Tours") — tourists browse private Sri Lanka tours and request bookings. Rebuild of
 ceylonshentours.com. Planning docs are in `docs/` (start with
-`README.md`). Draft 1 is the homepage only: `docs/07-homepage-plan.md`. Phase 0 (foundations) is built; progress is tracked in `docs/08-homepage-dev-phases.md`.
+`README.md`). Draft 1 is the homepage only. Current status, next phases and decisions: `docs/11-homepage-roadmap.md` (design detail in `docs/09-road-book-immersive-plan.md`).
 
 ## Stack (see docs/04-tech-stack.md)
 
@@ -12,7 +12,7 @@ Lenis · vanilla JS modules · Bun.
 
 ## Commands
 
-`bun run dev` (Vite, http://localhost:5173; the style tile is at `/style-tile.html`) · `bun run build` ·
+`bun run dev` (Vite, http://localhost:5173) · `bun run build` ·
 `bun run preview`. Lint and format are not set up yet. Every new HTML page needs a row in `pages`
 (SEO) and an entry in `build.rollupOptions.input`, both in `vite.config.js`.
 
@@ -22,10 +22,16 @@ Lenis · vanilla JS modules · Bun.
   number, review links. A `null` field renders nowhere. Never invent a placeholder value, review,
   rating, award, drive time, quote or "No.1" claim. `docs/00-business-brief.md` tracks what is
   confirmed.
+- **Money is stored in minor units (cents)** and rendered with the `money` helper. `null` price =
+  "Ask for a price"; unconfirmed itinerary = "Ask for itinerary". Transfer data: `src/data/transfers.json`.
 - **Prices and offers come from `src/data/`.** Never hard-code a price in HTML by hand. Offers
   carry `validFrom`/`validTo` and expired ones never render.
 - **SEO is part of every page.** One primary keyword per page (map in `docs/02-seo-strategy.md`),
   one H1, unique title ≤ 60 chars, meta description ≤ 155 chars, canonical, OG image, JSON-LD.
+- **Visitor-facing strings are translatable** (en + pl). Page text uses `{{t 'key'}}` with the
+  string in `src/i18n/en.json` and `pl.json`; browser strings use `t()` from `src/js/lib/i18n.js`
+  (`js.` keys in `pl.json`); data strings from `src/data/` get a `data.<English text>` key in `pl.json`
+  (`{{tr x}}`); plurals use `{{tn}}` / `tn()`. Never hard-code new visitor text in a partial or section module.
 - **Content renders without JavaScript.** Animations add motion to content already visible in
   the HTML. Never hide LCP text behind a JS reveal. No blocking preloader.
 - **One Lenis instance** (`src/js/motion.js`). All GSAP work goes through `gsap.matchMedia()`,

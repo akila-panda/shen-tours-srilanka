@@ -3,8 +3,14 @@
 A booking and enquiry website for tourists planning private tours in Sri Lanka with a local
 driver-guide. Rebuild of [ceylonshentours.com](https://ceylonshentours.com/).
 
-**Status (2026-11-23):** homepage plan locked (doc 07). Stack: plain HTML + Vite + Tailwind +
-GSAP + Lenis. No code yet; the homepage is built in phases with a design review after each (doc 08).
+**Status (2026-11-30):** the homepage is built end to end, in English and Polish (`/pl/`):
+Road Book design, route map, scroll-scrubbed hero, Book on the spot (R3.5), Sigiriya climb (R4),
+season dial, cool hills, experiences strip and small touches (R5.1–5.4), and finishing work
+(R6.1–6.5: picture credits, accessibility, lazy frames, Lighthouse fixes, lighter phone hero).
+Reviews are pending for all of it. Open items: Sigiriya phone frames 54/72 (re-make locally),
+Polish proofread and domain, Lighthouse on a real connection, owner material for R3.6 Trust,
+clips for R5.5. The checklist is in [doc 11](docs/11-homepage-roadmap.md) under "Next action checklist".
+Stack: plain HTML + Vite + Tailwind + GSAP + Lenis on Bun.
 
 ## Planning documents
 
@@ -22,5 +28,7 @@ Read these in order. Each one builds on the one before it.
 | 7 | [docs/07-homepage-plan.md](docs/07-homepage-plan.md) | **Draft 1 homepage**: references, concept, section order, design system, SEO, open questions |
 | 8 | [docs/08-homepage-dev-phases.md](docs/08-homepage-dev-phases.md) | **Homepage build in 7 phases**, each ending in a design review; progress tracker |
 | 9 | [docs/09-road-book-immersive-plan.md](docs/09-road-book-immersive-plan.md) | **Road Book redesign + immersive scroll**: merge map, Poland market, clip choreography, phases R1–R6 |
+| 10 | [docs/10-reference-board.md](docs/10-reference-board.md) | Reference board for assets and AI-generation briefs |
+| 11 | [docs/11-homepage-roadmap.md](docs/11-homepage-roadmap.md) | **Current handoff**: done, next phases, decisions, data model, owner checklist |
 
 [CLAUDE.md](CLAUDE.md) holds the working rules for anyone (human or AI) writing code here.

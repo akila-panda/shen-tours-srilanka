@@ -227,6 +227,39 @@ driver-guide on the road (owner footage ideal).
 - **Accessibility:** every moment has a still frame with alt text for reduced motion, the notes are
   real text, and the mouse effects are extras (nothing needs a mouse).
 
+## Book on the spot (requested 2026-11-26)
+
+Shen Tours sells things a tourist books on the spot: airport transfers, day trips, short tours and
+round tours. The homepage has to let a visitor pick one of those, see the price and send the request
+in under a minute, on a phone, without reading the whole page. Reference: dimtourssrilanka.com
+(transfer form, priced tour cards with filters, destinations with tour counts); we keep the
+function and drop the card-grid look, the review counts and any detail Shen hasn't confirmed.
+
+**The trip slip (the spine).** One paper slip shared by the whole page. Every bookable thing has an
+**Add to my trip** button (transfer rows, tour tickets, route stops, destinations, Udawalawe safari).
+Added items stack on the slip with their price; a small pinned tab ("My trip · 2 · from $…") opens
+it from anywhere. The slip asks only what Shen needs (dates, people, hotel or pickup, flight number
+optional) and sends one ready-written WhatsApp message. Single-item "Book on WhatsApp" buttons still
+work for visitors who want one thing. Saved in the browser so a reload doesn't lose it. No account,
+no payment for now; deposits by payment link only if the owner wants them.
+
+| Where | What changes |
+|-------|--------------|
+| New **Arrivals** section, right after the hero | Flip-letter arrivals board: route, approx. drive time, price. Arrival / Departure stamp, hotel or town, date and time, flight number, people and bags. Clicking a row fills the slip |
+| **Tours → timetable** (revamp of the tickets) | Luggage-tag filters: Day trips · 2–3 days · Round tours · Wildlife · Culture · Beach. Each ticket: days/nights, stops, start time, price per person and for 1 / 2 people, Itinerary, Add to my trip |
+| **Where to go** (revamp) | Each print: "3 tours stop here"; click filters the timetable to that place |
+| **Route map** stop cards | "Add to my trip" goes to the slip instead of a separate WhatsApp link; "Tours that stop here →" |
+| **Udawalawe** end | Safari becomes an add-on on the slip |
+| Header | "Plan my tour" opens the slip; the pinned "My trip" tab on phones sits above the thumb zone, never over a button |
+
+Rows without confirmed data show **Ask for a price**, never an invented number. Facts already in
+`business.json`: transfers from $25, day trips from $45 per day, round tours from $65 pp/day.
+
+**Owner data needed:** transfer routes with prices and drive times, and which extras are true
+(flight tracking, name board, tolls, child seats); the day-trip and 2–3 day tour list with prices
+(1 person, 2 people, per person), start times and itineraries; which destinations each round tour
+visits; whether they want deposits online.
+
 ## Build phases (each ends with your review)
 
 | Phase | What | Review |
@@ -234,13 +267,14 @@ driver-guide on the road (owner footage ideal).
 | R0 | **Asset hunt**: reference board + build-asset list from magazines, official tourism, hotels and free stock, covering the shot list above | The board (links, notes, which section each feeds) |
 | R1 | Road Book system on the existing homepage: tokens, fonts, stamp, odometer, all 14 sections restyled, AI tells removed; still images only (**built 2026-11-24, ready for review**) | The whole page, still |
 | R2 | Destinations and route updated to the client's seven places; route pins until fully drawn, with clickable stops and detail cards; route photos paste into the curves as the pen arrives (scrapbook); new **Udawalawe** "follow the tracks" section after the tours (elephant footprints, four photos rising from the ground, 3D tilt) (**built 2026-11-24, ready for review**; Sinhala/Tamil names dropped at the user's request) | Route, destinations, Udawalawe |
-| R3 | Frame engine + **Moment 1: the road** (**built 2026-11-26, ready for review**): `src/js/lib/frames.js` (canvas scrubber, coarse-to-fine loading, skipped on Save-Data/2G) and `tools/make_frames.py` (ffmpeg + cwebp). road2 0–23 s → 120 desktop frames at 1280 px (6.1 MB) and 80 phone frames, 9:16 crop at 540 px (3.0 MB) in `public/media/road/`; first frame is the poster/LCP image. Hero pins for 240 % (170 % on phones): the title card wipes away, the drone climbs with one handwritten line, the card returns over the wide hills. Cursor tilts the footage and the paper note lags. The car only appears in the first ~2 s of the clip, so the planned "That's your car" note was not used | Hero scroll feel on desktop and phone |
-| R4 | **Moment 2: the Sigiriya climb** + look-around at the summit | The signature |
-| R5 | **Moment 3: into the cool hills** (mist, tea, waterfall), "Pages from the road" experiences strip, Nine Arch reveal, tour loops, Galle footer, small touches (ticket tilt and punch, petals, stamp) | Everything moving together |
+| R3 | Frame engine + **Moment 1: the road** (**built 2026-11-26, ready for review**): `src/js/lib/frames.js` (canvas scrubber, coarse-to-fine loading, skipped on Save-Data/2G) and `tools/make_frames.py` (ffmpeg + cwebp). road2 0–23 s → 120 desktop frames at 1280 px (6.1 MB) and 56 phone frames since R6.5 (was 80), 9:16 crop at 540 px (2.1 MB) in `public/media/road/`; first frame is the poster/LCP image. Hero pins for 240 % (170 % on phones): the title card wipes away, the drone climbs with one handwritten line, the card returns over the wide hills. Cursor tilts the footage and the paper note lags. The car only appears in the first ~2 s of the clip, so the planned "That's your car" note was not used | Hero scroll feel on desktop and phone |
+| R3.5 | **Book on the spot** (status and decisions now live in doc 11): trip slip, Arrivals board, tours timetable with filters, destinations linked to tours, route/safari add-ons (built with current facts; owner data fills the rest) | Can a visitor book a transfer and a tour on a phone in under a minute |
+| R4 | **Moment 2: the Sigiriya climb** + look-around at the summit (**built 2026-11-30, frames to make locally**; details in doc 11 "R4 build") | The signature |
+| R5 | (R5.1 season dial, R5.2 cool hills and R5.3 experiences strip and R5.4 small touches built 2026-11-30; see doc 11) **Moment 3: into the cool hills** (mist, tea, waterfall), "Pages from the road" experiences strip, Nine Arch reveal, tour loops, Galle footer, small touches (ticket tilt and punch, petals, stamp) | Everything moving together |
 | R6 | Download the chosen clips, convert to frames and loops with ffmpeg, credits in `src/images/CREDITS.md`, performance / accessibility / Lighthouse / reduced motion / phone checks | Final |
 
-Polish version: planned after R6 (translation, `/pl/` routes, hreflang, Polish meta and JSON-LD),
-unless the owner wants Polish first.
+Polish version: decided 2026-11-30 to come right after R3.5, before R5 (translation, `/pl/` routes,
+hreflang, Polish meta and JSON-LD); see doc 11.
 
 ## Owner questions (new)
 

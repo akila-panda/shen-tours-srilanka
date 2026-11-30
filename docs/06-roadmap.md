@@ -2,6 +2,11 @@
 
 ## Draft 1 — Homepage (design + foundations)
 
+> **Status 2026-11-30:** the plan below was superseded by the Road Book redesign. Current phases
+> (R0–R6) and next steps: [doc 09](09-road-book-immersive-plan.md) and
+> [doc 11](11-homepage-roadmap.md). Built: R0–R6.5 (finishing), R3.5, R4, R5.1–R5.4 and Polish `/pl/` P1–P3;
+> reviews pending. Next: review pass, R3.6 Trust (owner material), R5.5 (clips), then Drafts 2–4 below.
+
 Goal: a homepage that clearly stands out from every site in doc 01, built on the real stack, so
 every later page reuses its pieces.
 

@@ -1,5 +1,8 @@
 # 08 — Homepage development phases (Draft 1)
 
+> **Historical.** Phases 0–5 are done; phase 6 was replaced by the Road Book phases in
+> [doc 09](09-road-book-immersive-plan.md). Current status: [doc 11](11-homepage-roadmap.md).
+
 The homepage (doc 07) is built in seven phases. **Each phase ends with a design review**: the
 work runs locally, you check it in the browser at phone and desktop width, and the next phase
 starts only after you approve it (or after the changes you ask for are made).
@@ -35,7 +38,7 @@ Status values: Not started · In progress · Ready for review · Changes request
   `destinations.json`, `guides.json`. Unknown facts are `null`.
 - Partials: `head-seo`, `header`, `footer` (empty shells), rendered at build time so the page
   works without JavaScript.
-- A temporary **style tile** page (`/style-tile.html`, not linked, `noindex`).
+- A temporary **style tile** page (`/style-tile.html`, not linked, `noindex`); deleted in R6.1.
 
 **You review:** the style tile. It shows the colour swatches with contrast results, every type
 size in each font, the script accent, both button styles, link and focus styles, and one
