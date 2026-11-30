@@ -557,5 +557,12 @@
  "nf.title": "This road doesn't go anywhere",
  "nf.lead": "The page you're after has moved or never existed. Here are the main roads.",
  "seo.notfound.title": "Page not found | Shen Tours",
- "footer.site": "Explore"
+ "footer.site": "Explore",
+ "footer.logoAlt": "luxury travel, authentic experiences",
+ "tp.roadKm": "About {km} km by road in all.",
+ "tp.gmaps": "Open the route in Google Maps",
+ "tp.mapCredit": "Roads: © OpenStreetMap contributors. Coastline: geoBoundaries.",
+ "dp.roadKm": "About {km} km by road.",
+ "dp.gmapsDir": "Directions in Google Maps",
+ "dp.gmapsPlace": "See it on Google Maps"
 }

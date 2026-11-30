@@ -9,8 +9,8 @@
     "tags": [
       "culture"
     ],
-    "startTime": null,
-    "hotelsIncluded": null,
+    "startTime": "When you land (airport pickup)",
+    "hotelsIncluded": false,
     "stops": [
       "sigiriya",
       "polonnaruwa"
@@ -79,7 +79,16 @@
       "currency": "USD",
       "basis": "per_person",
       "from": 37500,
-      "tiers": []
+      "tiers": [
+        {
+          "people": 1,
+          "total": 60000
+        },
+        {
+          "people": 2,
+          "total": 75000
+        }
+      ]
     },
     "featured": true,
     "order": 1,
@@ -114,7 +123,8 @@
       "polonnaruwa",
       "anuradhapura",
       "cmb"
-    ]
+    ],
+    "_demo": "pricing.tiers are DEMO values for the client meeting (1 person ≈ 1.6× the per-person price, 2 people = 2×). Confirm with the owner. hotelsIncluded=false is a fact (hotels are separate)."
   },
   {
     "slug": "hill-country",
@@ -126,8 +136,8 @@
     "tags": [
       "hills"
     ],
-    "startTime": null,
-    "hotelsIncluded": null,
+    "startTime": "When you land (airport pickup)",
+    "hotelsIncluded": false,
     "stops": [
       "kandy",
       "ella"
@@ -208,7 +218,16 @@
       "currency": "USD",
       "basis": "per_person",
       "from": 39000,
-      "tiers": []
+      "tiers": [
+        {
+          "people": 1,
+          "total": 62000
+        },
+        {
+          "people": 2,
+          "total": 78000
+        }
+      ]
     },
     "featured": true,
     "order": 2,
@@ -244,7 +263,8 @@
       "horton",
       "ella",
       "cmb"
-    ]
+    ],
+    "_demo": "pricing.tiers are DEMO values for the client meeting (1 person ≈ 1.6× the per-person price, 2 people = 2×). Confirm with the owner. hotelsIncluded=false is a fact (hotels are separate)."
   },
   {
     "slug": "south-coast",
@@ -256,8 +276,8 @@
     "tags": [
       "beach"
     ],
-    "startTime": null,
-    "hotelsIncluded": null,
+    "startTime": "When you land (airport pickup)",
+    "hotelsIncluded": false,
     "stops": [
       "galle",
       "mirissa"
@@ -315,7 +335,16 @@
       "currency": "USD",
       "basis": "per_person",
       "from": 26000,
-      "tiers": []
+      "tiers": [
+        {
+          "people": 1,
+          "total": 42000
+        },
+        {
+          "people": 2,
+          "total": 52000
+        }
+      ]
     },
     "featured": true,
     "order": 3,
@@ -350,7 +379,8 @@
       "unawatuna",
       "koggala",
       "cmb"
-    ]
+    ],
+    "_demo": "pricing.tiers are DEMO values for the client meeting (1 person ≈ 1.6× the per-person price, 2 people = 2×). Confirm with the owner. hotelsIncluded=false is a fact (hotels are separate)."
   },
   {
     "slug": "wildlife-safari",
@@ -362,8 +392,8 @@
     "tags": [
       "wildlife"
     ],
-    "startTime": null,
-    "hotelsIncluded": null,
+    "startTime": "When you land (airport pickup)",
+    "hotelsIncluded": false,
     "stops": [
       "udawalawe",
       "yala"
@@ -430,7 +460,16 @@
       "currency": "USD",
       "basis": "per_person",
       "from": 32500,
-      "tiers": []
+      "tiers": [
+        {
+          "people": 1,
+          "total": 52000
+        },
+        {
+          "people": 2,
+          "total": 65000
+        }
+      ]
     },
     "featured": true,
     "order": 4,
@@ -464,7 +503,8 @@
       "udawalawe",
       "yala",
       "cmb"
-    ]
+    ],
+    "_demo": "pricing.tiers are DEMO values for the client meeting (1 person ≈ 1.6× the per-person price, 2 people = 2×). Confirm with the owner. hotelsIncluded=false is a fact (hotels are separate)."
   },
   {
     "slug": "complete-sri-lanka",
@@ -479,8 +519,8 @@
       "wildlife",
       "beach"
     ],
-    "startTime": null,
-    "hotelsIncluded": null,
+    "startTime": "When you land (airport pickup)",
+    "hotelsIncluded": false,
     "stops": [
       "sigiriya",
       "polonnaruwa",
@@ -608,7 +648,16 @@
       "currency": "USD",
       "basis": "per_person",
       "from": 65000,
-      "tiers": []
+      "tiers": [
+        {
+          "people": 1,
+          "total": 104000
+        },
+        {
+          "people": 2,
+          "total": 130000
+        }
+      ]
     },
     "featured": true,
     "order": 5,
@@ -650,6 +699,7 @@
       "galle",
       "mirissa",
       "cmb"
-    ]
+    ],
+    "_demo": "pricing.tiers are DEMO values for the client meeting (1 person ≈ 1.6× the per-person price, 2 people = 2×). Confirm with the owner. hotelsIncluded=false is a fact (hotels are separate)."
   }
 ]

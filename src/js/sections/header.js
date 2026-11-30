@@ -13,6 +13,7 @@ export function init(header) {
   mm.add(`${MQ.desktop}, ${MQ.mobile}`, () => {
     // Badge: slow constant spin, sped up (and reversed on scroll-up) by scroll velocity.
     const ring = header.querySelector('.badge-ring');
+    if (!ring) return;
     const spin = gsap.to(ring, { rotation: 360, duration: 24, ease: 'none', repeat: -1 });
     const settle = gsap.quickTo(spin, 'timeScale', { duration: 0.8, ease: 'power3.out' });
     ScrollTrigger.create({

@@ -2,15 +2,13 @@
 
 <header class="site-header" data-section="header">
   <div class="wrap flex h-header items-center justify-between gap-4">
-    <a href="{{links.home}}" class="badge">
+    <a href="{{links.home}}" class="brand">
+      <img class="brand-emblem" src="/brand/emblem.webp" alt="" width="128" height="128" />
+      <span class="brand-word">
+        <img class="brand-word-dark" src="/brand/wordmark.webp" alt="" width="660" height="86" />
+        <img class="brand-word-light" src="/brand/wordmark-light.webp" alt="" aria-hidden="true" width="660" height="86" />
+      </span>
       <span class="sr-only">{{t 'header.home' name=business.name}}</span>
-      <svg class="badge-ring" viewBox="0 0 100 100" aria-hidden="true">
-        <defs><path id="badge-path" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" /></defs>
-        <circle cx="50" cy="50" r="48" stroke-width="2" />
-        <circle cx="50" cy="50" r="29" stroke-width="1.2" />
-        <text><textPath href="#badge-path" textLength="228" lengthAdjust="spacing">{{t 'header.badge' name=business.name year=business.foundedYear}}</textPath></text>
-      </svg>
-      <span class="badge-mark" aria-hidden="true">Shen<br />Tours</span>
     </a>
 
     <nav class="site-nav" aria-label="{{t 'header.main'}}">

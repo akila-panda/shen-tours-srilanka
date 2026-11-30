@@ -179,6 +179,8 @@ const PHOTOS = {
   wmHaputaleFog: { alt: 'Tea fields in fog near Haputale', credit: 'Vyacheslav Argenberg, Wikimedia Commons, CC BY 4.0' },
   wmSlothBear: { alt: 'A sloth bear in Yala National Park', credit: 'Charles J. Sharp, Wikimedia Commons, CC BY-SA 4.0' },
   yalaLeopard2: { alt: 'A leopard crossing the road in Yala' },
+  wmBoulder: { alt: 'The boulder gardens below Sigiriya rock', credit: 'Cherubino, Wikimedia Commons, CC BY-SA 3.0' },
+  wmFrescoes: { alt: 'The painted maidens (apsaras) on the Sigiriya rock face', credit: 'Michael Gunther, Wikimedia Commons, CC BY-SA 4.0' },
   bends18: { alt: 'The 18 Bends hairpin road from above' },
   adamsPeakFog: { alt: "The Adam's Peak range in fog" },
   roadPoster: { src: '/media/road/poster-d.webp', srcset: '/media/road/poster-d.webp 1280w, /media/road/poster-hd.webp 1920w', alt: "A white car on a hill road through tea and forest in Sri Lanka's hill country" },
@@ -214,7 +216,9 @@ function pictureCredits() {
   );
   const files = ['partials', 'src/data', 'src/js/sections'].flatMap((d) => {
     const dir = resolve(root, d);
-    return readdirSync(dir).map((f) => readFileSync(resolve(dir, f), 'utf8'));
+    return readdirSync(dir)
+      .filter((f) => statSync(resolve(dir, f)).isFile())
+      .map((f) => readFileSync(resolve(dir, f), 'utf8'));
   });
   const text = files.join('\n');
   const seen = new Set();
@@ -300,14 +304,15 @@ const proj = (lat, lon) => [
   +(((lon - MAP.lon0) / (MAP.lon1 - MAP.lon0)) * MAP.w).toFixed(1),
   +(((MAP.lat1 - lat) / (MAP.lat1 - MAP.lat0)) * MAP.h).toFixed(1),
 ];
-const COAST = [
-  [9.83, 80.23], [9.55, 80.6], [9.27, 80.81], [8.95, 81.0], [8.57, 81.23], [8.2, 81.4], [7.92, 81.56], [7.72, 81.7],
-  [7.41, 81.83], [6.88, 81.84], [6.52, 81.7], [6.33, 81.5], [6.21, 81.33], [6.12, 81.12], [6.02, 80.79], [5.92, 80.59],
-  [5.94, 80.45], [6.03, 80.21], [6.14, 80.1], [6.42, 79.99], [6.58, 79.96], [6.93, 79.84], [7.21, 79.83], [7.58, 79.79],
-  [8.0, 79.82], [8.23, 79.73], [8.45, 79.85], [8.75, 79.92], [8.98, 79.9], [9.3, 80.05], [9.45, 80.15], [9.6, 80.05],
-  [9.66, 79.9], [9.72, 80.02], [9.81, 80.05],
-];
-// Catmull-Rom → cubic Bézier through points (closed or open).
+// Coastline: geoBoundaries (tools/fetch_geo.py), projected into the box.
+const COAST_PATH = (() => {
+  const file = resolve(root, 'src/data/geo/coast.json');
+  if (!existsSync(file)) return '';
+  return JSON.parse(readFileSync(file, 'utf8'))
+    .rings.map((r) => `M${r.map(([lon, lat]) => proj(lat, lon).join(',')).join('L')}Z`)
+    .join('');
+})();
+// Catmull-Rom → cubic Bézier through points (fallback when a road leg isn't cached).
 function smoothPath(pts, closed) {
   if (pts.length < 2) return '';
   const P = closed ? [pts[pts.length - 1], ...pts, pts[0], pts[1]] : [pts[0], ...pts, pts[pts.length - 1]];
@@ -320,24 +325,87 @@ function smoothPath(pts, closed) {
   }
   return closed ? `${d} Z` : d;
 }
-const COAST_PATH = smoothPath(COAST.map(([a, b]) => proj(a, b)), true);
-// Route map for a list of place keys (places.json). Consecutive duplicates are dropped.
+// Road legs (OSRM, tools/fetch_geo.py): { "a>b": { km, line: [[lon, lat], …] } }.
+const LEGS = (() => {
+  const file = resolve(root, 'src/data/geo/legs.json');
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).legs : {};
+})();
+function leg(a, b) {
+  if (LEGS[`${a}>${b}`]) return LEGS[`${a}>${b}`];
+  const r = LEGS[`${b}>${a}`];
+  return r ? { km: r.km, line: [...r.line].reverse() } : null;
+}
+// Google Maps directions for a list of place keys (names read better than coordinates there).
+const GMAPS_NAME = { cmb: 'Bandaranaike International Airport', horton: "World's End, Horton Plains National Park", yala: 'Yala National Park', udawalawe: 'Udawalawe National Park', minneriya: 'Minneriya National Park' };
+function gmapsDir(keys) {
+  const places = readJson('places');
+  const q = (k) => GMAPS_NAME[k] ?? `${places[k].name}, Sri Lanka`;
+  const list = keys.filter((k, i) => k !== keys[i - 1] && places[k]);
+  if (list.length < 2) return null;
+  const mid = list.slice(1, -1).slice(0, 9);
+  const u = new URLSearchParams({ api: '1', origin: q(list[0]), destination: q(list[list.length - 1]), travelmode: 'driving' });
+  if (mid.length) u.set('waypoints', mid.map(q).join('|'));
+  return `https://www.google.com/maps/dir/?${u.toString()}`;
+}
+const gmapsPlace = (key) => {
+  const places = readJson('places');
+  const p = places[key];
+  return p ? `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: GMAPS_NAME[key] ?? `${p.name}, Sri Lanka` }).toString()}` : null;
+};
+// Route map for a list of place keys: real road lines, one marker per place (a place visited
+// twice keeps one marker), labels placed so they don't collide, sizes scaled to the zoom.
 function routeMap(keys, D = (x) => x) {
   const places = readJson('places');
-  const stops = keys.filter((k, i) => k !== keys[i - 1] && places[k]).map((k, i) => {
+  const seq = keys.filter((k, i) => k !== keys[i - 1] && places[k]);
+  const order = [];
+  seq.forEach((k) => !order.includes(k) && order.push(k));
+  const stops = order.map((k, i) => {
     const [x, y] = proj(places[k].lat, places[k].lon);
-    return { key: k, name: D(places[k].name), x, y, n: i + 1, leftPct: ((x / MAP.w) * 100).toFixed(2), topPct: ((y / MAP.h) * 100).toFixed(2) };
+    return { key: k, name: D(places[k].name), x, y, n: i + 1 };
   });
-  // Zoom to the route (with room for labels), never tighter than a third of the island.
+  // Road path and distance per leg.
+  let km = 0;
+  const segs = [];
+  const legsOut = [];
+  for (let i = 1; i < seq.length; i++) {
+    const L = leg(seq[i - 1], seq[i]);
+    const pts = L ? L.line.map(([lon, lat]) => proj(lat, lon)) : [proj(places[seq[i - 1]].lat, places[seq[i - 1]].lon), proj(places[seq[i]].lat, places[seq[i]].lon)];
+    segs.push(`M${pts.map((p) => p.join(',')).join('L')}`);
+    if (L) km += L.km;
+    legsOut.push({ from: seq[i - 1], to: seq[i], km: L?.km ?? null });
+  }
+  // View box: the route plus room for labels, never tighter than a third of the island.
   const xs = stops.map((s) => s.x);
   const ys = stops.map((s) => s.y);
-  let [x0, x1, y0, y1] = [Math.min(...xs) - 50, Math.max(...xs) + 110, Math.min(...ys) - 50, Math.max(...ys) + 50];
-  const minW = MAP.w * 0.62;
-  const minH = MAP.h * 0.45;
+  let [x0, x1, y0, y1] = [Math.min(...xs) - 40, Math.max(...xs) + 40, Math.min(...ys) - 40, Math.max(...ys) + 40];
+  const minW = MAP.w * 0.6;
+  const minH = MAP.h * 0.42;
   if (x1 - x0 < minW) [x0, x1] = [(x0 + x1) / 2 - minW / 2, (x0 + x1) / 2 + minW / 2];
   if (y1 - y0 < minH) [y0, y1] = [(y0 + y1) / 2 - minH / 2, (y0 + y1) / 2 + minH / 2];
+  const k = Math.min(1, (x1 - x0) / MAP.w);
+  const fs = +(11 * Math.max(k, 0.55)).toFixed(2);
+  const r = +(6 * Math.max(k, 0.55)).toFixed(2);
+  // Labels: try right, left, above, below; keep the first that doesn't hit a placed label or marker.
+  const boxes = stops.map((s) => [s.x - r - 1, s.y - r - 1, s.x + r + 1, s.y + r + 1]);
+  const hit = (b) => boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+  stops.forEach((s) => {
+    const w = s.name.length * fs * 0.56 + fs * 0.4;
+    const h = fs * 1.1;
+    const g = r + fs * 0.35;
+    const cands = [
+      { lx: s.x + g, ly: s.y + fs * 0.36, anchor: 'start', box: [s.x + g, s.y - h / 2, s.x + g + w, s.y + h / 2] },
+      { lx: s.x - g, ly: s.y + fs * 0.36, anchor: 'end', box: [s.x - g - w, s.y - h / 2, s.x - g, s.y + h / 2] },
+      { lx: s.x, ly: s.y - g - fs * 0.2, anchor: 'middle', box: [s.x - w / 2, s.y - g - h, s.x + w / 2, s.y - g] },
+      { lx: s.x, ly: s.y + g + fs * 0.9, anchor: 'middle', box: [s.x - w / 2, s.y + g, s.x + w / 2, s.y + g + h] },
+    ];
+    const c = cands.find((cc) => !hit(cc.box)) ?? cands[0];
+    boxes.push(c.box);
+    Object.assign(s, { lx: +c.lx.toFixed(1), ly: +c.ly.toFixed(1), anchor: c.anchor });
+    x0 = Math.min(x0, c.box[0] - 6);
+    x1 = Math.max(x1, c.box[2] + 6);
+  });
   const vb = [x0, y0, x1 - x0, y1 - y0].map((v) => v.toFixed(0)).join(' ');
-  return { w: MAP.w, h: MAP.h, vb, coast: COAST_PATH, line: smoothPath(stops.map((s) => [s.x, s.y]), false), stops };
+  return { w: MAP.w, h: MAP.h, vb, fs, r, coast: COAST_PATH, line: segs.join(''), stops, km, legs: legsOut, gmaps: gmapsDir(keys) };
 }
 
 // Breadcrumb trail per page type.
@@ -396,6 +464,7 @@ function destPageContext(slug, tours, D, lang, waLink) {
     gallery: [...(d.loop ? [{ loop: d.loop }] : []), ...photos.map((k) => ({ photo: k }))],
     openLoop: ['sig8', 'minneriyaHerd', 'kandy3', 'nineArchPx', 'galle2', 'bch2'].includes(d.loop) ? d.loop : null,
     askUrl: waLink(`Hi Shen, I'd like to visit ${d.name}. Could you suggest a plan?`),
+    gmapsPlace: gmapsPlace(slug),
   };
 }
 
@@ -743,8 +812,8 @@ function context(pagePath) {
     // Sigiriya chapter 3: the path up, stop by stop (photos where we have a credited one).
     climbStops: [
       { n: 1, label: 'climb.s1', key: 'wmWaterGarden' },
-      { n: 2, label: 'climb.s2', key: null },
-      { n: 3, label: 'climb.s3', key: null },
+      { n: 2, label: 'climb.s2', key: 'wmBoulder' },
+      { n: 3, label: 'climb.s3', key: 'wmFrescoes' },
       { n: 4, label: 'climb.s4', key: 'wmLionsPaw' },
       { n: 5, label: 'climb.s5', key: 'sigiriya' },
     ],

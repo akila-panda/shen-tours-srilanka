@@ -31,15 +31,19 @@
     <aside class="dp-aside">
       <div class="dp-mapcard">
         <svg viewBox="{{map.vb}}" role="img" aria-label="{{t 'dp.mapLabel' name=(tr name)}}">
+          <rect class="routemap-sea" x="-200" y="-200" width="800" height="1000" />
           <path class="routemap-land" d="{{map.coast}}" />
           <path class="routemap-line" d="{{map.line}}" />
-          {{#each map.stops}}<g class="routemap-stop{{#if (eq n 2)}} is-on{{/if}}" transform="translate({{x}} {{y}})"><circle r="6" /><text x="10" y="4">{{name}}</text></g>{{/each}}
+          {{#each map.stops}}<g class="routemap-stop{{#if (eq n 2)}} is-on{{/if}}{{#if (eq key 'cmb')}} is-airport{{/if}}"><circle cx="{{x}}" cy="{{y}}" r="{{../map.r}}" /><text x="{{lx}}" y="{{ly}}" text-anchor="{{anchor}}" font-size="{{../map.fs}}">{{name}}</text></g>{{/each}}
         </svg>
-        <p class="dp-mapnote">{{#if drive}}{{t 'dp.driveNote' time=drive}}{{else}}{{t 'dp.driveAsk'}}{{/if}}</p>
+        <p class="dp-mapnote">{{#if drive}}{{t 'dp.driveNote' time=drive}}{{else}}{{t 'dp.driveAsk'}}{{/if}}{{#if map.km}} {{t 'dp.roadKm' km=map.km}}{{/if}}</p>
         <div class="dp-actions">
           <a class="btn-solid is-laterite" href="{{@root.links.transfers}}">{{t 'hero.bookTransfer'}}</a>
-          {{#if askUrl}}<a class="btn-line" href="{{askUrl}}">{{t 'dest.ask'}}</a>{{/if}}
+          {{#if map.gmaps}}<a class="btn-line" href="{{map.gmaps}}" target="_blank" rel="noopener">{{t 'dp.gmapsDir'}}</a>{{/if}}
+          {{#if gmapsPlace}}<a class="btn-line" href="{{gmapsPlace}}" target="_blank" rel="noopener">{{t 'dp.gmapsPlace'}}</a>{{/if}}
+          {{#if askUrl}}<a class="link-hand" href="{{askUrl}}">{{t 'dest.ask'}}</a>{{/if}}
         </div>
+        <p class="routemap-credit">{{t 'tp.mapCredit'}}</p>
       </div>
     </aside>
   </div>

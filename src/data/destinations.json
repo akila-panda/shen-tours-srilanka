@@ -47,12 +47,30 @@
       "placeholder": "Ancient stone ruins with a Buddha statue at Polonnaruwa",
       "key": "wmGalVihara"
     },
-    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "_source": "tagline/text/days/months: general park and site facts (UNESCO, Department of Wildlife Conservation); confirm wording with the owner",
     "area": "culture",
     "loop": null,
     "gallery": [
       "polonnaruwa",
       "galVihara"
+    ],
+    "tagline": "The medieval royal capital",
+    "text": "Sri Lanka's 11th–12th century royal capital and a UNESCO World Heritage Site: the rock-cut Buddhas of Gal Vihara, the Royal Palace and the great Parakrama Samudra reservoir.",
+    "days": "1 day",
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "sights": [
+      "Gal Vihara",
+      "Royal Palace and Council Chamber"
     ]
   },
   {
@@ -65,12 +83,25 @@
       "placeholder": "Two elephants on the grassland at Minneriya",
       "key": "wmGathering"
     },
-    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "_source": "tagline/text/days/months: general park and site facts (UNESCO, Department of Wildlife Conservation); confirm wording with the owner",
     "area": "wildlife",
     "loop": "minneriyaHerd",
     "gallery": [
       "minneriya",
       "wmMinneriyaTank"
+    ],
+    "tagline": "The Gathering of elephants",
+    "text": "A national park around an ancient reservoir. In the dry season, usually July to October, hundreds of wild elephants come to the grassland as the water recedes.",
+    "days": "Half a day",
+    "bestMonths": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "sights": [
+      "The Gathering",
+      "Minneriya reservoir"
     ]
   },
   {
@@ -148,7 +179,7 @@
       "placeholder": "A herd of elephants crossing green grassland at Udawalawe",
       "key": "wmUdaElephant"
     },
-    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "_source": "tagline/text/days/months: general park and site facts (UNESCO, Department of Wildlife Conservation); confirm wording with the owner",
     "area": "wildlife",
     "loop": null,
     "gallery": [
@@ -156,6 +187,27 @@
       "udaGrazing",
       "wmUdaCalf",
       "udaGrass"
+    ],
+    "tagline": "Wild elephants all year",
+    "text": "A national park around the Udawalawe reservoir, one of the most reliable places in Asia to see wild elephants, with the Elephant Transit Home where orphaned calves are fed.",
+    "days": "1 day",
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "sights": [
+      "Jeep safari",
+      "Elephant Transit Home"
     ]
   },
   {
@@ -168,13 +220,28 @@
       "placeholder": "A leopard walking along a dirt track in Yala",
       "key": "wmLeopard"
     },
-    "_source": "tagline/text/days/months: ceylonshentours.com destination guides, read 2026-11-30",
+    "_source": "tagline/text/days/months: general park and site facts (UNESCO, Department of Wildlife Conservation); confirm wording with the owner",
     "area": "wildlife",
     "loop": null,
     "gallery": [
       "yala",
       "yalaLeopard2",
       "wmSlothBear"
+    ],
+    "tagline": "Leopard country",
+    "text": "Sri Lanka's best-known national park, with one of the highest leopard densities in the world, plus sloth bears, elephants and coastal lagoons. Block 1 usually closes for part of September and October.",
+    "days": "1–2 days",
+    "bestMonths": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "sights": [
+      "Block 1 jeep safari",
+      "Leopards and sloth bears"
     ]
   },
   {

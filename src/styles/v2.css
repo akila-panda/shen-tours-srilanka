@@ -1791,3 +1791,72 @@
     opacity: 1;
   }
 }
+
+/* ---------- Official logo: header and footer ---------- */
+@layer components {
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: none;
+    text-decoration: none;
+  }
+  .brand-emblem {
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 0 2px var(--color-paper), 0 6px 16px -6px rgb(0 0 0 / 0.5);
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+  .brand:hover .brand-emblem {
+    transform: rotate(-6deg) scale(1.05);
+  }
+  .brand-word {
+    display: grid;
+  }
+  .brand-word img {
+    grid-area: 1 / 1;
+    width: auto;
+    height: 1.15rem;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+  @media (min-width: 768px) {
+    .brand-emblem {
+      width: 3.4rem;
+      height: 3.4rem;
+    }
+    .brand-word img {
+      height: 1.45rem;
+    }
+  }
+  @media (max-width: 359.98px) {
+    .brand-word {
+      display: none;
+    }
+  }
+  /* Over the dark hero / page openings the white wordmark shows; on paper the coloured one. */
+  .brand-word-light {
+    opacity: 0;
+  }
+  .js.has-hero:not(.past-hero) .brand-word-light {
+    opacity: 1;
+  }
+  .js.has-hero:not(.past-hero) .brand-word-dark {
+    opacity: 0;
+  }
+  .site-menu .brand-word-dark {
+    opacity: 0;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .footer-logo {
+    width: clamp(7.5rem, 14vw, 11rem);
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 0 0 1px var(--color-line-light);
+  }
+}

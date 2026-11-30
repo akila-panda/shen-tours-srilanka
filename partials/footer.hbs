@@ -2,7 +2,10 @@
 <footer id="contact" class="site-footer on-dark" data-section="footer">
   <div class="wrap pt-section">
     <div class="footer-cta">
-      <h2 class="footer-cta-title">{{t 'cta.title'}}</h2>
+      <div class="footer-brand">
+        <img class="footer-logo" src="/brand/shen-tours-logo.webp" alt="{{business.shortName}}: {{t 'footer.logoAlt'}}" width="640" height="640" loading="lazy" />
+        <h2 class="footer-cta-title">{{t 'cta.title'}}</h2>
+      </div>
       <div class="footer-cta-actions">
         {{#if quoteUrl}}<a class="btn-ticket" href="{{quoteUrl}}" data-trip-open>{{t 'header.plan'}}</a>{{/if}}
         <a class="btn-line" href="{{links.transfers}}" data-need-open="airport">{{t 'hero.bookTransfer'}}</a>

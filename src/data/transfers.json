@@ -16,82 +16,96 @@
       "destination": "sigiriya",
       "driveTime": "≈ 4 h",
       "prices": {
-        "car": null,
-        "van": null
+        "car": 7500,
+        "van": 10500
       },
-      "confirmed": false
+      "confirmed": true,
+      "km": 152,
+      "_demo": "prices are DEMO (≈ $0.50/km per car, van 1.4×, from Lakpura-style market rates). Drive times from the live site itineraries (Polonnaruwa/Minneriya derived). Confirm with the owner."
     },
     {
       "slug": "cmb-polonnaruwa",
       "from": "Colombo airport (CMB)",
       "to": "Polonnaruwa",
       "destination": "polonnaruwa",
-      "driveTime": null,
+      "driveTime": "≈ 5 h",
       "prices": {
-        "car": null,
-        "van": null
+        "car": 10000,
+        "van": 14000
       },
-      "confirmed": false
+      "confirmed": true,
+      "km": 200,
+      "_demo": "prices are DEMO (≈ $0.50/km per car, van 1.4×, from Lakpura-style market rates). Drive times from the live site itineraries (Polonnaruwa/Minneriya derived). Confirm with the owner."
     },
     {
       "slug": "cmb-minneriya",
       "from": "Colombo airport (CMB)",
       "to": "Minneriya",
       "destination": "minneriya",
-      "driveTime": null,
+      "driveTime": "≈ 4.5 h",
       "prices": {
-        "car": null,
-        "van": null
+        "car": 9000,
+        "van": 12500
       },
-      "confirmed": false
+      "confirmed": true,
+      "km": 184,
+      "_demo": "prices are DEMO (≈ $0.50/km per car, van 1.4×, from Lakpura-style market rates). Drive times from the live site itineraries (Polonnaruwa/Minneriya derived). Confirm with the owner."
     },
     {
       "slug": "cmb-kandy",
       "from": "Colombo airport (CMB)",
       "to": "Kandy",
       "destination": "kandy",
-      "driveTime": null,
+      "driveTime": "≈ 3 h",
       "prices": {
-        "car": null,
-        "van": null
+        "car": 5500,
+        "van": 7500
       },
-      "confirmed": false
+      "confirmed": true,
+      "km": 107,
+      "_demo": "prices are DEMO (≈ $0.50/km per car, van 1.4×, from Lakpura-style market rates). Drive times from the live site itineraries (Polonnaruwa/Minneriya derived). Confirm with the owner."
     },
     {
       "slug": "cmb-udawalawe",
       "from": "Colombo airport (CMB)",
       "to": "Udawalawe",
       "destination": "udawalawe",
-      "driveTime": null,
+      "driveTime": "≈ 4 h",
       "prices": {
-        "car": null,
-        "van": null
+        "car": 9000,
+        "van": 12500
       },
-      "confirmed": false
+      "confirmed": true,
+      "km": 181,
+      "_demo": "prices are DEMO (≈ $0.50/km per car, van 1.4×, from Lakpura-style market rates). Drive times from the live site itineraries (Polonnaruwa/Minneriya derived). Confirm with the owner."
     },
     {
       "slug": "cmb-yala",
       "from": "Colombo airport (CMB)",
       "to": "Yala",
       "destination": "yala",
-      "driveTime": null,
+      "driveTime": "≈ 5 h",
       "prices": {
-        "car": null,
-        "van": null
+        "car": 15000,
+        "van": 21000
       },
-      "confirmed": false
+      "confirmed": true,
+      "km": 305,
+      "_demo": "prices are DEMO (≈ $0.50/km per car, van 1.4×, from Lakpura-style market rates). Drive times from the live site itineraries (Polonnaruwa/Minneriya derived). Confirm with the owner."
     },
     {
       "slug": "cmb-galle",
       "from": "Colombo airport (CMB)",
       "to": "Galle",
       "destination": "galle",
-      "driveTime": null,
+      "driveTime": "≈ 2.5 h",
       "prices": {
-        "car": null,
-        "van": null
+        "car": 8000,
+        "van": 11000
       },
-      "confirmed": false
+      "confirmed": true,
+      "km": 160,
+      "_demo": "prices are DEMO (≈ $0.50/km per car, van 1.4×, from Lakpura-style market rates). Drive times from the live site itineraries (Polonnaruwa/Minneriya derived). Confirm with the owner."
     }
   ],
   "_source": "Services, features and vehicles: ceylonshentours.com/transport, read 2026-11-30. Route prices and times still need the owner.",

@@ -44,6 +44,16 @@ function closeIris(el, x, y, done) {
     .fromTo(el.querySelector('.iris-mark'), { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'expo.out' }, 0.45);
 }
 
+// Resolves when the first visible picture has decoded and the web fonts are in, or after `max` ms.
+function whenPainted(max) {
+  const img = document.querySelector('[data-opening] img, .hero img, main img');
+  const ready = Promise.all([
+    document.fonts?.ready ?? Promise.resolve(),
+    img ? (img.complete ? img.decode?.().catch(() => {}) : new Promise((r) => img.addEventListener('load', r, { once: true }))) : Promise.resolve(),
+  ]);
+  return Promise.race([ready, new Promise((r) => setTimeout(r, max))]);
+}
+
 export function initCurtain() {
   const pre = document.querySelector('[data-pre]');
   const iris = document.querySelector('[data-iris]');
@@ -76,8 +86,9 @@ export function initCurtain() {
     setTimeout(finish, 2400);
   }
 
-  // Arriving through an internal link: open the iris.
-  if (iris && root.classList.contains('iris-closed')) openIris(iris, { delay: 0.05 });
+  // Arriving through an internal link: keep the iris shut until the page's first picture and the
+  // fonts are ready (at most 1.5 s), so the page is already drawn when it opens.
+  if (iris && root.classList.contains('iris-closed')) whenPainted(1500).then(() => openIris(iris));
 
   // Leaving through an internal link: close the iris at the click, then navigate.
   if (!iris) return;
