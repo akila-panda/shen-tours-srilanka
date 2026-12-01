@@ -46,5 +46,8 @@
   .pre, .iris { position: fixed; inset: 0; z-index: 100; display: none; background-color: #16231b; }
   .is-preloading .pre, .iris-closed .iris { display: block; animation: curtain-safety 0s 4s forwards; }
   .iris-closing .iris { display: block; }
+  /* The emblem sits dead centre from the first paint (before the stylesheet loads). */
+  .iris-mark, .pre-mark { position: absolute; left: 50%; top: 50%; width: 6.6rem; height: 6.6rem; margin: -3.3rem 0 0 -3.3rem; border-radius: 50%; }
+  .iris-closed .iris-mark { opacity: 1; }
   @keyframes curtain-safety { to { visibility: hidden; } }
 </style>

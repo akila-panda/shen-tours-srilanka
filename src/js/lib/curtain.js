@@ -21,7 +21,7 @@ function openIris(el, { x = 50, y = 50, delay = 0 } = {}) {
   return gsap
     .timeline({ delay })
     .to(state, { r: maxR(), rot: 90, duration: 1.05, ease: 'power3.inOut', onUpdate: set })
-    .to(el.querySelector('.iris-mark, .pre-in'), { opacity: 0, scale: 0.9, duration: 0.3, ease: 'power2.in' }, 0)
+    .to(el.querySelector('.iris-mark, .pre-in'), { opacity: 0, duration: 0.35, ease: 'power2.in' }, 0)
     .add(() => {
       root.classList.remove('is-preloading', 'iris-closed');
       el.removeAttribute('style');
@@ -41,7 +41,7 @@ function closeIris(el, x, y, done) {
   gsap
     .timeline({ onComplete: done })
     .to(state, { r: 0, rot: 0, duration: 0.7, ease: 'power3.inOut', onUpdate: set })
-    .fromTo(el.querySelector('.iris-mark'), { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'expo.out' }, 0.45);
+    .fromTo(el.querySelector('.iris-mark'), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 0.45);
 }
 
 // Resolves when the first visible picture has decoded and the web fonts are in, or after `max` ms.
@@ -104,7 +104,7 @@ export function initCurtain() {
     try {
       sessionStorage.setItem('shen-iris', '1');
     } catch {}
-    closeIris(iris, (e.clientX / innerWidth) * 100 || 50, (e.clientY / innerHeight) * 100 || 50, () => {
+    closeIris(iris, 50, 50, () => {
       location.href = url.href;
     });
   });

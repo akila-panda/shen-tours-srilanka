@@ -1278,19 +1278,23 @@
   }
   .pre-mark,
   .iris-mark {
-    width: 6.6rem;
-    height: 6.6rem;
-    border-radius: var(--radius-pill);
-  }
-  .pre-mark {
-    grid-area: 1 / 1;
-    align-self: center;
-  }
-  .iris-mark {
     position: absolute;
     left: 50%;
     top: 50%;
-    translate: -50% -50%;
+    width: 6.6rem;
+    height: 6.6rem;
+    margin: -3.3rem 0 0 -3.3rem;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 0 3px var(--color-paper);
+  }
+  .pre-badge + .pre-mark {
+    position: static;
+    grid-area: 1 / 1;
+    align-self: center;
+    justify-self: center;
+    margin: 0;
+  }
+  .iris-mark {
     opacity: 0;
   }
   .pre-hand {

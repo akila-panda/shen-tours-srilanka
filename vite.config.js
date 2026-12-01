@@ -422,7 +422,7 @@ function crumbsFor(page, lang, tk, D) {
     return [home, { name: tk('nav.tours'), href: L.tours }, { name: D(t?.title ?? '') }];
   }
   if (page.type === 'guide') {
-    const g = readJson('guides').find((x) => x.slug === page.slug);
+    const g = readJson('articles').find((x) => x.slug === page.slug);
     return [home, { name: tk('gd.title'), href: L.guides }, { name: g?.[lang]?.title ?? '' }];
   }
   if (page.type === 'daytrip') {
@@ -739,7 +739,7 @@ function innerPages() {
         description: clip(tk('seo.tour.desc', { summary: D(t.summary ?? t.title), price: helpers.money(t.pricing.from, t.pricing.currency) }), 155),
       });
     }
-    for (const g of readJson('guides')) {
+    for (const g of readJson('articles')) {
       add('guide', `guides/${g.slug}`, { slug: g.slug, title: clip(`${g[lang].title} | Shen Tours`, 60), description: clip(g[lang].lead, 155) });
     }
     for (const town of readJson('daytrips').towns) {
@@ -784,7 +784,7 @@ function ogPhoto(pg) {
   if (t) return t.photo?.key;
   const d = readJson('destinations').find((x) => x.slug === pg.slug && pg.type === 'dest');
   if (d) return d.photo?.key;
-  const g = pg.type === 'guide' ? readJson('guides').find((x) => x.slug === pg.slug) : null;
+  const g = pg.type === 'guide' ? readJson('articles').find((x) => x.slug === pg.slug) : null;
   if (g) return g.photo;
   const town = pg.type === 'daytrip' ? readJson('daytrips').towns.find((x) => x.slug === pg.slug) : null;
   if (town) return town.photo;
@@ -975,12 +975,12 @@ function context(pagePath) {
       const L = readJson('legal');
       return { updated: L.updated, draft: L.draft, sections: L[page.type][lang], title: tk(page.type === 'privacy' ? 'lg.privacy' : 'lg.tos'), photo: page.type === 'privacy' ? 'wmHaputaleClouds' : 'wmBakers' };
     })() : null,
-    // Guides (doc 12): hub and article pages, content per language in src/data/guides.json.
-    guidesHub: page.type === 'guides' ? readJson('guides').map((g) => ({ ...g[lang], slug: g.slug, photo: g.photo, url: `${lang === 'pl' ? '/pl' : ''}/guides/${g.slug}/` })) : null,
+    // Guides (doc 12): hub and article pages, content per language in src/data/articles.json.
+    guidesHub: page.type === 'guides' ? readJson('articles').map((g) => ({ ...g[lang], slug: g.slug, photo: g.photo, url: `${lang === 'pl' ? '/pl' : ''}/guides/${g.slug}/` })) : null,
     guidePage: page.type === 'guide' ? (() => {
-      const g = readJson('guides').find((x) => x.slug === page.slug);
+      const g = readJson('articles').find((x) => x.slug === page.slug);
       if (!g) return null;
-      const others = readJson('guides').filter((x) => x.slug !== g.slug).map((x) => ({ ...x[lang], photo: x.photo, url: `${lang === 'pl' ? '/pl' : ''}/guides/${x.slug}/` }));
+      const others = readJson('articles').filter((x) => x.slug !== g.slug).map((x) => ({ ...x[lang], photo: x.photo, url: `${lang === 'pl' ? '/pl' : ''}/guides/${x.slug}/` }));
       return { ...g[lang], slug: g.slug, photo: g.photo, loop: g.loop, months: g.months, others, tours: tours.filter((t) => g.tours.includes(t.slug)),
         jsonLd: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: g[lang].title, description: g[lang].lead, inLanguage: lang, dateModified: '2026-11-30', author: { '@type': 'Organization', name: business.name } }).replace(/</g, '\\u003c') };
     })() : null,

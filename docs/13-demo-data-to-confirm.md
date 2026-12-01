@@ -16,7 +16,7 @@ them with the owner, then remove the `_demo` notes.
 Facts, not demo: hotels are not included (live site), road distances (OpenStreetMap via OSRM).
 | `src/data/daytrips.json` | Pickup towns (Colombo, Negombo, Kandy, Galle) and the trip ideas | Based on the live site's day tours (Colombo, Galle, Kandy, Sigiriya) and the base near the airport | Confirm which towns Shen picks up from |
 | `src/data/legal.json` | Privacy policy and terms of service | Drafts (shown with a "draft" note) | Owner to review; payment and cancellation terms point to the booking confirmation |
-| `src/data/guides.json` | ETA facts | Free tourist ETA for 40 countries incl. Poland since 25 May 2026, 30 days, double entry | Travel press; check eta.gov.lk before launch |
+| `src/data/articles.json` | ETA facts | Free tourist ETA for 40 countries incl. Poland since 25 May 2026, 30 days, double entry | Travel press; check eta.gov.lk before launch |
 
 ## Booking request form
 
