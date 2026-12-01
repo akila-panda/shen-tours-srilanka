@@ -1,15 +1,25 @@
-<!-- Trust strip: confirmed facts only, as one slow line. Static and wrapped without JS or with reduced motion. -->
-<section class="trust" aria-label="{{t 'trust.label'}}" data-section="trust">
-  <div class="trust-track" data-trust-track>
-    <ul class="trust-list">
-      <li>{{t 'trust.since' year=business.foundedYear}}</li>
-      <li>{{t 'trust.private'}}</li>
-      <li>{{t 'trust.group' min=business.groupSize.min max=business.groupSize.max}}</li>
-      {{#if business.stats.travellers}}<li>{{t 'trust.travellers' n=business.stats.travellers}}</li>{{/if}}
-      {{#if business.booking.replyTime}}<li>{{t 'trust.reply' time=(tr business.booking.replyTime)}}</li>{{/if}}
-      <li>{{t 'trust.insurance'}}</li>
-      {{#if business.sltdaNumber}}<li>{{t 'trust.sltda' n=business.sltdaNumber}}</li>{{/if}}
-      {{#if business.socials.tripadvisor}}<li><a href="{{business.socials.tripadvisor}}" rel="noopener">{{t 'trust.ta'}}</a></li>{{/if}}
+<!-- Trust strip as a stretch of road: facts painted on the tarmac, roadside kilometre posts with the
+     real road distance from Colombo airport, and a lane line that runs with the scroll. Without JS
+     or with reduced motion it is a still, wrapped strip. -->
+<section class="road" aria-label="{{t 'trust.label'}}" data-section="trust">
+  <span class="road-edge is-top" aria-hidden="true"></span>
+  <span class="road-lane" aria-hidden="true" data-road-lane></span>
+  <div class="road-track" data-trust-track>
+    <ul class="road-list">
+      <li class="road-post" aria-hidden="true"><span class="road-post-cap"></span><b>CMB</b><small>0 km</small></li>
+      <li class="road-fact">{{t 'trust.since' year=business.foundedYear}}</li>
+      <li class="road-fact">{{t 'trust.private'}}</li>
+      {{#each roadPosts}}{{#if (eq @index 0)}}<li class="road-post"><span class="road-post-cap" aria-hidden="true"></span><b>{{name}}</b><small>{{km}} km</small></li>{{/if}}{{/each}}
+      <li class="road-fact">{{t 'trust.group' min=business.groupSize.min max=business.groupSize.max}}</li>
+      {{#if business.stats.travellers}}<li class="road-fact">{{t 'trust.travellers' n=business.stats.travellers}}</li>{{/if}}
+      {{#each roadPosts}}{{#if (eq @index 1)}}<li class="road-post"><span class="road-post-cap" aria-hidden="true"></span><b>{{name}}</b><small>{{km}} km</small></li>{{/if}}{{/each}}
+      {{#if business.booking.replyTime}}<li class="road-fact">{{t 'trust.reply' time=(tr business.booking.replyTime)}}</li>{{/if}}
+      <li class="road-fact">{{t 'trust.insurance'}}</li>
+      {{#each roadPosts}}{{#if (eq @index 2)}}<li class="road-post"><span class="road-post-cap" aria-hidden="true"></span><b>{{name}}</b><small>{{km}} km</small></li>{{/if}}{{/each}}
+      {{#if business.sltdaNumber}}<li class="road-fact">{{t 'trust.sltda' n=business.sltdaNumber}}</li>{{/if}}
+      {{#if business.socials.tripadvisor}}<li class="road-fact is-link"><a href="{{business.socials.tripadvisor}}" rel="noopener">{{t 'trust.ta'}}</a></li>{{/if}}
+      {{#each roadPosts}}{{#if (gt @index 2)}}<li class="road-post"><span class="road-post-cap" aria-hidden="true"></span><b>{{name}}</b><small>{{km}} km</small></li>{{/if}}{{/each}}
     </ul>
   </div>
+  <span class="road-edge is-bottom" aria-hidden="true"></span>
 </section>

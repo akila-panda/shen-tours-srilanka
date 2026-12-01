@@ -1002,6 +1002,8 @@ function context(pagePath) {
       };
     })() : null,
     heroMap: !page.type ? heroMapContext(tours, D, tk, lang) : null,
+    // Trust strip ("the road"): roadside kilometre posts with real road distances from the airport.
+    roadPosts: !page.type ? HERO_PINS.map((p) => ({ name: D(readJson('places')[p.key].name), km: leg('cmb', p.key)?.km ?? null })).filter((p) => p.km) : [],
     // Hero quotes: short exact sentences from real reviews (reviews.json → quotes), interleaved by guest.
     heroQuotes: (() => {
       const rs = readJson('reviews').filter((r) => r.quotes?.length);
