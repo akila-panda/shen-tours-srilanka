@@ -1860,3 +1860,520 @@
     box-shadow: 0 0 0 1px var(--color-line-light);
   }
 }
+
+/* ---------- Homepage hero: the Living Map ---------- */
+@layer components {
+  .hm {
+    position: relative;
+    overflow: hidden;
+    padding-block: calc(var(--spacing-header) + clamp(1.5rem, 4vw, 3rem)) clamp(2.5rem, 5vw, 4rem);
+    background:
+      radial-gradient(60% 70% at 78% 50%, var(--color-wash) 0%, transparent 70%),
+      linear-gradient(180deg, var(--color-paper) 0%, var(--color-wash) 100%);
+  }
+  .hm::before {
+    /* faint ruled-paper texture: the Road Book's notebook */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom, transparent 0 35px, var(--color-rule) 35px 36px);
+    opacity: 0.35;
+    mask: linear-gradient(90deg, #000 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hm-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .hm {
+      padding-block: calc(var(--spacing-header) + 1.25rem) 1.5rem;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+    }
+    .hm-grid {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+  }
+  .hm-copy {
+    display: grid;
+    justify-items: start;
+    gap: 0.95rem;
+  }
+  .hm-hello {
+    font-size: var(--text-hand-lg);
+    line-height: 1;
+    rotate: -2deg;
+  }
+  .hm-title {
+    max-width: 13ch;
+    font-size: clamp(2.8rem, 5.1vw, 5rem);
+    line-height: 0.88;
+    color: var(--color-ink);
+  }
+  html[lang='pl'] .hm-title {
+    max-width: 15ch;
+    font-size: clamp(2.4rem, 4.2vw, 4.1rem);
+  }
+  .hm-lead {
+    max-width: 34rem;
+    font-size: var(--text-body-lg);
+    color: var(--color-ink-soft);
+  }
+  .hm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 0.4rem;
+  }
+  .hm-cta {
+    min-height: 3.2rem;
+    padding-inline: 1.4rem;
+    font-size: 1.05rem;
+  }
+  .hm-cta svg {
+    transition: translate var(--duration-base) var(--ease-out-expo);
+  }
+  .hm-cta:hover svg {
+    translate: 4px 0;
+  }
+  .hm-plan {
+    font-size: var(--text-hand);
+  }
+  .hm-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+  .hm-trust li {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-paper);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .hm-quote {
+    max-width: 30rem;
+    padding: 0.9rem 1.1rem;
+    border-left: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-paper);
+    box-shadow: 0 1px 0 var(--color-line), 0 14px 30px -24px rgb(22 35 27 / 0.5);
+  }
+  .hm-quote blockquote {
+    font-family: var(--font-hand);
+    font-size: var(--text-hand);
+    line-height: 1.3;
+    color: var(--color-ballpoint);
+  }
+  .hm-quote figcaption {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--color-ink-soft);
+  }
+  .hm-clock {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+  .hm-clock-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-tea);
+    box-shadow: 0 0 0 0 rgb(75 122 79 / 0.5);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hm-clock-dot {
+      animation: hm-pulse 2.4s var(--ease-out) infinite;
+    }
+    @keyframes hm-pulse {
+      70% { box-shadow: 0 0 0 0.6rem rgb(75 122 79 / 0); }
+      100% { box-shadow: 0 0 0 0 rgb(75 122 79 / 0); }
+    }
+  }
+
+  /* Stage */
+  .hm-stage {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: center;
+    min-width: 0;
+  }
+  .hm-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .hm-chips .chip {
+    min-height: 2.4rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.85rem;
+  }
+  .hm-chips-label {
+    margin-right: 0.3rem;
+    font-size: var(--text-hand);
+  }
+  .hm-side {
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+  }
+  @media (min-width: 1024px) {
+    .hm-stage {
+      grid-template-columns: auto auto;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1rem, 2.5vw, 2.5rem);
+    }
+    .hm-side {
+      justify-items: start;
+      max-width: 15rem;
+    }
+    .hm-chips {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .hm-chips-label {
+      margin: 0 0 0.2rem;
+    }
+  }
+  .hm-map {
+    position: relative;
+    height: min(calc(100svh - var(--spacing-header) - 4.5rem), 48rem);
+    min-height: 26rem;
+    aspect-ratio: 360 / 600;
+    max-width: 100%;
+  }
+  .hm-map-in {
+    position: absolute;
+    inset: 0;
+  }
+  .hm-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .hm-land {
+    fill: var(--color-paper);
+  }
+  .hm-coast {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .hm-route {
+    fill: none;
+    stroke: var(--color-laterite);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+  .hm-route.is-on {
+    opacity: 1;
+  }
+  .hm-aline {
+    fill: none;
+    stroke: var(--color-ballpoint);
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+  .is-airport .hm-aline {
+    opacity: 0.8;
+  }
+  .hm-cmb circle {
+    fill: var(--color-ink);
+    stroke: var(--color-paper);
+    stroke-width: 2;
+  }
+  .hm-cmb-label {
+    position: absolute;
+    translate: -104% -135%;
+    font-size: var(--text-hand);
+    white-space: nowrap;
+    rotate: -6deg;
+  }
+  .hm-van {
+    opacity: 0;
+  }
+  .hm-van.is-on {
+    opacity: 1;
+  }
+  .is-airport .hm-van {
+    opacity: 0;
+  }
+
+  /* Photo pins */
+  .hm-pin {
+    position: absolute;
+    left: var(--l);
+    top: var(--t);
+    z-index: 1;
+    translate: -50% -50%;
+    transition: filter var(--duration-base) var(--ease-out);
+  }
+  .hm-pin:hover,
+  .hm-pin:focus-within {
+    z-index: 3;
+  }
+  .hm-pin.is-dim {
+    filter: grayscale(0.85) opacity(0.45);
+  }
+  .hm-pin-link {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+  .hm-pin-photo {
+    display: block;
+    width: clamp(2.6rem, 4.4vw, 3.6rem);
+    aspect-ratio: 1;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    border: 3px solid var(--color-paper);
+    box-shadow: 0 8px 18px -8px rgb(22 35 27 / 0.55);
+    transition: scale var(--duration-base) var(--ease-out-expo), border-color var(--duration-fast) var(--ease-out);
+  }
+  .hm-pin-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hm-pin.is-pass .hm-pin-photo,
+  .hm-pin-link:hover .hm-pin-photo,
+  .hm-pin-link:focus-visible .hm-pin-photo {
+    scale: 1.25;
+    border-color: var(--color-laterite);
+  }
+  .hm-pin-name {
+    padding: 0.05rem 0.45rem;
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.9);
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 0.74rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+  .hm-pin-card {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.5rem);
+    display: grid;
+    gap: 0.15rem;
+    min-width: 11rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--radius-md);
+    background: var(--color-paper);
+    box-shadow: 0 14px 30px -14px rgb(22 35 27 / 0.55);
+    text-align: center;
+    translate: -50% 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-fast) var(--ease-out), translate var(--duration-base) var(--ease-out-expo);
+  }
+  .hm-pin-card .hand {
+    font-size: 1.1rem;
+    line-height: 1.1;
+  }
+  .hm-pin-card small {
+    font-size: 0.74rem;
+    color: var(--color-ink-soft);
+  }
+  .hm-pin-link:hover .hm-pin-card,
+  .hm-pin-link:focus-visible .hm-pin-card {
+    opacity: 1;
+    translate: -50% 0;
+  }
+
+  .hm-times li {
+    position: absolute;
+    translate: 12px -150%;
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-ballpoint);
+    color: var(--color-paper);
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 0.72rem;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+    z-index: 2;
+  }
+  .is-airport .hm-times li {
+    opacity: 1;
+  }
+
+  .hm-card {
+    width: 100%;
+    min-width: 13rem;
+  }
+  .hm-card-in {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: 0 20px 40px -24px rgb(22 35 27 / 0.7);
+  }
+  .hm-card-in[hidden] {
+    display: none;
+  }
+  .hm-card-kicker {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ticket-yellow);
+  }
+  .hm-card-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.6rem;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .hm-card-link {
+    margin-top: 0.3rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-underline-offset: 0.2em;
+  }
+
+  .hm-strip {
+    display: none;
+  }
+  @media (max-width: 1023.98px) {
+    .hm-copy {
+      justify-items: center;
+      text-align: center;
+    }
+    .hm-title,
+    .hm-lead {
+      margin-inline: auto;
+    }
+    .hm-actions,
+    .hm-trust {
+      justify-content: center;
+    }
+    .hm-quote {
+      text-align: left;
+    }
+    .hm-map {
+      height: min(68svh, 36rem);
+    }
+    .hm-side {
+      display: contents;
+    }
+    .hm-chips { order: 1; }
+    .hm-map { order: 2; }
+    .hm-card { order: 3; max-width: 22rem; }
+    .hm-strip { order: 4; }
+    .hm-pin-name {
+      display: none;
+    }
+    .hm-pin-card {
+      display: none;
+    }
+    .hm-strip {
+      display: flex;
+      gap: 0.6rem;
+      width: calc(100% + 2 * var(--spacing-gutter));
+      margin-inline: calc(-1 * var(--spacing-gutter));
+      padding: 0.2rem var(--spacing-gutter) 0.4rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .hm-strip li {
+      flex: none;
+      scroll-snap-align: start;
+    }
+    .hm-strip a {
+      display: grid;
+      gap: 0.3rem;
+      width: 7.5rem;
+      text-decoration: none;
+      font-family: var(--font-ticket);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .hm-strip img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+    .hm-strip a.is-on img {
+      outline: 3px solid var(--color-laterite);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Living Map: phone trims */
+@layer components {
+  @media (max-width: 519.98px) {
+    .header-actions .header-cta {
+      display: none;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .hm-quote,
+    .hm-cmb-label,
+    .hm-chips-label {
+      display: none;
+    }
+    .hm-trust {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+      justify-content: flex-start;
+    }
+    .hm-trust li {
+      flex: none;
+    }
+    .hm-title {
+      font-size: clamp(2.5rem, 11vw, 3.4rem);
+    }
+    html[lang='pl'] .hm-title {
+      font-size: clamp(2.1rem, 9vw, 2.9rem);
+    }
+    .hm-map {
+      height: min(60svh, 30rem);
+    }
+  }
+}

@@ -1,40 +1,5 @@
-      <!-- 2. Hero (Moment 1 "the road" replaces the photo with a scroll sequence in R3) -->
-      <section class="hero" data-section="hero" aria-labelledby="hero-title">
-        <div class="hero-photo" data-hero-photo>
-          <div class="hero-frame" data-hero-frame>
-            <picture>
-              <source media="(max-width: 767.98px)" srcset="/media/road/poster-m.webp" width="540" height="960" />
-              <img src="/media/road/poster-d.webp" srcset="/media/road/poster-d.webp 1280w, /media/road/poster-hd.webp 1920w" sizes="100vw" alt="{{t 'hero.alt'}}" width="1280" height="720" fetchpriority="high" />
-            </picture>
-            <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
-          </div>
-        </div>
-        <div class="hero-cue" data-hero-cue aria-hidden="true">
-          <span class="hero-road"><i data-hero-road></i></span>
-          <span class="hand">{{t 'hero.cue'}}</span>
-        </div>
-        <p class="hero-caption hand" data-hero-caption aria-hidden="true"><span>{{t 'hero.cap1'}}</span><span>{{t 'hero.cap2'}}</span><span>{{t 'hero.cap3'}}</span></p>
-        <p class="note hero-note" data-hero-note>
-          <span class="hero-note-from">{{t 'hero.noteFrom'}}</span>
-          <b>{{money business.fromPricePerPersonPerDay business.currency}}</b>
-          <span>{{t 'hero.noteUnit'}}</span>
-        </p>
-        <div class="hero-slab">
-          <div class="wrap hero-slab-grid">
-            <div>
-              <h1 id="hero-title" class="hero-title" data-hero-title><span>{{t 'hero.h1a'}}</span><span>{{t 'hero.h1b'}}</span></h1>
-              <div class="hero-foot">
-                <p>{{t 'hero.lead'}}</p>
-                <div class="hero-foot-links">
-                  <a href="#book" class="btn-ticket hero-mobile-cta" data-need-open="airport">{{t 'hero.bookTransfer'}}</a>
-                  <a href="#tours" class="link-hand">{{t 'hero.routes'}}</a>
-                </div>
-              </div>
-            </div>
-            {{> booking-box}}
-          </div>
-        </div>
-      </section>
+      <!-- 2. Hero: the Living Map (partials/hero-map.hbs) -->
+      {{> hero-map}}
 
       {{> h-trust}}
       {{> h-book}}

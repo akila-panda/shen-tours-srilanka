@@ -541,6 +541,57 @@ function planLegs() {
   return JSON.stringify(out);
 }
 
+// Homepage hero (the Living Map): island, photo pins, one continuous road path per tour (the van
+// drives it), and the airport lines with confirmed drive times.
+const HERO_PINS = [
+  { key: 'sigiriya', photo: 'sigiriyaSunset', note: 'hm.n.sigiriya' },
+  { key: 'kandy', photo: 'tooth', note: 'hm.n.kandy' },
+  { key: 'ella', photo: 'nineArchField', note: 'hm.n.ella' },
+  { key: 'yala', photo: 'yalaLeopard2', note: 'hm.n.yala' },
+  { key: 'galle', photo: 'galleFort', note: 'hm.n.galle' },
+  { key: 'mirissa', photo: 'wmStilt', note: 'hm.n.mirissa' },
+];
+const HERO_ROUTES = [
+  ['loop', 'complete-sri-lanka', 'hm.loop'],
+  ['culture', 'cultural-triangle', 'dest.culture'],
+  ['hills', 'hill-country', 'dest.hills'],
+  ['wildlife', 'wildlife-safari', 'dest.wildlife'],
+  ['beach', 'south-coast', 'dest.coast'],
+];
+function roadPath(keys) {
+  const places = readJson('places');
+  const seq = keys.filter((k, i) => k !== keys[i - 1] && places[k]);
+  const pts = [];
+  for (let i = 1; i < seq.length; i++) {
+    const L = leg(seq[i - 1], seq[i]);
+    const line = L ? L.line.map(([lon, lat]) => proj(lat, lon)) : [proj(places[seq[i - 1]].lat, places[seq[i - 1]].lon), proj(places[seq[i]].lat, places[seq[i]].lon)];
+    pts.push(...(i === 1 ? line : line.slice(1)));
+  }
+  return pts.length ? `M${pts.map((p) => p.join(',')).join('L')}` : '';
+}
+function heroMapContext(tours, D, tk, lang) {
+  const places = readJson('places');
+  const dests = readJson('destinations');
+  const P = lang === 'pl' ? '/pl' : '';
+  const pct = ([x, y]) => ({ left: ((x / MAP.w) * 100).toFixed(2), top: ((y / MAP.h) * 100).toFixed(2) });
+  const pins = HERO_PINS.map((p) => {
+    const d = dests.find((x) => x.slug === p.key);
+    const xy = proj(places[p.key].lat, places[p.key].lon);
+    return { ...p, ...pct(xy), x: xy[0], y: xy[1], name: D(places[p.key].name), note: tk(p.note), url: `${P}/destinations/${p.key}/`, best: monthRange(d?.bestMonths, lang), tourCount: tours.filter((t) => t.stops?.includes(p.key)).length };
+  });
+  const routes = HERO_ROUTES.map(([key, slug, label]) => {
+    const t = tours.find((x) => x.slug === slug);
+    return { key, label: tk(label), path: roadPath(t?.route ?? []), stops: (t?.route ?? []).join(' '), title: t ? D(t.title) : '', days: t?.durationDays, nights: t ? t.durationDays - 1 : 0, url: t ? `${P}/tours/${t.slug}/` : '#' };
+  });
+  const cmb = proj(places.cmb.lat, places.cmb.lon);
+  const pinKeys = HERO_PINS.map((p) => p.key);
+  const airport = readJson('transfers').routes.filter((r) => places[r.destination] && pinKeys.includes(r.destination)).map((r) => {
+    const xy = proj(places[r.destination].lat, places[r.destination].lon);
+    return { key: r.destination, path: roadPath(['cmb', r.destination]), time: r.driveTime ? D(r.driveTime) : null, x: xy[0], y: xy[1], name: D(places[r.destination].name) };
+  });
+  return { w: MAP.w, h: MAP.h, coast: COAST_PATH, pins, routes, airport, cmb: { x: cmb[0], y: cmb[1], ...pct(cmb) } };
+}
+
 // Header / footer link targets for a language. A page that isn't built yet points at the homepage.
 function siteLinks(lang) {
   const P = lang === 'pl' ? '/pl' : '';
@@ -950,6 +1001,8 @@ function context(pagePath) {
         others: readJson('daytrips').towns.filter((x) => x.slug !== town.slug).map((x) => ({ ...x, url: `${lang === 'pl' ? '/pl' : ''}/day-trips/${x.slug}/` })),
       };
     })() : null,
+    heroMap: !page.type ? heroMapContext(tours, D, tk, lang) : null,
+    heroQuote: (() => { const r = readJson('reviews')[0]; return r ? { text: 'As two female tourists we always felt extremely safe with Shen.', author: r.author, url: r.sourceUrl } : null; })(),
     // Tour detail page (doc 12, P1).
     tourPage: page.type === 'tour' ? tourPageContext(tours.find((t) => t.slug === page.slug), tours, D, lang) : null,
     monthOptions: Array.from({ length: 12 }, (_, i) => {
@@ -1068,6 +1121,8 @@ const helpers = {
   eq: (a, b) => a === b,
   gt: (a, b) => a > b,
   inc: (n) => Number(n) + 1,
+  pctX: (x) => ((x / 360) * 100).toFixed(2),
+  pctY: (y) => ((y / 600) * 100).toFixed(2),
   odd: (n) => n % 2 === 1,
   initials: (name) => String(name ?? '').split(/\s+/).map((w) => w[0]).slice(0, 2).join(''),
   firstName: (name) => String(name ?? '').split(/\s+/)[0],

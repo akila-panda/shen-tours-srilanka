@@ -1,0 +1,103 @@
+<!-- Homepage hero: the Living Map. The island draws itself, the van drives Shen's real routes,
+     photo pins open each place, chips switch the route. Content and links work without JS. -->
+{{#with heroMap}}
+<section class="hm" data-section="heromap" aria-labelledby="hero-title">
+  <div class="wrap hm-grid">
+    <div class="hm-copy">
+      <p class="hm-hello hand" data-hm-reveal>{{t 'hm.hello'}}</p>
+      <h1 id="hero-title" class="hm-title" data-hm-title>{{t 'hm.h1'}}</h1>
+      <p class="hm-lead" data-hm-reveal>{{t 'hm.lead'}}</p>
+      <div class="hm-actions" data-hm-reveal>
+        <a class="btn-solid is-laterite hm-cta" href="{{@root.links.tours}}">{{t 'hm.find'}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+        <a class="btn-line" href="{{@root.links.transfers}}">{{t 'hm.pickup'}}</a>
+        <a class="link-hand hm-plan" href="{{@root.links.plan}}">{{t 'hm.plan'}}</a>
+      </div>
+      <ul class="hm-trust" data-hm-reveal>
+        <li>{{t 'trust.since' year=@root.business.foundedYear}}</li>
+        <li>{{t 'trust.group' min=@root.business.groupSize.min max=@root.business.groupSize.max}}</li>
+        {{#if @root.business.booking.replyTime}}<li>{{t 'trust.reply' time=(tr @root.business.booking.replyTime)}}</li>{{/if}}
+      </ul>
+      {{#with @root.heroQuote}}
+      <figure class="hm-quote" data-hm-reveal>
+        <blockquote>“{{text}}”</blockquote>
+        <figcaption>{{author}}{{#if url}} · <a href="{{url}}" rel="noopener">Tripadvisor</a>{{/if}}</figcaption>
+      </figure>
+      {{/with}}
+      <p class="hm-clock" data-hm-clock data-tpl="{{t 'hm.clock'}}" aria-live="off"><span class="hm-clock-dot" aria-hidden="true"></span><span data-hm-clock-text>{{t 'hm.clockStatic'}}</span></p>
+    </div>
+
+    <div class="hm-stage">
+      <div class="hm-side">
+      <div class="hm-chips" role="group" aria-label="{{t 'hm.show'}}" data-hm-chips>
+        <span class="hm-chips-label hand" aria-hidden="true">{{t 'hm.show'}}</span>
+        {{#each routes}}<button type="button" class="chip" data-hm-route="{{key}}" aria-pressed="{{#if @first}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}
+        <button type="button" class="chip" data-hm-route="airport" aria-pressed="false">{{t 'hm.airport'}}</button>
+      </div>
+        <div class="hm-card" data-hm-card aria-live="polite">
+        {{#each routes}}
+        <div class="hm-card-in{{#if @first}} is-on{{/if}}" data-hm-cardfor="{{key}}"{{#unless @first}} hidden{{/unless}}>
+          <p class="hm-card-kicker">{{tn 'tours.days' days}} · {{tn 'tours.nights' nights}}</p>
+          <p class="hm-card-title">{{title}}</p>
+          <a class="hm-card-link" href="{{url}}">{{t 'tours2.details'}} →</a>
+        </div>
+        {{/each}}
+        <div class="hm-card-in" data-hm-cardfor="airport" hidden>
+          <p class="hm-card-kicker">{{t 'hm.airportKicker'}}</p>
+          <p class="hm-card-title">{{t 'nav.transfers'}}</p>
+          <a class="hm-card-link" href="{{@root.links.transfers}}">{{t 'hero.bookTransfer'}} →</a>
+        </div>
+        </div>
+      </div>
+
+      <div class="hm-map" data-hm-map>
+        <div class="hm-map-in" data-hm-parallax>
+          <svg class="hm-svg" viewBox="0 0 {{w}} {{h}}" role="img" aria-label="{{t 'hm.mapLabel'}}">
+            <defs>
+              <radialGradient id="hm-sea" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="var(--color-ticket-blue)" stop-opacity=".95" /><stop offset="1" stop-color="var(--color-ticket-blue)" stop-opacity="0" /></radialGradient>
+              <filter id="hm-shadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#16231b" flood-opacity=".18" /></filter>
+            </defs>
+            <ellipse cx="200" cy="330" rx="230" ry="330" fill="url(#hm-sea)" />
+            <path class="hm-land" d="{{coast}}" filter="url(#hm-shadow)" data-hm-land />
+            <path class="hm-coast" d="{{coast}}" data-hm-coast />
+            <g class="hm-airport-lines" data-hm-airport>
+              {{#each airport}}<path class="hm-aline" d="{{path}}" data-hm-aline="{{key}}" />{{/each}}
+            </g>
+            {{#each routes}}<path class="hm-route{{#if @first}} is-on{{/if}}" d="{{path}}" data-hm-path="{{key}}" data-stops="{{stops}}" />{{/each}}
+            <g class="hm-cmb" transform="translate({{cmb.x}} {{cmb.y}})"><circle r="7" /><path d="M-4 1 4-3 3-1 0 0 2 4 1 4-1 1-3 2-3 1-1 0-4-1z" fill="var(--color-paper)" transform="scale(.9) rotate(-20)" /></g>
+            <g class="hm-van" data-hm-van aria-hidden="true">
+              <g transform="scale(1.5) translate(-7 -4)">
+                <rect width="14" height="8" rx="2.4" fill="#c9ced3" stroke="#16231b" stroke-width=".9" />
+                <rect x="9.6" y="1.1" width="3.2" height="5.8" rx="1.2" fill="#2a3a46" />
+                <rect x="2" y="1.4" width="6.6" height="5.2" rx="1" fill="#e9ecef" />
+                <rect x="12.4" y="-.8" width="1.4" height="1.2" rx=".4" fill="#16231b" /><rect x="12.4" y="7.6" width="1.4" height="1.2" rx=".4" fill="#16231b" />
+              </g>
+            </g>
+          </svg>
+
+          <p class="hm-cmb-label hand" style="left: {{cmb.left}}%; top: {{cmb.top}}%">{{t 'hm.cmb'}}</p>
+
+          <ul class="hm-pins">
+            {{#each pins}}
+            <li class="hm-pin" style="--l: {{left}}%; --t: {{top}}%" data-hm-pin="{{key}}">
+              <a href="{{url}}" class="hm-pin-link">
+                <span class="hm-pin-photo">{{#with (photo @root.photos photo)}}<img src="{{src}}" srcset="{{srcset}}" sizes="160px" alt="" width="640" height="427" loading="eager" decoding="async" />{{/with}}</span>
+                <span class="hm-pin-name">{{name}}</span>
+                <span class="hm-pin-card"><span class="hand">{{note}}</span><small>{{#if tourCount}}{{tn 'where.toursStop' tourCount}}{{/if}}{{#if best}}{{#if tourCount}} · {{/if}}{{t 'dest.best' months=best}}{{/if}}</small></span>
+              </a>
+            </li>
+            {{/each}}
+          </ul>
+
+          <ul class="hm-times" data-hm-times aria-hidden="true">
+            {{#each airport}}{{#if time}}<li style="left: {{pctX x}}%; top: {{pctY y}}%" data-hm-time="{{key}}">{{time}}</li>{{/if}}{{/each}}
+          </ul>
+        </div>
+      </div>
+
+      <ul class="hm-strip" aria-label="{{t 'hm.places'}}">
+        {{#each pins}}<li><a href="{{url}}" data-hm-strip="{{key}}">{{#with (photo @root.photos photo)}}<img src="{{src}}" srcset="{{srcset}}" sizes="120px" alt="" width="640" height="427" loading="lazy" />{{/with}}<span>{{name}}</span></a></li>{{/each}}
+      </ul>
+    </div>
+  </div>
+</section>
+{{/with}}
