@@ -17,12 +17,21 @@
         <li>{{t 'trust.group' min=@root.business.groupSize.min max=@root.business.groupSize.max}}</li>
         {{#if @root.business.booking.replyTime}}<li>{{t 'trust.reply' time=(tr @root.business.booking.replyTime)}}</li>{{/if}}
       </ul>
-      {{#with @root.heroQuote}}
-      <figure class="hm-quote" data-hm-reveal>
-        <blockquote>“{{text}}”</blockquote>
-        <figcaption>{{author}}{{#if url}} · <a href="{{url}}" rel="noopener">Tripadvisor</a>{{/if}}</figcaption>
+      {{#if @root.heroQuotes.length}}
+      <figure class="hm-quote" data-hm-reveal data-hm-quotes aria-roledescription="carousel" aria-label="{{t 'guide2.reviewsH'}}">
+        <div class="hm-quote-track" aria-live="polite">
+          {{#each @root.heroQuotes}}
+          <div class="hm-quote-item{{#if @first}} is-on{{/if}}" data-hm-quote{{#unless @first}} aria-hidden="true"{{/unless}}>
+            <blockquote>“{{text}}”</blockquote>
+            <figcaption>{{author}}{{#if url}} · <a href="{{url}}" rel="noopener">Tripadvisor</a>{{/if}}</figcaption>
+          </div>
+          {{/each}}
+        </div>
+        <div class="hm-quote-dots" role="group" aria-label="{{t 'hm.quotes'}}">
+          {{#each @root.heroQuotes}}<button type="button" class="hm-quote-dot" aria-label="{{t 'hm.quoteN' n=(inc @index)}}" aria-pressed="{{#if @first}}true{{else}}false{{/if}}" data-hm-dot="{{@index}}"></button>{{/each}}
+        </div>
       </figure>
-      {{/with}}
+      {{/if}}
       <p class="hm-clock" data-hm-clock data-tpl="{{t 'hm.clock'}}" aria-live="off"><span class="hm-clock-dot" aria-hidden="true"></span><span data-hm-clock-text>{{t 'hm.clockStatic'}}</span></p>
     </div>
 

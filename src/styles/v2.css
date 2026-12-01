@@ -2377,3 +2377,52 @@
     }
   }
 }
+
+/* Living Map: rotating guest quotes */
+@layer components {
+  .hm-quote-track {
+    display: grid;
+  }
+  .hm-quote-item {
+    grid-area: 1 / 1;
+  }
+  .hm-quote-item {
+    transition: opacity var(--duration-base) var(--ease-out), visibility 0s;
+  }
+  /* All quotes share one grid cell, so the card keeps the height of the longest one. */
+  .hm-quote-item:not(.is-on) {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out), visibility 0s linear var(--duration-fast);
+  }
+  .hm-quote-dots {
+    display: flex;
+    gap: 0.35rem;
+    margin-top: 0.65rem;
+  }
+  .hm-quote-dot {
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+  }
+  .hm-quote-dot::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-line);
+    translate: -50% -50%;
+    transition: width var(--duration-base) var(--ease-out-expo), background-color var(--duration-fast);
+  }
+  .hm-quote-dot[aria-pressed='true']::before {
+    width: 1.3rem;
+    background: var(--color-laterite);
+  }
+}

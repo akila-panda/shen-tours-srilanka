@@ -24,6 +24,7 @@ export function init(root) {
   let drive = null;
 
   initClock(root);
+  initQuotes(root);
 
   // Pin positions in SVG units, for "the van is passing" checks.
   const pinXY = pins.map((p) => {
@@ -135,4 +136,39 @@ function initClock(root) {
   const tick = () => (out.textContent = el.dataset.tpl.replace('{time}', fmt.format(new Date())));
   tick();
   setInterval(tick, 30000);
+}
+
+// Guest quotes take turns every 6 s (paused on hover / focus, never with reduced motion);
+// the dots jump to a quote.
+function initQuotes(root) {
+  const box = root.querySelector('[data-hm-quotes]');
+  if (!box) return;
+  const items = [...box.querySelectorAll('[data-hm-quote]')];
+  const dots = [...box.querySelectorAll('[data-hm-dot]')];
+  if (items.length < 2) return;
+  let i = 0;
+  let timer = 0;
+  const go = (k) => {
+    const prev = items[i];
+    i = (k + items.length) % items.length;
+    const next = items[i];
+    dots.forEach((d, n) => d.setAttribute('aria-pressed', String(n === i)));
+    if (prev === next) return;
+    prev.classList.remove('is-on');
+    prev.setAttribute('aria-hidden', 'true');
+    next.classList.add('is-on');
+    next.removeAttribute('aria-hidden');
+    if (!matchMedia(MQ.reduced).matches) gsap.fromTo(next, { y: 10 }, { y: 0, duration: 0.6, ease: 'expo.out' });
+  };
+  const play = () => {
+    clearInterval(timer);
+    if (!matchMedia(MQ.reduced).matches) timer = setInterval(() => go(i + 1), 6000);
+  };
+  const stop = () => clearInterval(timer);
+  dots.forEach((d, n) => d.addEventListener('click', () => { go(n); play(); }));
+  box.addEventListener('pointerenter', stop);
+  box.addEventListener('pointerleave', play);
+  box.addEventListener('focusin', stop);
+  box.addEventListener('focusout', play);
+  play();
 }

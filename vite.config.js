@@ -1002,7 +1002,13 @@ function context(pagePath) {
       };
     })() : null,
     heroMap: !page.type ? heroMapContext(tours, D, tk, lang) : null,
-    heroQuote: (() => { const r = readJson('reviews')[0]; return r ? { text: 'As two female tourists we always felt extremely safe with Shen.', author: r.author, url: r.sourceUrl } : null; })(),
+    // Hero quotes: short exact sentences from real reviews (reviews.json → quotes), interleaved by guest.
+    heroQuotes: (() => {
+      const rs = readJson('reviews').filter((r) => r.quotes?.length);
+      const out = [];
+      for (let i = 0; i < Math.max(0, ...rs.map((r) => r.quotes.length)); i++) rs.forEach((r) => r.quotes[i] && out.push({ text: r.quotes[i], author: r.author, url: r.sourceUrl }));
+      return out;
+    })(),
     // Tour detail page (doc 12, P1).
     tourPage: page.type === 'tour' ? tourPageContext(tours.find((t) => t.slug === page.slug), tours, D, lang) : null,
     monthOptions: Array.from({ length: 12 }, (_, i) => {
