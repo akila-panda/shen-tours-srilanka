@@ -363,7 +363,7 @@ function routeMap(keys, D = (x) => x) {
   seq.forEach((k) => !order.includes(k) && order.push(k));
   const stops = order.map((k, i) => {
     const [x, y] = proj(places[k].lat, places[k].lon);
-    return { key: k, name: D(places[k].name), x, y, n: i + 1 };
+    return { key: k, name: D(places[k].name), x, y, n: i + 1, icon: PLACE_ICON[k] ?? 'pin' };
   });
   // Road path and distance per leg.
   let km = 0;
@@ -448,8 +448,20 @@ function destList(D, lang) {
   });
 }
 function destHubContext(tours, D, lang) {
-  const list = destList(D, lang).map((d) => ({ ...d, tourCount: tours.filter((t) => t.stops?.includes(d.slug)).length }));
-  return { list, map: { w: MAP.w, h: MAP.h, coast: COAST_PATH } };
+  const list = destList(D, lang).map((d) => ({ ...d, tourCount: tours.filter((t) => t.stops?.includes(d.slug)).length, icon: PLACE_ICON[d.slug] ?? 'pin', road: roadPath(['cmb', d.slug]) }));
+  const areaVb = {};
+  for (const a of ['culture', 'hills', 'wildlife', 'coast']) {
+    const pts = list.filter((d) => d.area === a);
+    const xs = pts.map((d) => d.x);
+    const ys = pts.map((d) => d.y);
+    const pad = 55;
+    let [x0, x1, y0, y1] = [Math.min(...xs) - pad, Math.max(...xs) + pad, Math.min(...ys) - pad, Math.max(...ys) + pad];
+    const w = Math.max(x1 - x0, 180);
+    const h = Math.max(y1 - y0, w * 1.35);
+    areaVb[a] = [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h].map((v) => v.toFixed(0)).join(' ');
+  }
+  const cmb = proj(readJson('places').cmb.lat, readJson('places').cmb.lon);
+  return { list, map: { w: MAP.w, h: MAP.h, coast: COAST_PATH, vb: `0 0 ${MAP.w} ${MAP.h}` }, areaVb: JSON.stringify(areaVb), cmb: { x: cmb[0], y: cmb[1] } };
 }
 function destPageContext(slug, tours, D, lang, waLink) {
   const list = destList(D, lang);
@@ -475,6 +487,19 @@ function destPageContext(slug, tours, D, lang, waLink) {
     openLoop: ['sig8', 'minneriyaHerd', 'kandy3', 'nineArchPx', 'galle2', 'bch2'].includes(d.loop) ? d.loop : null,
     askUrl: waLink(`Hi Shen, I'd like to visit ${d.name}. Could you suggest a plan?`),
     gmapsPlace: gmapsPlace(slug),
+    // Best-months ring around the place marker (12 arcs, good months filled).
+    monthRing: (() => {
+      const [cx, cy] = proj(readJson('places')[slug].lat, readJson('places')[slug].lon);
+      const r = 13;
+      return Array.from({ length: 12 }, (_, i) => {
+        const a0 = ((i * 30 - 90 + 2) * Math.PI) / 180;
+        const a1 = (((i + 1) * 30 - 90 - 2) * Math.PI) / 180;
+        const p = (a) => `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`;
+        return { d: `M${p(a0)} A${r},${r} 0 0 1 ${p(a1)}`, good: (d.bestMonths ?? []).includes(i + 1) };
+      });
+    })(),
+    nearbyStamps: list.filter((x) => x.area === d.area && x.slug !== slug).map((x) => ({ x: x.x, y: x.y, name: D(x.name), icon: PLACE_ICON[x.slug] ?? 'pin', url: x.url })),
+    roadFull: roadPath(['cmb', slug]),
   };
 }
 
@@ -489,6 +514,35 @@ function tourPageContext(tour, tours, D, lang) {
     n: String(d.day).padStart(2, '0'),
   }));
   const map = routeMap(tour.route ?? ['cmb', ...days.map((d) => d.point)], D);
+  // Day legs: the road driven on each day, its km, a label at its middle, and a view box for zooming.
+  const xy = (k) => proj(places[k].lat, places[k].lon);
+  const DAY_COLORS = ['laterite', 'ballpoint', 'tea', 'laterite-deep', 'ink-soft'];
+  const fit = (pts, pad = 45, minW = 210) => {
+    const xs = pts.map((p) => p[0]);
+    const ys = pts.map((p) => p[1]);
+    let [x0, x1, y0, y1] = [Math.min(...xs) - pad, Math.max(...xs) + pad, Math.min(...ys) - pad, Math.max(...ys) + pad];
+    if (x1 - x0 < minW) [x0, x1] = [(x0 + x1) / 2 - minW / 2, (x0 + x1) / 2 + minW / 2];
+    const minH = minW * 1.25;
+    if (y1 - y0 < minH) [y0, y1] = [(y0 + y1) / 2 - minH / 2, (y0 + y1) / 2 + minH / 2];
+    return [x0, y0, x1 - x0, y1 - y0].map((v) => v.toFixed(0)).join(' ');
+  };
+  map.dayLegs = days.map((d, i) => {
+    const from = i === 0 ? 'cmb' : days[i - 1].point;
+    const to = d.point;
+    const color = DAY_COLORS[i % DAY_COLORS.length];
+    if (!places[from] || !places[to] || from === to) {
+      const p = xy(to);
+      return { day: d.day, color, path: null, km: null, mx: p[0], my: p[1], stay: true, vb: fit([p]) };
+    }
+    const L = leg(from, to);
+    const pts = L ? L.line.map(([lon, lat]) => proj(lat, lon)) : [xy(from), xy(to)];
+    const mid = pts[Math.floor(pts.length / 2)];
+    return { day: d.day, color, path: `M${pts.map((p) => p.join(',')).join('L')}`, km: L?.km ?? null, mx: mid[0], my: mid[1], stay: false, vb: fit(pts) };
+  });
+  // Overnight stops: where each night is spent (every day's point except the last day).
+  const nights = [...new Set(days.slice(0, -1).map((d) => d.point))];
+  map.beds = nights.filter((k) => places[k] && k !== 'cmb').map((k) => { const [x, y] = xy(k); return { key: k, x, y }; });
+  map.full = roadPath(tour.route ?? []);
   // Each map stop lists the days spent there.
   map.stops = map.stops.map((st) => ({ ...st, days: days.filter((d) => d.point === st.key).map((d) => d.day) }));
   const keys = new Set();
@@ -591,6 +645,49 @@ function heroMapContext(tours, D, tk, lang) {
   });
   return { w: MAP.w, h: MAP.h, coast: COAST_PATH, pins, routes, airport, cmb: { x: cmb[0], y: cmb[1], ...pct(cmb) } };
 }
+
+
+// ---------- Map art shared by every map (illustrative, not survey data) ----------
+// Hill country relief as three stylised contour bands, national parks, tea country, and the icon
+// each place shows on maps. Drawn from approximate outlines; labelled as illustration in the credit.
+const RELIEF = [
+  // ~300 m, the foothills
+  [[7.56, 80.52], [7.5, 80.8], [7.32, 81.02], [7.05, 81.18], [6.82, 81.2], [6.62, 81.05], [6.52, 80.82], [6.53, 80.45], [6.7, 80.24], [7.0, 80.27], [7.3, 80.38]],
+  // ~900 m, the hill country
+  [[7.28, 80.6], [7.18, 80.84], [6.98, 81.03], [6.8, 81.0], [6.7, 80.8], [6.73, 80.52], [6.9, 80.44], [7.12, 80.5]],
+  // ~1500 m, Nuwara Eliya, Horton Plains, Adam's Peak
+  [[7.06, 80.73], [6.99, 80.87], [6.85, 80.9], [6.77, 80.79], [6.8, 80.6], [6.86, 80.47], [6.95, 80.58]],
+];
+const KNUCKLES = [[7.56, 80.7], [7.51, 80.86], [7.38, 80.9], [7.32, 80.76], [7.42, 80.67]];
+const PARKS = [
+  { key: 'yala', label: 'Yala NP', pts: [[6.56, 81.28], [6.48, 81.62], [6.28, 81.58], [6.27, 81.32], [6.4, 81.2]] },
+  { key: 'udawalawe', label: 'Udawalawe NP', pts: [[6.57, 80.8], [6.55, 80.97], [6.42, 81.0], [6.39, 80.83]] },
+  { key: 'minneriya', label: 'Minneriya NP', pts: [[8.1, 80.79], [8.07, 80.94], [7.97, 80.95], [7.95, 80.82]] },
+  { key: 'wilpattu', label: 'Wilpattu NP', pts: [[8.62, 79.9], [8.57, 80.18], [8.28, 80.17], [8.26, 79.94]] },
+];
+const PLACE_ICON = {
+  cmb: 'plane', colombo: 'city', negombo: 'boat', sigiriya: 'rock', dambulla: 'cave', polonnaruwa: 'ruins', anuradhapura: 'stupa',
+  minneriya: 'elephant', kandy: 'temple', 'nuwara-eliya': 'tea', horton: 'peak', ella: 'train', udawalawe: 'elephant', yala: 'leopard',
+  galle: 'lighthouse', unawatuna: 'palm', koggala: 'fish', mirissa: 'whale', bentota: 'palm',
+};
+const MAP_ART = (() => {
+  const ring = (pts) => smoothPath(pts.map(([a, b]) => proj(a, b)), true);
+  const centre = (pts) => proj(pts.reduce((n, p) => n + p[0], 0) / pts.length, pts.reduce((n, p) => n + p[1], 0) / pts.length);
+  return {
+    coast: COAST_PATH,
+    relief: RELIEF.map(ring),
+    knuckles: ring(KNUCKLES),
+    parks: PARKS.map((pk) => {
+      const [x, y] = centre(pk.pts);
+      return { ...pk, d: ring(pk.pts), x, y };
+    }),
+    tea: (() => { const [x, y] = proj(6.97, 80.78); return { x, y }; })(),
+    peaks: [
+      { name: "Adam's Peak", ...(([x, y]) => ({ x, y }))(proj(6.81, 80.5)) },
+      { name: 'Pidurutalagala', ...(([x, y]) => ({ x, y }))(proj(6.99, 80.77)) },
+    ],
+  };
+})();
 
 // Header / footer link targets for a language. A page that isn't built yet points at the homepage.
 function siteLinks(lang) {
@@ -968,6 +1065,25 @@ function context(pagePath) {
         rows: data.regions.map((r) => ({ name: D(r.name), cells: Array.from({ length: 12 }, (_, i) => r.months.includes(i + 1)) })),
       };
     })() : null,
+    seasonMap: page.type === 'info' ? (() => {
+      const data = readJson('seasons');
+      const R = {
+        'West and south coasts': [[7.35, 79.6], [7.35, 80.12], [6.9, 80.2], [6.55, 80.3], [6.25, 80.62], [6.05, 81.05], [5.7, 81.05], [5.7, 79.6]],
+        Colombo: [[7.05, 79.6], [7.05, 80.05], [6.75, 80.05], [6.75, 79.6]],
+        Kandy: [[7.55, 80.4], [7.55, 80.9], [7.12, 80.9], [7.12, 80.4]],
+        'Hill Country': [[7.12, 80.42], [7.12, 81.15], [6.55, 81.15], [6.55, 80.42]],
+        'East coast (Trincomalee, Arugam Bay)': [[9.1, 80.85], [9.1, 82.2], [6.5, 82.2], [6.5, 81.55], [7.4, 81.45], [8.4, 81.0]],
+        'Cultural Triangle': [[8.6, 80.15], [8.6, 81.0], [7.55, 81.3], [7.55, 80.4], [7.95, 80.2]],
+      };
+      const regions = data.regions.filter((r) => R[r.name]).map((r) => {
+        const pts = R[r.name].map(([a, b]) => proj(a, b));
+        const cx = pts.reduce((n, p) => n + p[0], 0) / pts.length;
+        const cy = pts.reduce((n, p) => n + p[1], 0) / pts.length;
+        return { name: D(r.name), months: r.months.join(' '), d: `M${pts.map((p) => p.join(',')).join('L')}Z`, cx: cx.toFixed(1), cy: cy.toFixed(1) };
+      });
+      const locale = lang === 'pl' ? 'pl-PL' : 'en-GB';
+      return { regions, months: Array.from({ length: 12 }, (_, i) => ({ n: i + 1, short: new Date(2026, i, 1).toLocaleString(locale, { month: 'short' }).replace('.', '') })) };
+    })() : null,
     tripadvisorWrite: 'https://www.tripadvisor.co.uk/UserReviewEdit-g293962-d33357940-Ceylon_Shen_Tours-Colombo_Western_Province.html',
     mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${business.address.street}, ${business.address.locality} ${business.address.postalCode}, Sri Lanka`)}`,
     // Privacy policy and terms of service (src/data/legal.json, drafts for the owner's approval).
@@ -996,11 +1112,18 @@ function context(pagePath) {
         trips: town.trips.map((tr) => {
           const L = leg(town.slug, tr.to);
           const dest = dests.find((d) => d.slug === tr.to);
-          return { ...tr, km: L?.km ?? null, placeName: places[tr.to]?.name ?? tr.to, destUrl: dest ? `${lang === 'pl' ? '/pl' : ''}/destinations/${dest.slug}/` : null, gmaps: gmapsDir([town.slug, tr.to]), map: routeMap([town.slug, tr.to], D), askUrl: waLink(`Hi Shen, I'm staying in ${town.name} and I'd like a day trip: ${tr.title}.`) };
+          return { ...tr, icon: PLACE_ICON[tr.to] ?? 'pin', km: L?.km ?? null, placeName: places[tr.to]?.name ?? tr.to, destUrl: dest ? `${lang === 'pl' ? '/pl' : ''}/destinations/${dest.slug}/` : null, gmaps: gmapsDir([town.slug, tr.to]), map: routeMap([town.slug, tr.to], D), askUrl: waLink(`Hi Shen, I'm staying in ${town.name} and I'd like a day trip: ${tr.title}.`) };
         }),
+        // Distance rings around the pickup town (straight-line km).
+        rings: (() => {
+          const [x, y] = proj(places[town.slug].lat, places[town.slug].lon);
+          const unit = MAP.h / ((MAP.lat1 - MAP.lat0) * 111);
+          return { x, y, r: [50, 100, 150].map((km) => ({ km, r: +(km * unit).toFixed(1) })) };
+        })(),
         others: readJson('daytrips').towns.filter((x) => x.slug !== town.slug).map((x) => ({ ...x, url: `${lang === 'pl' ? '/pl' : ''}/day-trips/${x.slug}/` })),
       };
     })() : null,
+    mapArt: MAP_ART,
     heroMap: !page.type ? heroMapContext(tours, D, tk, lang) : null,
     // Trust strip ("the road"): roadside kilometre posts with real road distances from the airport.
     roadPosts: !page.type ? HERO_PINS.map((p) => ({ name: D(readJson('places')[p.key].name), km: leg('cmb', p.key)?.km ?? null })).filter((p) => p.km) : [],

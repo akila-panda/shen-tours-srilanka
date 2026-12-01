@@ -1,4 +1,7 @@
-import { gsap } from '../motion.js';
+import { gsap, MQ } from '../motion.js';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+
+gsap.registerPlugin(MotionPathPlugin);
 import { initSteppers, stepValue } from '../lib/stepper.js';
 
 // Plan my trip: places toggle on (in the order picked), each with nights; the route line runs
@@ -43,23 +46,41 @@ export function init(root) {
     if (!L) return null;
     return { km: L.km, p: a < b ? L.p : [...L.p].reverse() };
   };
+  const van = root.querySelector('[data-plan-van]');
+  const warn = root.querySelector('[data-plan-warn]');
+  let drive = null;
   const render = () => {
     const keys = ['cmb', ...order.map((el) => el.dataset.key), ...(order.length ? ['cmb'] : [])];
     const xy = (k) => (k === 'cmb' ? [ax, ay] : [Number(order.find((el) => el.dataset.key === k).dataset.x), Number(order.find((el) => el.dataset.key === k).dataset.y)]);
-    let d = '';
+    // One continuous line (road legs where we have them, straight otherwise) so the van can drive it.
+    const pts = [];
     let km = 0;
+    const long = [];
     for (let i = 1; i < keys.length; i++) {
       const L = roadLeg(keys[i - 1], keys[i]);
+      const seg = L ? L.p : [xy(keys[i - 1]), xy(keys[i])];
+      pts.push(...(pts.length ? seg.slice(1) : seg));
       if (L) {
-        d += `M${L.p.map((p) => p.join(',')).join('L')}`;
         km += L.km;
-      } else d += path([xy(keys[i - 1]), xy(keys[i])]);
+        if (L.km > 250) long.push([keys[i - 1], keys[i], L.km]);
+      }
     }
-    line.setAttribute('d', d);
+    line.setAttribute('d', pts.length > 1 ? `M${pts.map((p) => p.join(',')).join('L')}` : '');
     if (kmEl) kmEl.textContent = km ? kmEl.dataset.tpl.replace('{km}', km) : '';
-    if (order.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const nameOf = (k) => (k === 'cmb' ? 'CMB' : order.find((el) => el.dataset.key === k)?.dataset.name ?? k);
+    if (warn) {
+      warn.hidden = !long.length;
+      warn.querySelector('[data-plan-warn-list]').textContent = long.map(([a, b2, k]) => `${nameOf(a)} → ${nameOf(b2)} (${k} km)`).join(' · ');
+    }
+    drive?.kill();
+    van?.classList.remove('is-on');
+    if (order.length && pts.length > 1 && !matchMedia(MQ.reduced).matches) {
       const len = line.getTotalLength();
-      gsap.fromTo(line, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' });
+      gsap.fromTo(line, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', onComplete: () => gsap.set(line, { clearProps: 'strokeDasharray,strokeDashoffset' }) });
+      if (van) {
+        van.classList.add('is-on');
+        drive = gsap.to(van, { motionPath: { path: line, align: line, alignOrigin: [0.5, 0.5], autoRotate: true }, duration: Math.max(8, len / 35), ease: 'none', repeat: -1, delay: 0.9 });
+      }
     }
     Object.values(pins).forEach((p) => {
       const k = order.findIndex((el) => el.dataset.planPlace === p.dataset.planPin);
@@ -69,7 +90,29 @@ export function init(root) {
     const total = order.reduce((n, el) => n + nights(el), 0) + (order.length ? 1 : 0);
     daysEl.textContent = String(total);
     daysLabel.textContent = total === 1 ? daysLabel.dataset.one : daysLabel.dataset.many;
-    list.innerHTML = order.map((el) => `<li>${el.dataset.name} · ${nights(el)}</li>`).join('');
+    // Order list with move up / down (keyboard-friendly reordering).
+    list.innerHTML = '';
+    order.forEach((el, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${el.dataset.name} · ${nights(el)}</span>`;
+      const mk = (dir, label, glyph) => {
+        const b2 = document.createElement('button');
+        b2.type = 'button';
+        b2.className = 'plan-move';
+        b2.setAttribute('aria-label', `${label}: ${el.dataset.name}`);
+        b2.textContent = glyph;
+        b2.disabled = (dir < 0 && i === 0) || (dir > 0 && i === order.length - 1);
+        b2.addEventListener('click', () => {
+          const j = i + dir;
+          [order[i], order[j]] = [order[j], order[i]];
+          render();
+          list.querySelectorAll('.plan-move')[j * 2 + (dir < 0 ? 0 : 1)]?.focus();
+        });
+        return b2;
+      };
+      li.append(mk(-1, list.dataset.up || 'Move earlier', '↑'), mk(1, list.dataset.down || 'Move later', '↓'));
+      list.append(li);
+    });
     const a = stepValue(adults);
     if (!order.length) est.textContent = est.dataset.short;
     else if (total >= 7) est.textContent = est.dataset.tpl.replace('{price}', fmt(perDay)).replace('{days}', total).replace('{n}', a) + ` = ${fmt(perDay * total * a)}`;

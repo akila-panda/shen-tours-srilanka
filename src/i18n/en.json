@@ -654,5 +654,20 @@
  "hm.n.galle": "sunset on the fort walls",
  "hm.n.mirissa": "whales, Nov–Apr",
  "hm.quotes": "Guest quotes",
- "hm.quoteN": "Quote {n}"
+ "hm.quoteN": "Quote {n}",
+ "tp.replay": "Replay the route",
+ "tp.wholeRoute": "Whole route",
+ "tp.legend": "Route by day",
+ "tp.dayKm": "{km} km",
+ "tp.dayStay": "no long drive",
+ "tp.night": "Overnight stop",
+ "tp.mapIllustrated": "Hills and parks are illustrated.",
+ "tp.dayOnMap": "Show day {n} on the map",
+ "dp.ringKey": "The ring around the place shows its best months (filled), January at the top.",
+ "ti.pickMonth": "Pick a month",
+ "ti.mapLabel": "Map of Sri Lanka coloured by where the weather is best in the chosen month",
+ "ti.mapGood": "{month}: best in the highlighted regions",
+ "pp.up": "Move earlier",
+ "pp.down": "Move later",
+ "pp.longDrive": "Long drives (over 250 km by road): think about a night in between."
 }

@@ -21,11 +21,11 @@
             </div>
           </div>
           <div class="dt-map">
-            <svg viewBox="{{map.vb}}" role="img" aria-label="{{t 'dt.mapLabel' place=(tr placeName)}}">
-              <rect class="routemap-sea" x="-200" y="-200" width="800" height="1000" />
-              <path class="routemap-land" d="{{map.coast}}" />
+            <svg viewBox="{{map.vb}}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{{t 'dt.mapLabel' place=(tr placeName)}}">
+              {{> map-art mapArt=@root.mapArt}}
+              {{#each ../rings.r}}<circle class="dt-ring" cx="{{../../rings.x}}" cy="{{../../rings.y}}" r="{{r}}" /><text class="dt-ring-label" x="{{../../rings.x}}" y="{{../../rings.y}}" dy="-{{r}}" dx="0">{{km}} km</text>{{/each}}
               <path class="routemap-line" d="{{map.line}}" />
-              {{#each map.stops}}<g class="routemap-stop{{#if (eq n 2)}} is-on{{/if}}"><circle cx="{{x}}" cy="{{y}}" r="{{../map.r}}" /><text x="{{lx}}" y="{{ly}}" text-anchor="{{anchor}}" font-size="{{../map.fs}}">{{name}}</text></g>{{/each}}
+              {{#each map.stops}}<g class="mstamp{{#if (eq n 2)}} is-on{{/if}}"><circle cx="{{x}}" cy="{{y}}" r="7" /><use href="#ico-{{icon}}" x="{{x}}" y="{{y}}" width="10" height="10" transform="translate(-5 -5)" /><text class="mstamp-label is-strong" x="{{lx}}" y="{{ly}}" text-anchor="{{anchor}}" font-size="{{../map.fs}}">{{name}}</text></g>{{/each}}
             </svg>
           </div>
         </li>

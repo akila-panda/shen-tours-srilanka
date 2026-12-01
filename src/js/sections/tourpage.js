@@ -1,8 +1,9 @@
 import { gsap, ScrollTrigger, MQ, lenis } from '../motion.js';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { initViewer } from '../lib/viewer.js';
 
-gsap.registerPlugin(DrawSVGPlugin);
+gsap.registerPlugin(DrawSVGPlugin, MotionPathPlugin);
 
 // Tour detail page: sticky sub-nav with a sliding underline, the route line that draws as you
 // scroll (stops light up with their days), the fare ticket (steppers, estimate, WhatsApp), the
@@ -39,23 +40,85 @@ function initSubnav(page) {
 }
 
 function initRoute(page) {
-  const line = page.querySelector('[data-route-line]');
-  if (!line) return;
-  const stops = [...page.querySelectorAll('[data-route-stop]')];
+  const svg = page.querySelector('[data-route-svg]');
+  if (!svg) return;
+  const frame = svg.closest('.routemap-frame') ?? svg;
+  const whole = svg.dataset.vb;
+  const legs = [...svg.querySelectorAll('[data-route-leg]')];
+  const tags = [...svg.querySelectorAll('[data-route-tag]')];
+  const legendBtns = [...page.querySelectorAll('[data-route-day]')];
+  const stops = [...svg.querySelectorAll('[data-route-stop]')];
   const items = [...page.querySelectorAll('[data-route-item]')];
+  const van = svg.querySelector('[data-route-van]');
+  const full = svg.querySelector('[data-route-full]');
+  const resetBtn = page.querySelector('[data-route-reset]');
+  const reduced = () => matchMedia(MQ.reduced).matches;
+  let current = 0;
+
+  const zoom = (vb) => (reduced() ? svg.setAttribute('viewBox', vb) : gsap.to(svg, { attr: { viewBox: vb }, duration: 0.9, ease: 'power3.inOut' }));
+  const focusDay = (day, point) => {
+    if (day === current) return;
+    current = day;
+    frame.classList.toggle('is-focus', !!day);
+    legs.forEach((l) => l.classList.toggle('is-on', Number(l.dataset.routeLeg) === day));
+    tags.forEach((t) => t.classList.toggle('is-on', Number(t.dataset.routeTag) === day));
+    legendBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.routeDay) === day)));
+    stops.forEach((s) => s.classList.toggle('is-on', !!point && s.dataset.routeStop === point));
+    items.forEach((s) => s.classList.toggle('is-on', !!point && s.dataset.routeItem === point));
+    if (resetBtn) resetBtn.hidden = !day;
+    const leg = legs.find((l) => Number(l.dataset.routeLeg) === day);
+    zoom(day && leg ? leg.dataset.vb : whole);
+  };
+
+  // Legs draw in, one after another, when the map first comes into view.
   const mm = gsap.matchMedia();
   mm.add(`${MQ.desktop}, ${MQ.mobile}`, () => {
-    gsap.fromTo(line, { drawSVG: '0%' }, { drawSVG: '100%', ease: 'none', scrollTrigger: { trigger: '[data-routemap]', start: 'top 75%', end: 'bottom 55%', scrub: 0.6 } });
+    const paths = legs.filter((l) => l.tagName === 'path');
+    gsap.set(paths, { drawSVG: '0%' });
+    gsap.set(tags, { scale: 0, transformOrigin: '50% 50%' });
+    ScrollTrigger.create({
+      trigger: frame,
+      start: 'top 70%',
+      once: true,
+      onEnter: () => {
+        const tl = gsap.timeline();
+        paths.forEach((p, i) => tl.to(p, { drawSVG: '100%', duration: 0.6, ease: 'power2.inOut' }, i * 0.45));
+        tl.to(tags, { scale: 1, duration: 0.4, stagger: 0.45, ease: 'back.out(2)' }, 0.4);
+      },
+    });
   });
-  // Days light up their stop on the map and in the list.
-  const light = (key) => {
-    stops.forEach((s) => s.classList.toggle('is-on', s.dataset.routeStop === key));
-    items.forEach((s) => s.classList.toggle('is-on', s.dataset.routeItem === key));
-  };
-  page.querySelectorAll('[data-day]').forEach((day) => {
-    ScrollTrigger.create({ trigger: day, start: 'top 55%', end: 'bottom 55%', onToggle: (s) => s.isActive && light(day.dataset.point) });
+
+  legendBtns.forEach((b) => b.addEventListener('click', () => {
+    const d = Number(b.dataset.routeDay);
+    const dayEl = page.querySelectorAll('[data-day]')[d - 1];
+    if (b.hasAttribute('data-route-scroll')) {
+      // Day number in the timeline: jump up to the map, then show that day.
+      const target = page.querySelector('#route');
+      if (lenis) lenis.scrollTo(target, { offset: -130 });
+      else target?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+      current = -1;
+      setTimeout(() => focusDay(d, dayEl?.dataset.point), 600);
+      return;
+    }
+    current === d ? focusDay(0) : focusDay(d, dayEl?.dataset.point);
+  }));
+  resetBtn?.addEventListener('click', () => focusDay(0));
+  items.forEach((it) => it.addEventListener('pointerenter', () => stops.forEach((s) => s.classList.toggle('is-on', s.dataset.routeStop === it.dataset.routeItem))));
+
+  // Replay: the van drives the whole route.
+  page.querySelector('[data-route-replay]')?.addEventListener('click', () => {
+    if (!van || !full || reduced()) return;
+    focusDay(0);
+    van.classList.add('is-on');
+    const len = full.getTotalLength();
+    gsap.fromTo(van, { motionPath: { path: full, align: full, alignOrigin: [0.5, 0.5], autoRotate: true, start: 0, end: 0 } }, {
+      motionPath: { path: full, align: full, alignOrigin: [0.5, 0.5], autoRotate: true, start: 0, end: 1 },
+      duration: Math.min(14, Math.max(6, len / 40)),
+      ease: 'power1.inOut',
+      overwrite: true,
+      onComplete: () => gsap.delayedCall(1.2, () => van.classList.remove('is-on')),
+    });
   });
-  items.forEach((it) => it.addEventListener('pointerenter', () => light(it.dataset.routeItem)));
 }
 
 function initFare(page) {

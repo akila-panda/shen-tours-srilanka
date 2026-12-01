@@ -1103,5 +1103,20 @@
  "hm.n.galle": "zachód słońca na murach fortu",
  "hm.n.mirissa": "wieloryby, lis–kwi",
  "hm.quotes": "Opinie gości",
- "hm.quoteN": "Opinia {n}"
+ "hm.quoteN": "Opinia {n}",
+ "tp.replay": "Odtwórz trasę",
+ "tp.wholeRoute": "Cała trasa",
+ "tp.legend": "Trasa dzień po dniu",
+ "tp.dayKm": "{km} km",
+ "tp.dayStay": "bez długiej jazdy",
+ "tp.night": "Nocleg",
+ "tp.mapIllustrated": "Wzgórza i parki są poglądowe.",
+ "tp.dayOnMap": "Pokaż dzień {n} na mapie",
+ "dp.ringKey": "Pierścień wokół miejsca pokazuje najlepsze miesiące (wypełnione), styczeń na górze.",
+ "ti.pickMonth": "Wybierz miesiąc",
+ "ti.mapLabel": "Mapa Sri Lanki pokolorowana według najlepszej pogody w wybranym miesiącu",
+ "ti.mapGood": "{month}: najlepiej w zaznaczonych regionach",
+ "pp.up": "Przesuń wcześniej",
+ "pp.down": "Przesuń później",
+ "pp.longDrive": "Długie przejazdy (ponad 250 km drogami): rozważ nocleg po drodze."
 }

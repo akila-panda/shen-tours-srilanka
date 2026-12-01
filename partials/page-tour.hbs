@@ -41,21 +41,34 @@
         <h2 id="route-title" class="tp-h">{{t 'tp.route'}}</h2>
         <p class="tp-note">{{t 'tp.routeNote'}}</p>
         <div class="routemap" data-routemap>
-          <svg viewBox="{{map.vb}}" role="img" aria-label="{{t 'tp.mapLabel' title=(tr title)}}" style="--fs: {{map.fs}}px; --r: {{map.r}}px">
-            <rect class="routemap-sea" x="-200" y="-200" width="800" height="1000" />
-            <path class="routemap-land" d="{{map.coast}}" />
-            <path class="routemap-line-bg" d="{{map.line}}" />
-            <path class="routemap-line" d="{{map.line}}" data-route-line />
-            {{#each map.stops}}<g class="routemap-stop{{#if (eq key 'cmb')}} is-airport{{/if}}" data-route-stop="{{key}}"><circle cx="{{x}}" cy="{{y}}" r="{{../map.r}}" /><text x="{{lx}}" y="{{ly}}" text-anchor="{{anchor}}" font-size="{{../map.fs}}">{{name}}</text></g>{{/each}}
+          <div class="routemap-frame">
+          <svg viewBox="{{map.vb}}" role="img" aria-label="{{t 'tp.mapLabel' title=(tr title)}}" data-route-svg data-vb="{{map.vb}}">
+            {{> map-art mapArt=@root.mapArt}}
+            <path class="routemap-full" d="{{map.full}}" data-route-full />
+            {{#each map.dayLegs}}{{#if path}}<path class="routemap-leg" d="{{path}}" style="--c: var(--color-{{color}})" data-route-leg="{{day}}" data-vb="{{vb}}" />{{/if}}{{/each}}
+            {{#each map.dayLegs}}{{#unless path}}<g data-route-leg="{{day}}" data-vb="{{vb}}" class="routemap-stayleg"></g>{{/unless}}{{/each}}
+            {{#each map.beds}}<g class="routemap-bed" transform="translate({{x}} {{y}})"><circle cx="9" cy="-9" r="5.4" /><use href="#ico-bed" x="5.6" y="-12.4" width="6.8" height="6.8" /></g>{{/each}}
+            {{#each map.stops}}<g class="routemap-stop mstamp{{#if (eq key 'cmb')}} is-airport{{/if}}" data-route-stop="{{key}}"><circle cx="{{x}}" cy="{{y}}" r="7.5" /><use href="#ico-{{icon}}" x="{{x}}" y="{{y}}" width="10" height="10" transform="translate(-5 -5)" /><text x="{{lx}}" y="{{ly}}" text-anchor="{{anchor}}" font-size="{{../map.fs}}">{{name}}</text></g>{{/each}}
+            {{#each map.dayLegs}}{{#if path}}<g class="routemap-daytag" transform="translate({{mx}} {{my}})" style="--c: var(--color-{{color}})" data-route-tag="{{day}}"><circle r="6.5" /><text y="2.6">{{day}}</text></g>{{/if}}{{/each}}
+            <g class="routemap-van" data-route-van aria-hidden="true"><g transform="scale(1.2) translate(-7 -4)"><rect width="14" height="8" rx="2.4" fill="#c9ced3" stroke="#16231b" stroke-width=".9" /><rect x="9.6" y="1.1" width="3.2" height="5.8" rx="1.2" fill="#2a3a46" /><rect x="2" y="1.4" width="6.6" height="5.2" rx="1" fill="#e9ecef" /></g></g>
           </svg>
+          <div class="routemap-tools">
+            <button type="button" class="routemap-btn" data-route-replay><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>{{t 'tp.replay'}}</button>
+            <button type="button" class="routemap-btn" data-route-reset hidden>{{t 'tp.wholeRoute'}}</button>
+          </div>
+          </div>
           <div class="routemap-side">
             <ol class="routemap-list">
               {{#each map.stops}}<li data-route-item="{{key}}"><span class="routemap-n">{{n}}</span><span><b>{{name}}</b>{{#if days.length}}<small>{{t 'tp.daysAt'}} {{#each days}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</small>{{/if}}</span></li>{{/each}}
             </ol>
+            <ol class="routemap-legend" aria-label="{{t 'tp.legend'}}">
+              {{#each map.dayLegs}}<li><button type="button" data-route-day="{{day}}" style="--c: var(--color-{{color}})"><span class="routemap-legend-n">{{day}}</span>{{#if km}}{{t 'tp.dayKm' km=km}}{{else}}{{t 'tp.dayStay'}}{{/if}}</button></li>{{/each}}
+            </ol>
+            <p class="routemap-key"><span class="routemap-key-bed"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-bed" /></svg>{{t 'tp.night'}}</span></p>
             <div class="routemap-foot">
               {{#if map.km}}<p class="routemap-km">{{t 'tp.roadKm' km=map.km}}</p>{{/if}}
               {{#if map.gmaps}}<a class="btn-line" href="{{map.gmaps}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" fill="currentColor" /></svg>{{t 'tp.gmaps'}}</a>{{/if}}
-              <p class="routemap-credit">{{t 'tp.mapCredit'}}</p>
+              <p class="routemap-credit">{{t 'tp.mapCredit'}} {{t 'tp.mapIllustrated'}}</p>
             </div>
           </div>
         </div>
@@ -67,7 +80,7 @@
         <ol class="days">
           {{#each days}}
           <li class="day" data-day data-point="{{point}}">
-            <div class="day-rail" aria-hidden="true"><span>{{n}}</span></div>
+            <div class="day-rail"><button type="button" class="day-rail-btn" data-route-day="{{day}}" data-route-scroll aria-label="{{t 'tp.dayOnMap' n=day}}"><span>{{n}}</span></button></div>
             <article class="day-card">
               <div class="day-media">
                 {{#if photo}}{{#with (photo @root.photos photo)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 1100px) 46vw, 92vw" alt="{{alt}}" loading="lazy" width="1280" height="853" />{{/with}}{{/if}}

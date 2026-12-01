@@ -30,12 +30,15 @@
     </div>
     <aside class="dp-aside">
       <div class="dp-mapcard">
-        <svg viewBox="{{map.vb}}" role="img" aria-label="{{t 'dp.mapLabel' name=(tr name)}}">
-          <rect class="routemap-sea" x="-200" y="-200" width="800" height="1000" />
-          <path class="routemap-land" d="{{map.coast}}" />
-          <path class="routemap-line" d="{{map.line}}" />
-          {{#each map.stops}}<g class="routemap-stop{{#if (eq n 2)}} is-on{{/if}}{{#if (eq key 'cmb')}} is-airport{{/if}}"><circle cx="{{x}}" cy="{{y}}" r="{{../map.r}}" /><text x="{{lx}}" y="{{ly}}" text-anchor="{{anchor}}" font-size="{{../map.fs}}">{{name}}</text></g>{{/each}}
+        <svg viewBox="{{map.vb}}" role="img" aria-label="{{t 'dp.mapLabel' name=(tr name)}}" data-dest-map>
+          {{> map-art mapArt=@root.mapArt}}
+          <path class="routemap-line" d="{{map.line}}" data-dest-road />
+          {{#each nearbyStamps}}<a href="{{url}}" class="mstamp is-near"><circle cx="{{x}}" cy="{{y}}" r="6" /><use href="#ico-{{icon}}" x="{{x}}" y="{{y}}" width="8" height="8" transform="translate(-4 -4)" /><text class="mstamp-label" x="{{x}}" y="{{y}}" dy="15" text-anchor="middle">{{name}}</text></a>{{/each}}
+          {{#each monthRing}}<path class="dp-ring{{#if good}} is-good{{/if}}" d="{{d}}" />{{/each}}
+          {{#each map.stops}}<g class="mstamp{{#if (eq n 2)}} is-on{{/if}}{{#if (eq key 'cmb')}} is-airport{{/if}}"><circle cx="{{x}}" cy="{{y}}" r="{{#if (eq n 2)}}9{{else}}7{{/if}}" /><use href="#ico-{{icon}}" x="{{x}}" y="{{y}}" width="11" height="11" transform="translate(-5.5 -5.5)" /><text class="mstamp-label is-strong" x="{{lx}}" y="{{ly}}" text-anchor="{{anchor}}" font-size="{{../map.fs}}">{{name}}</text></g>{{/each}}
+          <g class="routemap-van" data-dest-van aria-hidden="true"><g transform="scale(1.1) translate(-7 -4)"><rect width="14" height="8" rx="2.4" fill="#c9ced3" stroke="#16231b" stroke-width=".9" /><rect x="9.6" y="1.1" width="3.2" height="5.8" rx="1.2" fill="#2a3a46" /><rect x="2" y="1.4" width="6.6" height="5.2" rx="1" fill="#e9ecef" /></g></g>
         </svg>
+        {{#if hasMonths}}<p class="dp-ring-key"><span class="dp-ring-swatch" aria-hidden="true"></span>{{t 'dp.ringKey'}}</p>{{/if}}
         <p class="dp-mapnote">{{#if drive}}{{t 'dp.driveNote' time=drive}}{{else}}{{t 'dp.driveAsk'}}{{/if}}{{#if map.km}} {{t 'dp.roadKm' km=map.km}}{{/if}}</p>
         <div class="dp-actions">
           <a class="btn-solid is-laterite" href="{{@root.links.transfers}}">{{t 'hero.bookTransfer'}}</a>

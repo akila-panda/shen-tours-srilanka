@@ -5,9 +5,11 @@
   <section class="dh" aria-labelledby="dh-h">
     <div class="wrap dh-grid">
       <div class="dh-mapwrap">
-        <svg class="dh-map" viewBox="0 0 {{map.w}} {{map.h}}" role="img" aria-labelledby="dh-h">
-          <path class="routemap-land" d="{{map.coast}}" />
-          {{#each list}}<a href="{{url}}" class="dh-pin is-{{area}}" data-pin="{{slug}}" transform="translate({{x}} {{y}})"><circle r="7" /><text x="11" y="4">{{tr name}}</text></a>{{/each}}
+        <svg class="dh-map" viewBox="{{map.vb}}" role="img" aria-labelledby="dh-h" data-dh-svg data-vb="{{map.vb}}" data-areas="{{areaVb}}">
+          {{> map-art mapArt=@root.mapArt}}
+          {{#each list}}<path class="dh-road" d="{{road}}" data-dh-road="{{slug}}" />{{/each}}
+          <g class="mstamp is-airport"><circle cx="{{cmb.x}}" cy="{{cmb.y}}" r="7" /><use href="#ico-plane" x="{{cmb.x}}" y="{{cmb.y}}" width="10" height="10" transform="translate(-5 -5)" /></g>
+          {{#each list}}<a href="{{url}}" class="dh-pin mstamp is-{{area}}" data-pin="{{slug}}"><circle cx="{{x}}" cy="{{y}}" r="8" /><use href="#ico-{{icon}}" x="{{x}}" y="{{y}}" width="11" height="11" transform="translate(-5.5 -5.5)" /><text class="mstamp-label is-strong" x="{{x}}" y="{{y}}" dx="11" dy="3.5">{{tr name}}</text></a>{{/each}}
         </svg>
       </div>
       <div>

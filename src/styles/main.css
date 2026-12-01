@@ -29,6 +29,17 @@
   --color-margin: rgb(180 83 42 / 0.45);
   --color-transparent: transparent;
   --color-current: currentColor;
+  /* Maps (illustrated): sea bands, land, relief, parks */
+  --color-map-sea: #e4eef3;
+  --color-map-shallow-1: #c3d9e6;
+  --color-map-shallow-2: #d3e4ee;
+  --color-map-shallow-3: #dde9f0;
+  --color-map-wave: #7aa3bd;
+  --color-map-land: #f6f4ec;
+  --color-map-hill-1: #dbe5d1;
+  --color-map-hill-2: #bfd1b2;
+  --color-map-hill-3: #9cb48d;
+  --color-map-park: #3d6641;
   --color-tarmac: #262b2a; /* the road strip */
   --color-roadpaint: #f3f2ec; /* white road paint and kilometre posts */
   --color-tea: #4b7a4f; /* hill-country pins on the destinations map */

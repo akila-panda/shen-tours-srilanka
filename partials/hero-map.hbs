@@ -67,6 +67,14 @@
             </defs>
             <ellipse cx="200" cy="330" rx="230" ry="330" fill="url(#hm-sea)" />
             <path class="hm-land" d="{{coast}}" filter="url(#hm-shadow)" data-hm-land />
+            <g class="mx" aria-hidden="true">
+              <path class="mx-relief is-1" d="{{lookup @root.mapArt.relief 0}}" />
+              <path class="mx-relief is-1" d="{{@root.mapArt.knuckles}}" />
+              <path class="mx-relief is-2" d="{{lookup @root.mapArt.relief 1}}" />
+              <path class="mx-relief is-3" d="{{lookup @root.mapArt.relief 2}}" />
+              {{#each @root.mapArt.parks}}<path class="mx-park" d="{{d}}" /><text class="mx-park-label" x="{{x}}" y="{{y}}">{{label}}</text>{{/each}}
+              <text class="mx-tea" x="{{@root.mapArt.tea.x}}" y="{{@root.mapArt.tea.y}}">tea country</text>
+            </g>
             <path class="hm-coast" d="{{coast}}" data-hm-coast />
             <g class="hm-airport-lines" data-hm-airport>
               {{#each airport}}<path class="hm-aline" d="{{path}}" data-hm-aline="{{key}}" />{{/each}}
