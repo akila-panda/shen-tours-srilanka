@@ -24,7 +24,9 @@ export function initPassport(section) {
   const places = [...root.querySelectorAll('[data-pass-place]')];
   const cards = [...root.querySelectorAll('[data-tour-item]')];
   const grid = root.querySelector('[data-tours-list]');
-  const slots = [...root.querySelectorAll('[data-pass-slots] span')];
+  const slots = [...root.querySelectorAll('[data-pass-slot]')];
+  const suggest = root.querySelector('[data-pass-suggest]');
+  const placeGrid = root.querySelector('.pass-places');
   const msg = root.querySelector('[data-pass-msg]');
   const match = root.querySelector('[data-pass-match]');
   const q3 = root.querySelector('[data-pass-q3]');
@@ -46,6 +48,7 @@ export function initPassport(section) {
   const st = {
     month: Number(saved.month) || new Date().getMonth() + 1,
     stamped: (saved.stamped || []).filter((k) => placeMonths[k]).slice(0, MAX),
+    hintDone: !!saved.hintDone,
   };
   const save = () => {
     try {
@@ -106,18 +109,44 @@ export function initPassport(section) {
       p.classList.toggle('is-off', !ok);
       p.querySelector('[data-pass-stamp]').setAttribute('aria-pressed', String(on));
     });
+    // First-time hint on the first card, until something is stamped.
+    const firstMedia = places[0]?.querySelector('.pcard-media');
+    let hint = root.querySelector('.pass-hint');
+    if (!st.stamped.length && !st.hintDone) {
+      if (!hint && firstMedia) {
+        hint = document.createElement('span');
+        hint.className = 'pass-hint';
+        hint.setAttribute('aria-hidden', 'true');
+        hint.innerHTML = `<svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 32C10 16 20 8 32 5"/><path d="M24 3l9 1.5L28 12"/></svg><span>${t('pass.hint', 'tap to stamp the places you like')}</span>`;
+        firstMedia.append(hint);
+      }
+    } else hint?.remove();
+
+    // Suggestion: up to three places at their best this month, one per area.
+    if (suggest) {
+      const areas = new Set();
+      const pick = places.filter((p) => placeMonths[p.dataset.passPlace].includes(m) && !areas.has(p.dataset.area) && areas.add(p.dataset.area)).slice(0, 3).map((p) => p.dataset.passPlace);
+      suggest.hidden = !pick.length || pick.every((k) => st.stamped.includes(k));
+      suggest.querySelector('[data-pass-sg-label]').textContent = t('pass.bestIn', 'Best in {month}:', { month: monthLong(m) });
+      suggest.querySelector('[data-pass-sg-names]').textContent = pick.map(name).join(' · ');
+      const all = suggest.querySelector('[data-pass-sg-all]');
+      all.textContent = t('pass.stampAll', 'Stamp all {n}', { n: pick.length });
+      all.dataset.keys = pick.join(' ');
+    }
     if (inSeason) inSeason.textContent = t('pass.inSeason', '{n} of {total} at their best in {month}', { n: good, total: places.length, month: monthLong(m) });
 
     // Tray
     slots.forEach((s, i) => {
       const k = st.stamped[i];
       s.classList.toggle('is-on', !!k);
+      s.classList.toggle('is-add', !st.stamped.length);
+      s.disabled = !!st.stamped.length;
       s.style.backgroundImage = k && photoOf[k] ? `url("${photoOf[k]}")` : '';
     });
     const res = matches();
     const best = res[0];
     if (!st.stamped.length) {
-      msg.innerHTML = `<span class="hand">${t('pass.trayHand', 'Your trip passport.')}</span> ${t('pass.empty', 'Stamp the places you want to see and we find the tour that goes there.')}`;
+      msg.innerHTML = `<span class="hand">${t('pass.trayHand', 'Your trip passport is empty.')}</span> ${t('pass.empty', 'Tap <b>+ Stamp it</b> on any place, or pick the suggestion above, and we find the tour that goes there.')}`;
     } else {
       let line;
       if (best && !best.miss.length) line = tn('pass.all', st.stamped.length, { one: 'Your place is on <b>{tour}</b>.', other: 'All {n} of your places are on <b>{tour}</b>.' }, { n: st.stamped.length, tour: best.tour.title });
@@ -178,7 +207,39 @@ export function initPassport(section) {
     if (state) Flip.from(state, { duration: 0.6, ease: 'power3.inOut' });
 
     // Map
-    pins.forEach((g) => {
+    suggest?.querySelector('[data-pass-sg-all]').addEventListener('click', (e) => {
+    (e.currentTarget.dataset.keys || '').split(' ').filter(Boolean).forEach((k) => {
+      if (!st.stamped.includes(k)) st.stamped.push(k);
+    });
+    st.stamped = st.stamped.slice(-MAX);
+    st.hintDone = true;
+    save();
+    draw(true);
+  });
+  // The one-time demo: the first card presses its own stamp once when the grid comes into view.
+  const demo = () => {
+    if (reduced() || st.stamped.length || st.hintDone) return;
+    const c = places[0];
+    c.classList.remove('is-demo');
+    void c.offsetWidth;
+    c.classList.add('is-demo');
+    setTimeout(() => c.classList.remove('is-demo'), 1700);
+  };
+  slots.forEach((s) =>
+    s.addEventListener('click', () => {
+      placeGrid?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(demo, 600);
+    }),
+  );
+  if (placeGrid && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((en) => {
+      if (!en.some((x) => x.isIntersecting)) return;
+      io.disconnect();
+      setTimeout(demo, 500);
+    }, { threshold: 0.35 });
+    io.observe(placeGrid);
+  }
+  pins.forEach((g) => {
       const k = g.dataset.passPin;
       g.classList.toggle('is-on', st.stamped.includes(k));
       g.classList.toggle('is-good', !st.stamped.includes(k) && placeMonths[k]?.includes(m));
@@ -201,6 +262,7 @@ export function initPassport(section) {
       const k = p.dataset.passPlace;
       const on = st.stamped.includes(k);
       st.stamped = on ? st.stamped.filter((x) => x !== k) : [...st.stamped, k].slice(-MAX);
+      st.hintDone = true;
       save();
       draw(true);
       if (!on && !reduced()) gsap.fromTo(e.currentTarget, { scale: 1.35 }, { scale: 1, duration: 0.5, ease: 'back.out(2)', clearProps: 'transform' });

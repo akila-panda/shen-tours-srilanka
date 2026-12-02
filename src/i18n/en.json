@@ -679,8 +679,8 @@
  "pass.q3match": "Tours, best match first",
  "pass.stampLabel": "Stamp {place}",
  "pass.stamped": "Stamped",
- "pass.trayHand": "Your trip passport.",
- "pass.empty": "Stamp the places you want to see and we find the tour that goes there.",
+ "pass.trayHand": "Your trip passport is empty.",
+ "pass.empty": "Tap <b>+ Stamp it</b> on any place, or pick the suggestion above, and we find the tour that goes there.",
  "pass.see": "See the tour",
  "pass.ask": "Ask Shen about this",
  "pass.sideLabel": "Your trip so far",
@@ -688,5 +688,10 @@
  "pass.s1": "Month chosen",
  "pass.s2": "Places stamped",
  "pass.s3": "Tour matched",
- "pass.s4": "Message ready"
+ "pass.s4": "Message ready",
+ "pass.q2a": "Tap",
+ "pass.q2b": "on the places you want to see",
+ "pass.stampIt": "+ Stamp it",
+ "pass.stampedBtn": "✓ Stamped",
+ "pass.slotLabel": "Go to the places to stamp"
 }

@@ -21,17 +21,22 @@
         </div>
 
         <div class="pass-step">
-          <h3 class="pass-q"><b aria-hidden="true">2</b>{{t 'pass.q2'}} <span class="pass-note" data-pass-inseason></span></h3>
+          <h3 class="pass-q"><b aria-hidden="true">2</b><span>{{t 'pass.q2a'}} <span class="pass-pill-sample" aria-hidden="true">{{t 'pass.stampIt'}}</span> {{t 'pass.q2b'}}</span> <span class="pass-note" data-pass-inseason></span></h3>
+          <div class="pass-suggest" data-pass-suggest hidden>
+            <span class="hand" data-pass-sg-label></span>
+            <b data-pass-sg-names></b>
+            <button type="button" class="btn-line" data-pass-sg-all></button>
+          </div>
           <ul class="pass-places">
             {{#each places}}
-            <li class="pcard" data-pass-place="{{slug}}" data-months="{{monthList}}">
+            <li class="pcard" data-pass-place="{{slug}}" data-months="{{monthList}}" data-area="{{area}}">
               <a class="pcard-media" href="{{url}}" tabindex="-1" aria-hidden="true">
                 {{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 1100px) 16vw, (min-width: 700px) 30vw, 46vw" alt="" loading="lazy" width="1280" height="853" />{{/with}}
                 <span class="pcard-season" data-pass-season hidden></span>
                 <span class="pcard-mark">{{t 'pass.stamped'}}</span>
               </a>
               <button type="button" class="pcard-stamp" data-pass-stamp aria-pressed="false" aria-label="{{t 'pass.stampLabel' place=(tr name)}}">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v7M8 10h8l1 5H7zM5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span class="pcard-stamp-add" aria-hidden="true">{{t 'pass.stampIt'}}</span><span class="pcard-stamp-done" aria-hidden="true">{{t 'pass.stampedBtn'}}</span>
               </button>
               <div class="pcard-body">
                 <span class="pcard-region">{{tr region}}</span>
@@ -45,8 +50,8 @@
 
         <div class="pass-tray" data-pass-tray>
           <div class="pass-tray-row">
-            <div class="pass-slots" data-pass-slots aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-            <p class="pass-msg" data-pass-msg aria-live="polite"><span class="hand">{{t 'pass.trayHand'}}</span> {{t 'pass.empty'}}</p>
+            <div class="pass-slots" data-pass-slots><button type="button" class="pass-slot" data-pass-slot aria-label="{{t 'pass.slotLabel'}}"></button><button type="button" class="pass-slot" data-pass-slot aria-label="{{t 'pass.slotLabel'}}"></button><button type="button" class="pass-slot" data-pass-slot aria-label="{{t 'pass.slotLabel'}}"></button><button type="button" class="pass-slot" data-pass-slot aria-label="{{t 'pass.slotLabel'}}"></button></div>
+            <p class="pass-msg" data-pass-msg aria-live="polite"><span class="hand">{{t 'pass.trayHand'}}</span> {{{t 'pass.empty'}}}</p>
           </div>
           <div class="pass-match" data-pass-match hidden>
             <img data-pass-match-img src="" alt="" width="128" height="85" />
