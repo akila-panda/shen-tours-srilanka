@@ -1319,6 +1319,9 @@ const helpers = {
 const INNER = writeInner();
 
 export default defineConfig({
+  // GitHub Pages preview (npm run build:pages): the site is served from /<repo>/, not the domain root.
+  // tools/pages.mjs then prefixes the root-relative links the templates write.
+  base: process.env.PAGES_BASE || '/',
   plugins: [
     tailwindcss(),
     handlebars({
