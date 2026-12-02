@@ -463,6 +463,30 @@ function destHubContext(tours, D, lang) {
   const cmb = proj(readJson('places').cmb.lat, readJson('places').cmb.lon);
   return { list, map: { w: MAP.w, h: MAP.h, coast: COAST_PATH, vb: `0 0 ${MAP.w} ${MAP.h}` }, areaVb: JSON.stringify(areaVb), cmb: { x: cmb[0], y: cmb[1] } };
 }
+// Trip passport (homepage): pick a month, stamp places, see the tour that goes there.
+function passportContext(tours, D, lang) {
+  const places = readJson('places');
+  const locale = lang === 'pl' ? 'pl-PL' : 'en-GB';
+  const list = destList(D, lang).map((d) => ({ ...d, tourCount: tours.filter((t) => t.route?.includes(d.slug)).length }));
+  const cmb = proj(places.cmb.lat, places.cmb.lon);
+  const routeTours = tours.map((t) => ({ slug: t.slug, road: roadPath(t.route ?? []) }));
+  const data = {
+    tours: tours.map((t) => ({ slug: t.slug, title: D(t.title), days: t.durationDays, stops: (t.route ?? []).filter((k) => k !== 'cmb'), url: t.url, photo: PHOTOS[t.photo?.key]?.src ?? null })),
+    names: Object.fromEntries(Object.entries(places).map(([k, v]) => [k, D(v.name)])),
+    namesEn: Object.fromEntries(Object.entries(places).map(([k, v]) => [k, typeof v.name === 'string' ? v.name : v.name?.en ?? k])),
+  };
+  return {
+    months: Array.from({ length: 12 }, (_, i) => {
+      const d = new Date(2026, i, 1);
+      const long = d.toLocaleString(locale, { month: 'long' });
+      return { n: i + 1, short: d.toLocaleString(locale, { month: 'short' }).replace('.', ''), long: long.charAt(0).toUpperCase() + long.slice(1) };
+    }),
+    places: list,
+    roads: routeTours,
+    cmb: { x: cmb[0], y: cmb[1] },
+    passJson: JSON.stringify(data).replace(/</g, '\\u003c'),
+  };
+}
 function destPageContext(slug, tours, D, lang, waLink) {
   const list = destList(D, lang);
   const d = list.find((x) => x.slug === slug);
@@ -1054,6 +1078,7 @@ function context(pagePath) {
     })(),
     // Destinations hub and place pages (doc 12, P4).
     destHub: page.type === 'destinations' ? destHubContext(tours, D, lang) : null,
+    passport: !page.type ? passportContext(tours, D, lang) : null,
     destPage: page.type === 'dest' ? destPageContext(page.slug, tours, D, lang, waLink) : null,
     // Plan my trip, travel info (doc 12, P5–P6).
     planPlaces: page.type === 'plan' ? { list: destList(D, lang), map: { w: MAP.w, h: MAP.h, coast: COAST_PATH }, airport: proj(7.18, 79.88), legsJson: planLegs() } : null,

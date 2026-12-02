@@ -2599,3 +2599,526 @@
     opacity: 1;
   }
 }
+
+/* ---------- Plan your Sri Lanka: trip passport (homepage) ---------- */
+@layer components {
+  .pass-anchor {
+    display: block;
+    position: relative;
+    top: calc(-1 * var(--spacing-header));
+  }
+  .pass {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  @media (min-width: 1100px) {
+    .pass {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      align-items: start;
+    }
+    .pass-side {
+      position: sticky;
+      top: calc(var(--spacing-header) + 1.25rem);
+    }
+  }
+  .pass-main {
+    display: grid;
+    gap: clamp(1.75rem, 3vw, 2.5rem);
+    min-width: 0;
+  }
+  .pass-step {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .pass-q {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.7rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-body-lg);
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .pass-q > b {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-laterite);
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    align-self: center;
+  }
+  .pass-note {
+    font-size: var(--text-small);
+    font-weight: 400;
+    color: var(--color-ink-soft);
+  }
+  .pass-months {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.3rem;
+  }
+  @media (max-width: 640px) {
+    .pass-months {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  .pass-month {
+    min-height: 2.75rem;
+    border: 1.5px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-paper);
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: var(--text-label);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .pass-month:hover {
+    border-color: var(--color-ink);
+  }
+  .pass-month[aria-pressed='true'] {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Place cards */
+  .pass-places {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.6rem, 1.4vw, 1rem);
+  }
+  @media (min-width: 700px) {
+    .pass-places {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .pcard {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+    box-shadow: 0 1px 0 var(--color-line), 0 16px 34px -30px rgb(22 35 27 / 0.55);
+    transition: box-shadow var(--duration-base) var(--ease-out-expo), opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out-expo);
+  }
+  .pcard.is-stamped {
+    box-shadow: 0 0 0 2.5px var(--color-laterite), 0 16px 34px -26px rgb(22 35 27 / 0.6);
+  }
+  .pcard-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--color-mist);
+  }
+  .pcard-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-out-expo), filter var(--duration-base) var(--ease-out);
+  }
+  .pcard:hover .pcard-media img {
+    transform: scale(1.04);
+  }
+  .pcard.is-off:not(.is-stamped) .pcard-media img {
+    filter: grayscale(0.65) brightness(0.95);
+  }
+  .pcard-season {
+    position: absolute;
+    top: 0.55rem;
+    left: 0.55rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-ticket-yellow);
+    color: var(--color-ink);
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .pcard-season.is-off {
+    background: var(--color-paper);
+    color: var(--color-ink-soft);
+  }
+  .pcard-stamp {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px dashed var(--color-paper);
+    border-radius: var(--radius-pill);
+    background: rgb(22 35 27 / 0.42);
+    color: var(--color-paper);
+    backdrop-filter: blur(3px);
+    transition: background var(--duration-fast) var(--ease-out), rotate var(--duration-base) var(--ease-out-expo), border-color var(--duration-fast);
+  }
+  .pcard-stamp svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .pcard-stamp:hover {
+    rotate: -12deg;
+  }
+  .pcard-stamp[aria-pressed='true'] {
+    border-style: solid;
+    border-color: var(--color-paper);
+    background: var(--color-laterite);
+    rotate: -12deg;
+  }
+  .pcard-mark {
+    position: absolute;
+    left: 0.55rem;
+    bottom: 0.55rem;
+    padding: 0.05rem 0.4rem;
+    border: 2px solid var(--color-laterite-deep);
+    border-radius: var(--radius-sm);
+    background: rgb(255 255 255 / 0.9);
+    color: var(--color-laterite-deep);
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    rotate: -8deg;
+    scale: 1.3;
+    transition: opacity var(--duration-fast) var(--ease-out), scale var(--duration-base) var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .pcard.is-stamped .pcard-mark {
+    opacity: 1;
+    scale: 1;
+  }
+  .pcard-body {
+    display: grid;
+    align-content: start;
+    gap: 0.15rem;
+    padding: 0.7rem 0.85rem 0.9rem;
+  }
+  .pcard-region {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+  .pcard-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.45rem;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .pcard-name a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .pcard-name a:hover {
+    color: var(--color-laterite-deep);
+  }
+  .pcard-tag {
+    font-size: var(--text-small);
+    line-height: 1.35;
+    color: var(--color-ink-soft);
+  }
+
+  /* Tray */
+  .pass-tray {
+    position: sticky;
+    bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    z-index: 5;
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.55);
+  }
+  .pass-tray-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+  .pass-slots {
+    display: flex;
+    gap: 0.3rem;
+    flex: none;
+  }
+  .pass-slots span {
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1.5px dashed var(--color-line-light);
+    border-radius: var(--radius-pill);
+    background: center / cover no-repeat;
+  }
+  .pass-slots span.is-on {
+    border: 2px solid var(--color-ticket-yellow);
+    animation: pass-pop var(--duration-base) var(--ease-out-expo);
+  }
+  @keyframes pass-pop {
+    from {
+      transform: scale(0.4) rotate(-20deg);
+    }
+  }
+  .pass-msg {
+    flex: 1 1 16rem;
+    min-width: 0;
+    font-size: var(--text-small);
+    line-height: 1.45;
+  }
+  .pass-msg b {
+    color: var(--color-ticket-yellow);
+    font-weight: 600;
+  }
+  .pass-msg .hand {
+    color: var(--color-ticket-yellow);
+    font-size: 1.1em;
+  }
+  .pass-match {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 0.55rem;
+    border-radius: var(--radius-md);
+    background: rgb(255 255 255 / 0.07);
+  }
+  .pass-match img {
+    width: 4.5rem;
+    height: 3rem;
+    object-fit: cover;
+    border-radius: 8px;
+    flex: none;
+  }
+  .pass-match p {
+    display: grid;
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+  .pass-match b {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.3rem;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .pass-match small {
+    color: rgb(255 255 255 / 0.75);
+    font-size: 0.8rem;
+  }
+  .pass-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pass-tray .btn-line {
+    border-color: var(--color-line-light);
+    color: var(--color-paper);
+  }
+  .pass-tray .btn-line:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  /* Tours inside the passport */
+  .pass-tours .tcard {
+    transition: opacity var(--duration-base) var(--ease-out), filter var(--duration-base) var(--ease-out);
+  }
+  .pass-tours .tcard.is-dim {
+    opacity: 0.45;
+    filter: grayscale(0.7);
+  }
+  .pass-tours .tcard.is-best .tcard-in {
+    box-shadow: 0 0 0 2.5px var(--color-laterite), 0 24px 50px -34px rgb(22 35 27 / 0.6);
+  }
+  .tcard-fit {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    color: var(--color-ink-soft);
+  }
+  .tcard-fit-bar {
+    display: block;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--color-wash);
+  }
+  .tcard-fit-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--color-tea);
+    transition: width var(--duration-base) var(--ease-out-expo);
+  }
+
+  /* Side map */
+  .pass-side {
+    display: none;
+  }
+  @media (min-width: 1100px) {
+    .pass-side {
+      display: grid;
+      gap: 0.75rem;
+    }
+  }
+  .pass-side .label {
+    color: var(--color-ink-soft);
+  }
+  .pass-map {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 1px 0 var(--color-line), 0 20px 40px -34px rgb(22 35 27 / 0.6);
+  }
+  .pass-road {
+    fill: none;
+    stroke: var(--color-laterite);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+  .pass-road.is-on {
+    opacity: 1;
+  }
+  .pass-pin {
+    cursor: pointer;
+  }
+  .pass-pin circle {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 2;
+    transition: fill var(--duration-fast) var(--ease-out);
+  }
+  .pass-pin.is-good circle {
+    fill: var(--color-ticket-yellow);
+  }
+  .pass-pin.is-on circle {
+    fill: var(--color-laterite);
+    stroke: var(--color-laterite-deep);
+  }
+  .pass-pin text,
+  .pass-cmb text {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    fill: var(--color-ink);
+    paint-order: stroke;
+    stroke: var(--color-map-land);
+    stroke-width: 3px;
+  }
+  .pass-cmb circle {
+    fill: var(--color-ink);
+  }
+  .pass-steps {
+    display: grid;
+    gap: 0.4rem;
+    counter-reset: pass;
+  }
+  .pass-steps li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: var(--text-small);
+    color: var(--color-ink-soft);
+  }
+  .pass-steps li::before {
+    counter-increment: pass;
+    content: counter(pass);
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-line);
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    transition: background var(--duration-base) var(--ease-out);
+  }
+  .pass-steps li.is-done {
+    color: var(--color-ink);
+  }
+  .pass-steps li.is-done::before {
+    background: var(--color-tea);
+  }
+  @media (max-width: 767.98px) {
+    .pass-tray {
+      bottom: calc(3.6rem + env(safe-area-inset-bottom, 0px) + 0.5rem);
+      padding: 0.7rem 0.8rem;
+      gap: 0.55rem;
+    }
+    .pass-slots span {
+      width: 1.8rem;
+      height: 1.8rem;
+    }
+    .pass-match img {
+      display: none;
+    }
+    .pass-match {
+      padding: 0;
+      background: none;
+    }
+    .pass-msg {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex-basis: 10rem;
+    }
+    .pass-msg .hand {
+      display: none;
+    }
+    .pass-match {
+      flex-wrap: nowrap;
+    }
+    .pass-match p {
+      flex: 1 1 0;
+    }
+    .pass-match small,
+    .pass-actions [data-pass-see] {
+      display: none;
+    }
+    .pass-match b {
+      font-size: 1.1rem;
+    }
+    .pass-actions .btn-solid {
+      padding-inline: 0.9rem;
+      white-space: nowrap;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pcard,
+    .pcard-media img,
+    .pcard-stamp,
+    .pcard-mark,
+    .tcard-fit-bar i {
+      transition: none;
+    }
+    .pass-slots span.is-on {
+      animation: none;
+    }
+  }
+}

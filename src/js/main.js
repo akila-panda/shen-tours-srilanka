@@ -11,12 +11,12 @@ initCurtain();
 // Sections initialise in page order: ScrollTrigger needs pins higher on the page created before
 // the triggers below them, or those triggers measure the wrong positions.
 const eager = import.meta.glob(
-  './sections/{header,footer,heromap,trust,tours,dest,before,climb,trip,faq,book}.js',
+  './sections/{header,footer,heromap,trust,tours,before,climb,trip,faq,book}.js',
   { eager: true },
 );
 const lazy = import.meta.glob([
   './sections/*.js',
-  '!./sections/{header,footer,heromap,trust,tours,dest,before,climb,trip,faq,book}.js',
+  '!./sections/{header,footer,heromap,trust,tours,before,climb,trip,faq,book}.js',
 ]);
 const nameOf = (path) => path.split('/').pop().replace('.js', '');
 const eagerBy = Object.fromEntries(Object.entries(eager).map(([p, m]) => [nameOf(p), m]));

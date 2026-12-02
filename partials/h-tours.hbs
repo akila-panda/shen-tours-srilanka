@@ -1,24 +1,91 @@
-<!-- Tour packages: familiar photo cards with the basics on the card, filters, and an itinerary quick view. -->
-<section id="tours" class="tours2" data-section="tours" aria-labelledby="tours-title">
+<!-- Plan your Sri Lanka (trip passport): one section for places and tours. Pick a month, stamp the
+     places you want to see, and the passport finds the tour that already goes there (or offers a
+     custom route) and writes the WhatsApp message. Without JS: every place and tour card still links. -->
+<section id="tours" class="tours2 pass-sec" data-section="tours" aria-labelledby="tours-title">
+  <span id="destinations" class="pass-anchor" aria-hidden="true"></span>
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="tours-title"><span class="hand">{{t 'tours2.hand'}}</span>{{t 'tours2.title'}}</h2>
-      <p>{{t 'tours2.lead'}}</p>
+      <h2 id="tours-title"><span class="hand">{{t 'pass.hand'}}</span>{{t 'pass.title'}}</h2>
+      <p>{{t 'pass.lead'}}</p>
     </div>
 
-    <div class="tours2-bar">
-      <div class="tour-chips" data-tour-filters role="group" aria-label="{{t 'tours.filter'}}">
-        <button type="button" class="chip" data-tour-filter="all" aria-pressed="true">{{t 'tours.all'}} <span>{{tours.length}}</span></button>
-        {{#each tourFilters}}<button type="button" class="chip" data-tour-filter="{{key}}" aria-pressed="false">{{label}} <span>{{count}}</span></button>{{/each}}
+    {{#with passport}}
+    <script type="application/json" data-pass-data>{{{passJson}}}</script>
+    <div class="pass" data-passport data-wa="{{digits @root.business.whatsapp}}">
+      <div class="pass-main">
+        <div class="pass-step">
+          <h3 class="pass-q"><b aria-hidden="true">1</b>{{t 'pass.q1'}}</h3>
+          <div class="pass-months" role="group" aria-label="{{t 'pass.q1'}}">
+            {{#each months}}<button type="button" class="pass-month" data-pass-month="{{n}}" data-long="{{long}}" aria-pressed="false" aria-label="{{long}}">{{short}}</button>{{/each}}
+          </div>
+        </div>
+
+        <div class="pass-step">
+          <h3 class="pass-q"><b aria-hidden="true">2</b>{{t 'pass.q2'}} <span class="pass-note" data-pass-inseason></span></h3>
+          <ul class="pass-places">
+            {{#each places}}
+            <li class="pcard" data-pass-place="{{slug}}" data-months="{{monthList}}">
+              <a class="pcard-media" href="{{url}}" tabindex="-1" aria-hidden="true">
+                {{#with (photo @root.photos photo.key)}}<img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 1100px) 16vw, (min-width: 700px) 30vw, 46vw" alt="" loading="lazy" width="1280" height="853" />{{/with}}
+                <span class="pcard-season" data-pass-season hidden></span>
+                <span class="pcard-mark">{{t 'pass.stamped'}}</span>
+              </a>
+              <button type="button" class="pcard-stamp" data-pass-stamp aria-pressed="false" aria-label="{{t 'pass.stampLabel' place=(tr name)}}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v7M8 10h8l1 5H7zM5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <div class="pcard-body">
+                <span class="pcard-region">{{tr region}}</span>
+                <h4 class="pcard-name"><a href="{{url}}">{{tr name}}</a></h4>
+                <p class="pcard-tag">{{tr tagline}}{{#if days}} · {{tr days}}{{/if}}</p>
+              </div>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+
+        <div class="pass-tray" data-pass-tray>
+          <div class="pass-tray-row">
+            <div class="pass-slots" data-pass-slots aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <p class="pass-msg" data-pass-msg aria-live="polite"><span class="hand">{{t 'pass.trayHand'}}</span> {{t 'pass.empty'}}</p>
+          </div>
+          <div class="pass-match" data-pass-match hidden>
+            <img data-pass-match-img src="" alt="" width="128" height="85" />
+            <p><b data-pass-match-title></b><small data-pass-match-meta></small></p>
+            <div class="pass-actions">
+              <a class="btn-line" href="#tours" data-pass-see>{{t 'pass.see'}}</a>
+              <a class="btn-solid is-laterite" href="{{@root.quoteUrl}}" data-pass-ask target="_blank" rel="noopener">{{t 'pass.ask'}}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pass-step">
+          <h3 class="pass-q"><b aria-hidden="true">3</b><span data-pass-q3 data-match="{{t 'pass.q3match'}}">{{t 'pass.q3'}}</span></h3>
+          <p class="sr-only" data-tour-count role="status">{{tn 'tours.count' @root.tours.length}}</p>
+          <ul class="tours2-grid pass-tours" data-tours-list>
+            {{#each @root.tours}}
+            {{> tour-card}}
+            {{/each}}
+          </ul>
+        </div>
       </div>
-      <p class="tours2-count" data-tour-count role="status">{{tn 'tours.count' tours.length}}</p>
-    </div>
 
-    <ul class="tours2-grid" data-tours-list>
-      {{#each tours}}
-      {{> tour-card}}
-      {{/each}}
-    </ul>
+      <aside class="pass-side" aria-label="{{t 'pass.sideLabel'}}">
+        <p class="label">{{t 'pass.sideLabel'}}</p>
+        <svg class="pass-map" viewBox="0 0 360 600" role="img" aria-label="{{t 'pass.mapLabel'}}">
+          <use href="#mx-art" class="mx-use" />
+          {{#each roads}}<path class="pass-road" data-pass-road="{{slug}}" d="{{road}}" />{{/each}}
+          <g class="pass-cmb" transform="translate({{cmb.x}} {{cmb.y}})"><circle r="5" /><text x="-9" y="4" text-anchor="end">CMB</text></g>
+          {{#each places}}<g class="pass-pin" data-pass-pin="{{slug}}" transform="translate({{x}} {{y}})"><circle r="6.5" /><text x="{{#if (gt x 240)}}-11{{else}}11{{/if}}" y="4" text-anchor="{{#if (gt x 240)}}end{{else}}start{{/if}}">{{tr name}}</text></g>{{/each}}
+        </svg>
+        <ol class="pass-steps">
+          <li data-pass-done="1">{{t 'pass.s1'}}</li>
+          <li data-pass-done="2">{{t 'pass.s2'}}</li>
+          <li data-pass-done="3">{{t 'pass.s3'}}</li>
+          <li data-pass-done="4">{{t 'pass.s4'}}</li>
+        </ol>
+      </aside>
+    </div>
+    {{/with}}
 
     <div class="tours2-foot">
       {{#if offers.length}}

@@ -1,6 +1,7 @@
 import { gsap, ScrollTrigger, MQ, lenis } from '../motion.js';
 import { Flip } from 'gsap/Flip';
 import { tn } from '../lib/i18n.js';
+import { initPassport } from '../lib/passport.js';
 
 gsap.registerPlugin(Flip);
 
@@ -15,6 +16,7 @@ export function init(section) {
   const chips = [...section.querySelectorAll('[data-tour-filter]')];
   const count = section.querySelector('[data-tour-count]');
   if (!items.length) return;
+  initPassport(section);
   const animate = () => !matchMedia(MQ.reduced).matches;
 
   const monthSel = section.querySelector('[data-tour-month]');
