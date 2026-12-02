@@ -253,6 +253,32 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .stepper button { border: 0; background: var(--paper); width: 2.4rem; height: 2.4rem; font-size: 1.1rem; }
 .stepper output { min-width: 2.5rem; text-align: center; font-family: var(--display); font-size: 1.3rem; }
 
+/* Stamp hints (recommended) */
+.stamp-pill { position: absolute; top: .5rem; right: .5rem; display: inline-flex; align-items: center; gap: .3rem; border: 0; border-radius: 999px; padding: .42rem .8rem; background: var(--paper); color: var(--ink); font-family: var(--ticket); font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 16px -8px rgb(22 35 27 / .55); transition: background .2s, color .2s, transform .35s var(--ease); }
+.stamp-pill:hover { background: var(--t-yellow); transform: translateY(-1px); }
+.stamp-pill .sp-done { display: none; }
+.stamp-pill[aria-pressed="true"] { background: var(--laterite); color: var(--paper); }
+.stamp-pill[aria-pressed="true"] .sp-add { display: none; }
+.stamp-pill[aria-pressed="true"] .sp-done { display: inline; }
+.pill-sample { display: inline-flex; vertical-align: .1em; border-radius: 999px; padding: .12rem .55rem; background: var(--paper); border: 1.5px solid var(--ink); font-family: var(--ticket); font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; margin-inline: .15rem; }
+.pcard.is-demo .stamp-pill { animation: press 1.6s var(--ease) 1; }
+.pcard.is-demo .stamped-mark { animation: markflash 1.6s var(--ease) 1; }
+@keyframes press { 0%, 20% { transform: none; } 32% { transform: scale(.86); background: var(--laterite); color: var(--paper); } 45%, 70% { transform: scale(1.04); background: var(--laterite); color: var(--paper); } 100% { transform: none; } }
+@keyframes markflash { 0%, 30% { opacity: 0; transform: rotate(-8deg) scale(1.5); } 42%, 72% { opacity: 1; transform: rotate(-8deg) scale(1); } 100% { opacity: 0; } }
+.hint { position: absolute; top: 3.1rem; right: .4rem; z-index: 3; width: 11.5rem; pointer-events: none; display: grid; justify-items: end; animation: swap .5s var(--ease); }
+.hint svg { width: 2.6rem; height: 2.2rem; color: var(--t-yellow); margin-right: 1.4rem; }
+.hint p { margin: 0; padding: .35rem .6rem; border-radius: 8px; background: var(--ink); color: var(--t-yellow); font-family: var(--hand); font-size: 1.05rem; line-height: 1.2; text-align: right; box-shadow: 0 8px 20px -10px rgb(0 0 0 / .5); }
+.suggest { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; padding: .7rem .9rem; border-radius: 12px; background: var(--t-green); font-size: .92rem; }
+.suggest b { font-weight: 600; }
+.suggest .hand { font-size: 1.1rem; }
+.suggest .btn { padding: .5rem .85rem; font-size: .78rem; }
+.slot-add { cursor: pointer; border-style: dashed !important; color: var(--t-yellow) !important; font-size: 1.1rem !important; font-weight: 700; background: none; }
+.slot-add:hover { border-color: var(--t-yellow) !important; }
+.replay { background: none; border: 0; padding: 0; font-family: var(--hand); color: var(--ballpoint); font-size: 1.05rem; text-decoration: underline; text-underline-offset: 3px; }
+.changed { margin: 0; padding: .8rem 1rem; list-style: none; border-radius: 12px; background: rgb(246 231 166 / .12); border: 1px solid rgb(246 231 166 / .35); display: grid; gap: .35rem; font-size: .9rem; }
+.changed li::before { content: "New"; font-family: var(--ticket); font-weight: 700; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; background: var(--t-yellow); color: var(--ink); border-radius: 4px; padding: .05rem .35rem; margin-right: .5rem; }
+@media (prefers-reduced-motion: reduce) { .pcard.is-demo .stamp-pill, .pcard.is-demo .stamped-mark { animation: none; } }
+
 /* Recommended */
 .rec { background: var(--ink) !important; color: var(--paper); }
 .rec .brief p, .rec .facts dt { color: rgb(255 255 255 / .72); }
@@ -422,6 +448,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <h2>Recommended: the trip passport</h2>
       <p class="hand">Month first, stamp places, see the matching tour, send it to Shen. One path, nothing typed twice.</p>
       <p>Combines 2 + 1 + 7. The month row sets the season, stamps build the shortlist, the passport finds the tour or offers a custom route, and the WhatsApp message is already written.</p>
+      <ul class="changed" aria-label="Stamp hints"><li>Labelled button: "+ Stamp it" becomes "✓ Stamped"</li><li>The first card shows the stamp once, with a handwritten "tap to stamp" note</li><li>The empty tray says what to press; its + slots jump to the places</li><li>"Best in your month" suggestion stamps three places in one tap</li></ul>
       <ul class="pros"><li>Every step keeps what the visitor already chose</li><li>Works for "I know places" and "I know dates"</li><li>Uses only data the site already has</li></ul>
       <dl class="facts"><div><dt>Replaces</dt><dd>Where to go + Tour packages</dd></div><div><dt>Effort</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i></i></span> Medium</dd></div></dl>
     </div>
@@ -455,7 +482,7 @@ function placeCard(d, { stamp = false, month = null } = {}) {
   return `<article class="pcard" data-slug="${d.slug}">
     <div class="ph"><img src="${d.img}" alt="" loading="lazy" width="640" height="427">
       ${month ? `<span class="badge ${good ? '' : 'off'}">${good ? 'Good in ' + MONTHS[month-1] : 'Off season'}</span>` : ''}
-      ${stamp ? `<button class="stamp-btn" type="button" aria-pressed="false" aria-label="Stamp ${esc(d.name)}">${STAMP}</button><span class="stamped-mark">Stamped</span>` : ''}
+      ${stamp === 'pill' ? `<button class="stamp-pill" type="button" aria-pressed="false" aria-label="Stamp ${esc(d.name)}"><span class="sp-add">+ Stamp it</span><span class="sp-done">✓ Stamped</span></button><span class="stamped-mark">Stamped</span>` : stamp ? `<button class="stamp-btn" type="button" aria-pressed="false" aria-label="Stamp ${esc(d.name)}">${STAMP}</button><span class="stamped-mark">Stamped</span>` : ''}
     </div>
     <div class="bd"><span class="rg">${esc(d.region)}</span><span class="nm">${esc(d.name)}</span><span class="tg">${esc(d.tag)} · ${esc(d.days)}</span></div>
   </article>`;
@@ -667,10 +694,10 @@ const monthRow = (sel) => `<div class="months" role="group" aria-label="Travel m
 /* ★ Recommended */
 (() => {
   const el = document.getElementById('drec'); const st = { month: NOW, stamped: [], people: 2, sent: false };
-  el.append(h(`<div class="stage-head"><h3>Plan your Sri Lanka</h3><span class="hand">month, places, done</span></div>
+  el.append(h(`<div class="stage-head"><h3>Plan your Sri Lanka</h3><button type="button" class="replay" data-replay>reset and show the hint again</button></div>
     <div class="rec-grid"><div style="display:grid;gap:1.1rem;min-width:0">
       <div class="q"><div class="qh"><b style="font-family:var(--display);color:var(--laterite);font-size:1.4rem">1</b><span style="font-weight:600">When are you coming?</span></div>${monthRow(st.month)}</div>
-      <div class="q"><div class="qh"><b style="font-family:var(--display);color:var(--laterite);font-size:1.4rem">2</b><span style="font-weight:600">Stamp the places you want to see</span><span class="note" data-n></span></div><div class="pgrid" data-p></div></div>
+      <div class="q"><div class="qh"><b style="font-family:var(--display);color:var(--laterite);font-size:1.4rem">2</b><span style="font-weight:600">Tap <span class="pill-sample">+ Stamp it</span> on the places you want to see</span><span class="note" data-n></span></div><div class="suggest" data-sg></div><div class="pgrid" data-p></div></div>
       <div class="tray" aria-live="polite"><div class="tray-row"><div class="slots"></div><div class="msg"></div></div><div class="m"></div></div>
       <div class="q"><div class="qh"><b style="font-family:var(--display);color:var(--laterite);font-size:1.4rem">3</b><span style="font-weight:600">Tours, best match first</span></div><div class="tgrid" data-t></div></div>
     </div>
@@ -684,13 +711,17 @@ const monthRow = (sel) => `<div class="months" role="group" aria-label="Travel m
     el.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === m));
     const ps = [...D.dest].sort((a, b) => b.months.includes(m) - a.months.includes(m));
     const grid = el.querySelector('[data-p]');
-    grid.innerHTML = ps.map(d => placeCard(d, { stamp: true, month: m })).join('');
-    grid.querySelectorAll('.pcard').forEach(c => { const on = st.stamped.includes(c.dataset.slug); c.classList.toggle('is-stamped', on); c.querySelector('.stamp-btn').setAttribute('aria-pressed', on); });
+    grid.innerHTML = ps.map(d => placeCard(d, { stamp: 'pill', month: m })).join('');
+    grid.querySelectorAll('.pcard').forEach(c => { const on = st.stamped.includes(c.dataset.slug); c.classList.toggle('is-stamped', on); c.querySelector('.stamp-pill').setAttribute('aria-pressed', on); });
+    if (!st.stamped.length && !st.hintDone) { const first = grid.querySelector('.pcard'); first.querySelector('.ph').append(h('<div class="hint" aria-hidden="true"><svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 32 C 10 16, 20 8, 32 5"/><path d="M24 3 L 33 4.5 L 28 12"/></svg><p>tap to stamp the places you like</p></div>')); }
+    const sgEl = el.querySelector('[data-sg]'); const seen = new Set(); const sug = ps.filter(d => d.months.includes(m) && !seen.has(d.area) && seen.add(d.area)).slice(0, 3).map(d => d.slug);
+    sgEl.hidden = !sug.length || sug.every(k => st.stamped.includes(k));
+    sgEl.innerHTML = sug.length ? `<span class="hand">Best in ${MONTHS_FULL[m-1]}:</span><b>${sug.map(name).join(' · ')}</b><button class="btn btn-ghost" type="button" data-sgall="${sug.join(' ')}">Stamp all ${sug.length === 3 ? 'three' : sug.length}</button>` : '';
     el.querySelector('[data-n]').textContent = `· ${D.dest.filter(d => d.months.includes(m)).length} in season`;
     const res = matchTours(st.stamped), best = res[0];
     const slots = el.querySelector('.slots'), msg = el.querySelector('.msg'), mm = el.querySelector('.m');
-    slots.innerHTML = [0,1,2,3].map(i => st.stamped[i] ? `<span class="slot on"><img src="${byDest[st.stamped[i]].img}" alt=""></span>` : `<span class="slot">${i+1}</span>`).join('');
-    if (!st.stamped.length) { msg.innerHTML = '<span class="hand">Your trip passport.</span> Stamp places above and we find the tour that goes there.'; mm.innerHTML = ''; }
+    slots.innerHTML = [0,1,2,3].map(i => st.stamped[i] ? `<span class="slot on"><img src="${byDest[st.stamped[i]].img}" alt=""></span>` : (st.stamped.length ? `<span class="slot">${i+1}</span>` : `<button type="button" class="slot slot-add" data-goto aria-label="Go to the places">+</button>`)).join('');
+    if (!st.stamped.length) { msg.innerHTML = '<span class="hand">Your trip passport is empty.</span> Tap <b>+ Stamp it</b> on any place, or pick the suggestion above, and we find the tour that goes there.'; mm.innerHTML = ''; }
     else {
       const off = st.stamped.filter(k => !byDest[k].months.includes(m)).map(name);
       let line = best && !best.miss.length ? `All ${st.stamped.length} places are on <b>${best.t.title}</b>.` : best ? `<b>${best.hit.length} of ${st.stamped.length}</b> are on ${best.t.title}. Shen can add ${best.miss.map(name).join(' and ')}.` : 'No tour covers these. Shen will plan your own route.';
@@ -710,11 +741,16 @@ const monthRow = (sel) => `<div class="months" role="group" aria-label="Travel m
   };
   el.addEventListener('click', e => {
     const mb = e.target.closest('[data-m]'); if (mb) { st.month = +mb.dataset.m; draw(); return; }
-    const sb = e.target.closest('.stamp-btn'); if (sb) { const k = sb.closest('.pcard').dataset.slug; st.stamped = st.stamped.includes(k) ? st.stamped.filter(x => x !== k) : [...st.stamped, k].slice(-4); draw(); return; }
+    const sb = e.target.closest('.stamp-pill'); if (sb) { const k = sb.closest('.pcard').dataset.slug; st.hintDone = true; st.stamped = st.stamped.includes(k) ? st.stamped.filter(x => x !== k) : [...st.stamped, k].slice(-4); draw(); return; }
+    const sg = e.target.closest('[data-sgall]'); if (sg) { st.hintDone = true; sg.dataset.sgall.split(' ').forEach(k => { if (!st.stamped.includes(k)) st.stamped.push(k); }); st.stamped = st.stamped.slice(-4); draw(); return; }
+    if (e.target.closest('[data-goto]')) { el.querySelector('[data-p]').scrollIntoView({ behavior: 'smooth', block: 'center' }); demo(); return; }
+    if (e.target.closest('[data-replay]')) { st.stamped = []; st.hintDone = false; draw(); el.querySelector('[data-p]').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(demo, 500); return; }
     const send = e.target.closest('[data-send]'); if (send) { const b = el.querySelector('[data-b]'); b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 400 }); }
   });
-  st.stamped = ['sigiriya', 'kandy', 'ella'];
+  const demo = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const c = el.querySelector('[data-p] .pcard'); if (!c) return; c.classList.remove('is-demo'); void c.offsetWidth; c.classList.add('is-demo'); setTimeout(() => c.classList.remove('is-demo'), 1700); };
   draw();
+  const io = new IntersectionObserver((en) => { if (en.some(x => x.isIntersecting)) { io.disconnect(); setTimeout(demo, 500); } }, { threshold: 0.4 });
+  io.observe(el.querySelector('[data-p]'));
 })();
 })();
 </script>
