@@ -42,6 +42,7 @@
         <li><a class="nav-link" href="{{links.transfers}}" data-need-open="airport">{{t 'nav.transfers'}}</a></li>
         <li><a class="nav-link" href="{{links.destinations}}">{{t 'nav.destinations'}}</a></li>
         <li><a class="nav-link" href="{{links.plan}}">{{t 'nav.plan'}}</a></li>
+        <li class="nav-book"><a class="nav-link" href="{{links.book}}">{{t 'nav.bookShort'}}</a></li>
         <li><a class="nav-link" href="{{links.info}}">{{t 'nav.info'}}</a></li>
         <li><a class="nav-link" href="{{links.about}}">{{t 'nav.about'}}</a></li>
       </ul>
@@ -54,7 +55,7 @@
         <span class="header-wa-num">{{business.whatsapp}}</span>
       </a>
       {{/if}}
-      {{#if quoteUrl}}<a class="btn-ticket header-cta" href="{{quoteUrl}}" data-trip-open>{{t 'header.plan'}}</a>{{/if}}
+      {{#if quoteUrl}}<a class="btn-ticket header-cta" href="{{links.book}}">{{t 'header.plan'}}</a>{{/if}}
       <a class="label" href="{{langSwitch.href}}" hreflang="{{langSwitch.code}}" lang="{{langSwitch.code}}" aria-label="{{langSwitch.text}}, {{langSwitch.name}}">{{langSwitch.text}}</a>
       <a href="#menu" class="menu-btn" aria-controls="menu" aria-expanded="false" data-menu-open>
         <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
@@ -79,6 +80,7 @@
       <li><a href="{{links.transfers}}" data-need-open="airport">{{t 'nav.transfers'}} <span class="hand">{{t 'menu.transfers.hand'}}</span></a></li>
       <li><a href="{{links.destinations}}">{{t 'nav.destinations'}} <span class="hand">{{t 'menu.where.hand'}}</span></a></li>
       <li><a href="{{links.plan}}">{{t 'nav.plan'}} <span class="hand">{{t 'menu.plan.hand'}}</span></a></li>
+      <li><a href="{{links.book}}">{{t 'nav.bookShort'}} <span class="hand">{{t 'menu.book.hand'}}</span></a></li>
       <li><a href="{{links.info}}">{{t 'nav.info'}} <span class="hand">{{t 'menu.info.hand'}}</span></a></li>
       <li><a href="{{links.guides}}">{{t 'nav.guides'}} <span class="hand">{{t 'gd.kicker'}}</span></a></li>
       <li><a href="{{links.about}}">{{t 'nav.about'}} <span class="hand">{{t 'menu.guides.hand'}}</span></a></li>

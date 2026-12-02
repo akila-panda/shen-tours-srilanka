@@ -1897,10 +1897,10 @@
     font-size: var(--text-small);
     color: var(--color-ink-soft);
   }
-  .fare-email {
-    font-size: var(--text-hand);
-    color: var(--color-ink);
-    justify-self: start;
+  .fare .fare-email {
+    justify-self: stretch;
+    justify-content: center;
+    font-size: inherit;
   }
   .bk-steps {
     display: grid;
@@ -3415,24 +3415,38 @@
     font-size: var(--text-hand-lg);
     color: var(--color-ballpoint);
   }
-  .pass-book {
-    justify-self: start;
-    color: var(--color-ticket-yellow);
-    font-size: var(--text-small);
+  .pass-book-short {
+    display: none;
   }
   .plan-book,
-  .trip-book,
-  .book2-email {
-    display: inline-block;
-    margin-top: 0.75rem;
-    font-size: var(--text-small);
+  .trip-book {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.6rem;
   }
-  .pass-match .pass-book {
-    flex-basis: 100%;
+  .book2-email {
+    margin-top: 0.75rem;
   }
   @media (max-width: 767.98px) {
-    .pass-match .pass-book {
+    .pass-match > p {
       display: none;
+    }
+    .pass-match .pass-actions {
+      flex: 1;
+      flex-wrap: nowrap;
+    }
+    .pass-match .pass-actions > * {
+      justify-content: center;
+    }
+    .pass-match .pass-actions .btn-solid {
+      flex: 1;
+    }
+    .pass-book-full {
+      display: none;
+    }
+    .pass-book-short {
+      display: inline;
     }
   }
 }

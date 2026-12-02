@@ -710,5 +710,8 @@
  "bk.again": "Send another request",
  "tp.cmbStart": "Pickup when you land, day 1",
  "tp.cmbEnd": "Drop-off for your flight, day {n}",
- "ti.planMonth": "Plan a trip for {month}"
+ "ti.planMonth": "Plan a trip for {month}",
+ "nav.bookShort": "Book",
+ "menu.book.hand": "no payment now",
+ "bk.request": "Request a booking"
 }

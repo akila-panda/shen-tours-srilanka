@@ -291,6 +291,20 @@
       display: none;
     }
   }
+  .nav-link,
+  .header-cta {
+    white-space: nowrap;
+  }
+  /* Narrow desktops: tighter links, and "Book" leaves the row (the yellow button goes to the same page). */
+  @media (min-width: 1200px) and (max-width: 1439.98px) {
+    .site-nav .nav-link {
+      padding-inline: 0.5rem;
+      font-size: 0.92rem;
+    }
+    .site-nav .nav-book {
+      display: none;
+    }
+  }
   .nav-link {
     display: inline-flex;
     align-items: center;

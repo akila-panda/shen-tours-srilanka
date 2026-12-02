@@ -1187,5 +1187,8 @@
  "js.bk.nights.many": "{n} nocy",
  "tp.cmbStart": "Odbiór po przylocie, dzień 1",
  "tp.cmbEnd": "Odwóz na lot, dzień {n}",
- "ti.planMonth": "Zaplanuj podróż: {month}"
+ "ti.planMonth": "Zaplanuj podróż: {month}",
+ "nav.bookShort": "Rezerwacja",
+ "menu.book.hand": "bez płatności teraz",
+ "bk.request": "Poproś o rezerwację"
 }
