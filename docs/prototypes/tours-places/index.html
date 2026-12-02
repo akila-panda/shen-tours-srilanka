@@ -1,0 +1,720 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Places and Tours Flows</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Text:wght@500;700&family=Kalam:wght@400;700&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Layout: a road-book review sheet. Paper page, one ruled band per idea, each idea = brief on the left, live demo in a site frame on the right. Single light theme on purpose: it shows the real storefront theme. */
+:root {
+  color-scheme: light;
+  --laterite: #b4532a;
+  --laterite-deep: #8e3b1c;
+  --ink: #16231b;
+  --ink-soft: #4b5a50;
+  --paper: #ffffff;
+  --mist: #dce6df;
+  --ballpoint: #1f3a93;
+  --t-green: #e7f0d9;
+  --t-pink: #f4d9e2;
+  --t-yellow: #f6e7a6;
+  --t-blue: #d6e6f2;
+  --wash: #f3f6f2;
+  --line: rgb(22 35 27 / 0.16);
+  --rule: rgb(31 58 147 / 0.12);
+  --sea: #e4eef3;
+  --land: #f6f4ec;
+  --hill: #dbe5d1;
+  --tea: #4b7a4f;
+  --display: 'Big Shoulders Display', Impact, 'Arial Narrow', sans-serif;
+  --ticket: 'Big Shoulders Text', 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --hand: 'Kalam', 'Comic Sans MS', cursive;
+  --sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wash); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ballpoint); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .9; margin: 0; text-wrap: balance; letter-spacing: .005em; }
+.hand { font-family: var(--hand); color: var(--ballpoint); }
+.label { font-family: var(--ticket); font-weight: 700; text-transform: uppercase; letter-spacing: .07em; font-size: .8rem; }
+
+/* Top band */
+.top { background: var(--ink); color: var(--paper); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--ink); }
+.top .wrap { display: flex; align-items: center; gap: 1rem; padding-block: .6rem; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: .6rem; font-family: var(--display); font-weight: 900; font-size: 1.35rem; text-transform: uppercase; letter-spacing: .02em; }
+.brand img { width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 0 2px var(--paper); }
+.jump { display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: none; margin-left: auto; max-width: 100%; }
+.jump a { flex: none; color: var(--paper); text-decoration: none; font-family: var(--ticket); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; padding: .35rem .7rem; border: 1px solid rgb(255 255 255 / .28); border-radius: 999px; }
+.jump a:hover { background: rgb(255 255 255 / .1); }
+.jump a.star { background: var(--t-yellow); color: var(--ink); border-color: var(--t-yellow); }
+
+/* Intro */
+.intro { background: var(--paper); border-bottom: 1px solid var(--line); }
+.intro .wrap { padding-block: clamp(2.5rem, 6vw, 4.5rem); display: grid; gap: 2rem; }
+@media (min-width: 900px) { .intro .wrap { grid-template-columns: 1.2fr 1fr; align-items: end; } }
+.intro h1 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); }
+.intro h1 em { font-style: normal; color: var(--laterite); }
+.intro p { margin: 0; max-width: 60ch; color: var(--ink-soft); }
+.intro .hand { font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.25; margin-bottom: .6rem; }
+.flowline { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; align-items: center; }
+.flowline span { font-family: var(--ticket); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: .85rem; padding: .3rem .7rem; border-radius: 6px; background: var(--t-green); }
+.flowline i { font-style: normal; color: var(--laterite); font-weight: 700; }
+.legend { display: grid; gap: .5rem; font-size: .9rem; color: var(--ink-soft); }
+.legend b { color: var(--ink); }
+
+/* Idea band */
+.idea { padding-block: clamp(3rem, 7vw, 5.5rem); border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
+.idea:nth-of-type(even) { background: var(--paper); }
+.idea .wrap { display: grid; gap: clamp(1.5rem, 3vw, 2.75rem); }
+@media (min-width: 1000px) { .idea .wrap { grid-template-columns: 22rem minmax(0, 1fr); align-items: start; } .brief { position: sticky; top: 90px; } }
+.brief { display: grid; gap: .9rem; min-width: 0; }
+.brief .num { font-family: var(--display); font-weight: 900; font-size: 1rem; color: var(--paper); background: var(--laterite); width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 50%; }
+.brief h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); }
+.brief p { margin: 0; color: var(--ink-soft); }
+.brief .hand { font-size: 1.2rem; line-height: 1.3; }
+.facts { display: grid; gap: 0; border-top: 1px dashed var(--line); }
+.facts div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px dashed var(--line); font-size: .9rem; }
+.facts dt { color: var(--ink-soft); }
+.facts dd { margin: 0; font-weight: 600; text-align: right; }
+.meter { display: inline-flex; gap: 3px; vertical-align: middle; }
+.meter i { width: 14px; height: 6px; border-radius: 2px; background: var(--line); }
+.meter i.on { background: var(--laterite); }
+.pros { margin: 0; padding: 0; list-style: none; display: grid; gap: .35rem; font-size: .92rem; }
+.pros li { display: flex; gap: .5rem; }
+.pros li::before { content: "+"; color: var(--tea); font-weight: 700; width: 1em; flex: none; }
+.pros li.con::before { content: "−"; color: var(--laterite); }
+
+/* Site frame */
+.frame { min-width: 0; background: var(--paper); border-radius: var(--r-lg); box-shadow: 0 1px 0 var(--line), 0 30px 60px -40px rgb(22 35 27 / .45); overflow: hidden; border: 1px solid var(--line); }
+.frame-bar { display: flex; align-items: center; gap: .5rem; padding: .55rem .9rem; background: var(--wash); border-bottom: 1px solid var(--line); font-size: .75rem; color: var(--ink-soft); }
+.frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.frame-bar span { margin-left: .5rem; font-family: ui-monospace, Menlo, monospace; }
+.frame-bar b { margin-left: auto; font-family: var(--hand); font-weight: 400; color: var(--ballpoint); font-size: .95rem; }
+.stage { padding: clamp(1rem, 2.6vw, 2rem); display: grid; gap: 1.25rem; }
+.stage-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+.stage-head h3 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+.stage-head .hand { font-size: 1.1rem; }
+
+/* Chips */
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip { border: 1.5px solid var(--ink); background: var(--paper); border-radius: 999px; padding: .32rem .8rem; font-family: var(--ticket); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: .8rem; transition: background .2s, color .2s; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.chip:hover { background: var(--wash); }
+.chip[aria-pressed="true"]:hover { background: var(--ink); }
+.chip small { opacity: .6; margin-left: .25rem; font-size: .75rem; }
+.months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.months .chip { padding: .35rem 0; text-align: center; border-radius: 6px; font-size: .75rem; }
+@media (max-width: 560px) { .months { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: .45rem; border: 0; border-radius: 10px; padding: .7rem 1.1rem; font-family: var(--ticket); font-weight: 700; text-transform: uppercase; letter-spacing: .07em; font-size: .85rem; text-decoration: none; transition: transform .2s var(--ease), background .2s; }
+.btn-red { background: var(--laterite); color: var(--paper); }
+.btn-red:hover { background: var(--laterite-deep); }
+.btn-ghost { background: transparent; border: 1.5px solid var(--ink); color: var(--ink); }
+.btn-yellow { background: var(--t-yellow); color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+
+/* Place card */
+.pgrid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr)); }
+.pcard { position: relative; border-radius: var(--r-md); overflow: hidden; background: var(--paper); border: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; transition: transform .35s var(--ease), box-shadow .35s var(--ease), opacity .35s, filter .35s; }
+.pcard .ph { aspect-ratio: 4 / 3; overflow: hidden; background: var(--mist); position: relative; }
+.pcard .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.pcard:hover .ph img { transform: scale(1.04); }
+.pcard .bd { padding: .6rem .75rem .75rem; display: grid; gap: .15rem; align-content: start; }
+.pcard .rg { font-family: var(--ticket); font-weight: 700; font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); }
+.pcard .nm { font-family: var(--display); font-weight: 900; font-size: 1.35rem; text-transform: uppercase; line-height: 1; }
+.pcard .tg { font-size: .8rem; color: var(--ink-soft); line-height: 1.35; }
+.pcard.is-dim { opacity: .38; filter: grayscale(.8); }
+.pcard.is-hi { box-shadow: 0 0 0 2.5px var(--laterite); }
+.badge { position: absolute; top: .5rem; left: .5rem; font-family: var(--ticket); font-weight: 700; font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; padding: .2rem .5rem; border-radius: 5px; background: var(--t-yellow); color: var(--ink); }
+.badge.off { background: rgb(255 255 255 / .9); color: var(--ink-soft); }
+
+/* Stamp button */
+.stamp-btn { position: absolute; top: .45rem; right: .45rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 2px dashed var(--paper); background: rgb(22 35 27 / .35); color: var(--paper); display: grid; place-items: center; font-size: 1.1rem; backdrop-filter: blur(2px); transition: transform .35s var(--ease), background .25s; }
+.stamp-btn:hover { transform: rotate(-12deg) scale(1.06); }
+.stamp-btn[aria-pressed="true"] { background: var(--laterite); border-style: solid; transform: rotate(-12deg); }
+.stamp-btn svg { width: 1.15rem; height: 1.15rem; }
+.stamped-mark { position: absolute; inset: auto .5rem .5rem auto; font-family: var(--ticket); font-weight: 700; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--laterite-deep); border: 2px solid var(--laterite-deep); padding: .05rem .4rem; border-radius: 4px; transform: rotate(-8deg); background: rgb(255 255 255 / .85); opacity: 0; transition: opacity .25s, transform .35s var(--ease); }
+.pcard.is-stamped .stamped-mark { opacity: 1; transform: rotate(-8deg) scale(1); }
+
+/* Tour card */
+.tgrid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.tcard { border-radius: var(--r-md); overflow: hidden; background: var(--paper); border: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; transition: opacity .35s, filter .35s, box-shadow .35s, transform .35s var(--ease); }
+.tcard .ph { aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: var(--mist); }
+.tcard .ph img { width: 100%; height: 100%; object-fit: cover; }
+.tcard .ph .days { position: absolute; top: .5rem; left: .5rem; font-family: var(--ticket); font-weight: 700; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; background: var(--t-yellow); padding: .2rem .5rem; border-radius: 5px; }
+.tcard .bd { padding: .7rem .85rem .85rem; display: grid; gap: .35rem; align-content: start; }
+.tcard h4 { margin: 0; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.45rem; line-height: 1; }
+.tcard p { margin: 0; font-size: .85rem; color: var(--ink-soft); line-height: 1.4; }
+.tcard .price { font-family: var(--ticket); font-weight: 700; font-size: .85rem; letter-spacing: .04em; }
+.tcard .price b { font-family: var(--display); font-size: 1.25rem; }
+.tcard.is-dim { opacity: .35; filter: grayscale(.85); }
+.tcard.is-hi { box-shadow: 0 0 0 2.5px var(--laterite); }
+.stops { display: flex; flex-wrap: wrap; gap: .25rem; }
+.stopchip { font-size: .72rem; font-weight: 600; padding: .1rem .45rem; border-radius: 999px; background: var(--wash); border: 1px solid var(--line); color: var(--ink-soft); transition: background .2s, color .2s; }
+.stopchip.is-on { background: var(--laterite); color: var(--paper); border-color: var(--laterite); }
+.fit { height: 6px; border-radius: 3px; background: var(--wash); overflow: hidden; }
+.fit i { display: block; height: 100%; background: var(--tea); transition: width .5s var(--ease); }
+.fitlabel { font-size: .75rem; color: var(--ink-soft); display: flex; justify-content: space-between; }
+
+/* Map */
+.map { width: 100%; height: auto; max-height: 620px; display: block; margin-inline: auto; background: var(--sea); border-radius: var(--r-md); }
+.map .coast { fill: var(--land); stroke: #9bb3c2; stroke-width: 1.2; }
+.map .hill { fill: var(--hill); }
+.map .rt { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s, stroke-width .3s, opacity .3s; }
+.map .rt.is-on { stroke: var(--laterite); stroke-width: 4.5; }
+.map .rt.is-dim { opacity: .25; }
+.map .pin circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2.2; transition: fill .25s, r .25s; }
+.map .pin.is-on circle { fill: var(--laterite); stroke: var(--laterite-deep); }
+.map .pin.is-in circle { fill: var(--t-yellow); }
+.map .pin text { font: 700 11px var(--ticket); text-transform: uppercase; letter-spacing: .05em; fill: var(--ink); paint-order: stroke; stroke: var(--land); stroke-width: 3px; }
+.map .cmb circle { fill: var(--ink); }
+.map .pin { cursor: pointer; }
+
+/* Tray / passport */
+.tray { position: sticky; bottom: 0; background: var(--ink); color: var(--paper); border-radius: var(--r-md); padding: .9rem 1rem; display: grid; gap: .7rem; box-shadow: 0 -10px 30px -20px rgb(0 0 0 / .5); }
+.tray-row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.tray .slots { display: flex; gap: .3rem; }
+.tray .slot { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1.5px dashed rgb(255 255 255 / .35); overflow: hidden; display: grid; place-items: center; font-size: .7rem; color: rgb(255 255 255 / .45); }
+.tray .slot img { width: 100%; height: 100%; object-fit: cover; }
+.tray .slot.on { border: 2px solid var(--t-yellow); animation: pop .45s var(--ease); }
+@keyframes pop { from { transform: scale(.4) rotate(-20deg); } to { transform: none; } }
+.tray .msg { flex: 1 1 14rem; min-width: 0; font-size: .92rem; line-height: 1.35; }
+.tray .msg b { color: var(--t-yellow); font-weight: 600; }
+.tray .hand { color: var(--t-yellow); }
+.tray .btn-red { flex: none; }
+.match { display: flex; gap: .75rem; align-items: center; background: rgb(255 255 255 / .07); border-radius: 10px; padding: .5rem; }
+.match img { width: 4.2rem; height: 3rem; object-fit: cover; border-radius: 7px; flex: none; }
+.match .t { min-width: 0; flex: 1; }
+.match .t b { font-family: var(--display); font-size: 1.15rem; text-transform: uppercase; display: block; line-height: 1; }
+.match .t small { color: rgb(255 255 255 / .7); font-size: .8rem; }
+
+/* Quiz */
+.quiz { display: grid; gap: 1rem; }
+.q { display: grid; gap: .45rem; }
+.q .qh { display: flex; gap: .6rem; align-items: baseline; }
+.q .qh b { font-family: var(--display); font-weight: 900; font-size: 1.4rem; color: var(--laterite); }
+.q .qh span { font-weight: 600; }
+.answer { display: grid; gap: 1rem; border-radius: var(--r-md); background: var(--t-green); padding: 1rem; }
+@media (min-width: 700px) { .answer { grid-template-columns: 15rem 1fr; align-items: center; } }
+.answer img { border-radius: 10px; aspect-ratio: 16/10; object-fit: cover; width: 100%; }
+.answer h4 { margin: 0; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 2rem; line-height: .95; }
+.answer .why { display: grid; gap: .25rem; margin: .5rem 0 .75rem; padding: 0; list-style: none; font-size: .9rem; }
+.answer .why li::before { content: "✓"; color: var(--tea); font-weight: 700; margin-right: .45rem; }
+
+/* Metro */
+.metro { display: grid; gap: 1rem; }
+@media (min-width: 760px) { .metro { grid-template-columns: minmax(0, 17rem) 1fr; align-items: start; } }
+.lines { display: grid; gap: .4rem; }
+.line-btn { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem; text-align: left; border: 1.5px solid var(--line); background: var(--paper); border-radius: 10px; padding: .55rem .7rem; transition: border-color .2s, background .2s; }
+.line-btn .sw { width: 1.6rem; height: 6px; border-radius: 3px; }
+.line-btn b { font-family: var(--display); font-size: 1.15rem; text-transform: uppercase; line-height: 1; }
+.line-btn small { display: block; font-size: .75rem; color: var(--ink-soft); }
+.line-btn .d { font-family: var(--ticket); font-weight: 700; font-size: .8rem; }
+.line-btn[aria-pressed="true"] { border-color: var(--ink); background: var(--wash); }
+.metro-hint { font-size: .9rem; color: var(--ink-soft); min-height: 2.8em; }
+
+/* Slider */
+.budget { display: grid; gap: .5rem; padding: 1rem; border-radius: var(--r-md); background: var(--t-blue); }
+.budget-top { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.budget-top b { font-family: var(--display); font-weight: 900; font-size: 3rem; line-height: .9; }
+.budget input[type=range] { width: 100%; accent-color: var(--laterite); }
+.ticks { display: flex; justify-content: space-between; font-family: var(--ticket); font-weight: 700; font-size: .72rem; color: var(--ink-soft); }
+.nudge { font-family: var(--hand); color: var(--ballpoint); font-size: 1.2rem; min-height: 1.6em; }
+
+/* Tabs */
+.tabs { display: inline-flex; background: var(--wash); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 2px; }
+.tabs button { border: 0; background: transparent; padding: .45rem 1.1rem; border-radius: 999px; font-family: var(--ticket); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.swap { animation: swap .45s var(--ease); }
+@keyframes swap { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* WhatsApp preview */
+.wa { display: grid; gap: 1rem; }
+@media (min-width: 760px) { .wa { grid-template-columns: 1fr minmax(0, 20rem); align-items: start; } }
+.phone { background: #e9e3d8; border-radius: 26px; padding: .9rem; border: 8px solid var(--ink); display: grid; gap: .5rem; min-height: 22rem; align-content: start; }
+.phone-top { display: flex; align-items: center; gap: .5rem; padding-bottom: .5rem; border-bottom: 1px solid rgb(0 0 0 / .08); }
+.phone-top img { width: 28px; height: 28px; border-radius: 50%; }
+.phone-top b { font-size: .85rem; }
+.phone-top small { display: block; font-size: .7rem; color: var(--ink-soft); }
+.bubble { justify-self: end; max-width: 92%; background: #d9fdd3; color: #111b21; border-radius: 10px 10px 2px 10px; padding: .55rem .7rem; font-size: .82rem; line-height: 1.45; white-space: pre-line; box-shadow: 0 1px 0 rgb(0 0 0 / .08); animation: swap .4s var(--ease); }
+.bubble.reply { justify-self: start; background: var(--paper); border-radius: 10px 10px 10px 2px; }
+.picks { display: grid; gap: .9rem; }
+.picks .row { display: grid; gap: .4rem; }
+.picks .row > span { font-weight: 600; font-size: .9rem; }
+.stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.stepper button { border: 0; background: var(--paper); width: 2.4rem; height: 2.4rem; font-size: 1.1rem; }
+.stepper output { min-width: 2.5rem; text-align: center; font-family: var(--display); font-size: 1.3rem; }
+
+/* Recommended */
+.rec { background: var(--ink) !important; color: var(--paper); }
+.rec .brief p, .rec .facts dt { color: rgb(255 255 255 / .72); }
+.rec .facts, .rec .facts div { border-color: rgb(255 255 255 / .2); }
+.rec .brief .hand { color: var(--t-yellow); }
+.rec .num { background: var(--t-yellow) !important; color: var(--ink) !important; }
+.rec .pros li::before { color: var(--t-yellow); }
+.rec .frame { color: var(--ink); }
+.rec-grid { display: grid; gap: 1.25rem; }
+@media (min-width: 900px) { .rec-grid { grid-template-columns: minmax(0, 1fr) 15rem; align-items: start; } .rec-side { position: sticky; top: 90px; } }
+.rec-side { display: grid; gap: .6rem; }
+.rec-side .label { color: var(--ink-soft); }
+.steps { display: grid; gap: .35rem; counter-reset: s; }
+.steps li { list-style: none; display: flex; gap: .55rem; align-items: baseline; font-size: .88rem; color: var(--ink-soft); }
+.steps li::before { counter-increment: s; content: counter(s); font-family: var(--display); font-weight: 900; color: var(--paper); background: var(--line); width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; flex: none; transition: background .3s; }
+.steps li.done { color: var(--ink); }
+.steps li.done::before { background: var(--tea); }
+.steps { padding: 0; margin: 0; }
+.sec-title { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.sec-title h4 { margin: 0; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.6rem; }
+.note { font-size: .8rem; color: var(--ink-soft); }
+.foot { padding-block: 2.5rem; font-size: .85rem; color: var(--ink-soft); }
+.foot .wrap { display: grid; gap: .4rem; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="img/emblem.webp" alt="" width="36" height="36">Shen Tours</div>
+    <nav class="jump" aria-label="Ideas">
+      <a href="#v1">1 Stamps</a><a href="#v2">2 Month</a><a href="#v3">3 Questions</a><a href="#v4">4 Route lines</a><a href="#v5">5 Days</a><a href="#v6">6 Tabs</a><a href="#v7">7 Enquiry</a><a class="star" href="#rec">★ Recommended</a>
+    </nav>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <div>
+      <p class="hand">Places are what you see. Tours are the roads between them.</p>
+      <h1>Where to go <em>×</em> Tour packages</h1>
+      <div class="flowline" aria-label="Target flow"><span>Get inspired</span><i>→</i><span>Shortlist places</span><i>→</i><span>See the tour that fits</span><i>→</i><span>Adjust</span><i>→</i><span>Send to Shen</span></div>
+    </div>
+    <div class="legend">
+      <p>Today the homepage shows the same regions twice: once as places, once as tours. These are seven ways to join them into one decision, plus the combination we recommend. Every demo is live: click it.</p>
+      <p><b>Data:</b> real places, tours, stops and best months from the site. Tour prices are the "from" prices on the site. Nothing here is new copy for customers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="idea" id="v1">
+  <div class="wrap">
+    <div class="brief">
+      <div class="num">1</div>
+      <h2>Stamp places, get a tour</h2>
+      <p class="hand">Browse the places, stamp the ones you like. The passport tells you which tour already goes there.</p>
+      <ul class="pros"><li>Places become the way into tours</li><li>One step from browsing to a real route</li><li class="con">Needs a pinned tray on phones</li></ul>
+      <dl class="facts"><div><dt>Best for</dt><dd>Visitors who know places, not tours</dd></div><div><dt>Effort</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i></i></span> Medium</dd></div></dl>
+    </div>
+    <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>shentours.lk / home</span><b>try it: stamp 2–3 places</b></div>
+      <div class="stage" id="d1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="idea" id="v2">
+  <div class="wrap">
+    <div class="brief">
+      <div class="num">2</div>
+      <h2>Choose by month first</h2>
+      <p class="hand">Polish travellers book flights first. One month row lights up the places in season and sorts the tours by weather.</p>
+      <ul class="pros"><li>Answers "is it a good time?" before it's asked</li><li>One control drives both sections</li><li class="con">Only as good as the season data</li></ul>
+      <dl class="facts"><div><dt>Best for</dt><dd>Dates already booked</dd></div><div><dt>Effort</dt><dd><span class="meter"><i class="on"></i><i></i><i></i></span> Small</dd></div></dl>
+    </div>
+    <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>shentours.lk / home</span><b>pick a month</b></div>
+      <div class="stage" id="d2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="idea" id="v3">
+  <div class="wrap">
+    <div class="brief">
+      <div class="num">3</div>
+      <h2>Three questions, one answer</h2>
+      <p class="hand">Days, what you love, when you come. We answer with one tour and say why.</p>
+      <ul class="pros"><li>Lowest effort for first-time visitors</li><li>Every reason is checked against real data</li><li class="con">Some people skip quizzes, so "see all" stays one tap away</li></ul>
+      <dl class="facts"><div><dt>Best for</dt><dd>First-timers, phones</dd></div><div><dt>Effort</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i></i></span> Medium</dd></div></dl>
+    </div>
+    <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>shentours.lk / home</span><b>change any answer</b></div>
+      <div class="stage" id="d3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="idea" id="v4">
+  <div class="wrap">
+    <div class="brief">
+      <div class="num">4</div>
+      <h2>Tours as route lines</h2>
+      <p class="hand">Like a metro map: each tour is a line through the places. Pick a line, or tap a place to see every tour through it.</p>
+      <ul class="pros"><li>Shows instantly how tours overlap</li><li>Reuses the illustrated map</li><li class="con">Busy when every line is on</li></ul>
+      <dl class="facts"><div><dt>Best for</dt><dd>Comparing tours</dd></div><div><dt>Effort</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i></i></span> Medium</dd></div></dl>
+    </div>
+    <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>shentours.lk / home</span><b>pick a line or a pin</b></div>
+      <div class="stage" id="d4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="idea" id="v5">
+  <div class="wrap">
+    <div class="brief">
+      <div class="num">5</div>
+      <h2>How many days do you have?</h2>
+      <p class="hand">One slider. Tours that fit stay bright, and it tells you what a couple more days would add.</p>
+      <ul class="pros"><li>Days is the hardest limit people have</li><li>The nudge sells longer trips honestly</li><li class="con">Says nothing about interests on its own</li></ul>
+      <dl class="facts"><div><dt>Best for</dt><dd>Short trips, add-ons</dd></div><div><dt>Effort</dt><dd><span class="meter"><i class="on"></i><i></i><i></i></span> Small</dd></div></dl>
+    </div>
+    <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>shentours.lk / home</span><b>drag the slider</b></div>
+      <div class="stage" id="d5"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="idea" id="v6">
+  <div class="wrap">
+    <div class="brief">
+      <div class="num">6</div>
+      <h2>One section, two views</h2>
+      <p class="hand">"By place" and "By tour" share one space and one region filter. The page gets shorter.</p>
+      <ul class="pros"><li>Removes the repetition today</li><li>Simplest to build</li><li class="con">Hides one view behind a tab</li></ul>
+      <dl class="facts"><div><dt>Best for</dt><dd>A shorter homepage</dd></div><div><dt>Effort</dt><dd><span class="meter"><i class="on"></i><i></i><i></i></span> Small</dd></div></dl>
+    </div>
+    <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>shentours.lk / home</span><b>switch views</b></div>
+      <div class="stage" id="d6"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="idea" id="v7">
+  <div class="wrap">
+    <div class="brief">
+      <div class="num">7</div>
+      <h2>A ready-made enquiry</h2>
+      <p class="hand">Whatever the visitor picked goes into the WhatsApp message. Shen gets a brief, not "hi, price?".</p>
+      <ul class="pros"><li>Faster replies, fewer back-and-forths</li><li>Works with every idea above</li><li class="con">Not a browsing idea on its own</li></ul>
+      <dl class="facts"><div><dt>Best for</dt><dd>Shen's inbox</dd></div><div><dt>Effort</dt><dd><span class="meter"><i class="on"></i><i></i><i></i></span> Small</dd></div></dl>
+    </div>
+    <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>shentours.lk / home</span><b>change the picks</b></div>
+      <div class="stage" id="d7"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Recommended -->
+<section class="idea rec" id="rec">
+  <div class="wrap">
+    <div class="brief">
+      <div class="num">★</div>
+      <h2>Recommended: the trip passport</h2>
+      <p class="hand">Month first, stamp places, see the matching tour, send it to Shen. One path, nothing typed twice.</p>
+      <p>Combines 2 + 1 + 7. The month row sets the season, stamps build the shortlist, the passport finds the tour or offers a custom route, and the WhatsApp message is already written.</p>
+      <ul class="pros"><li>Every step keeps what the visitor already chose</li><li>Works for "I know places" and "I know dates"</li><li>Uses only data the site already has</li></ul>
+      <dl class="facts"><div><dt>Replaces</dt><dd>Where to go + Tour packages</dd></div><div><dt>Effort</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i></i></span> Medium</dd></div></dl>
+    </div>
+    <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>shentours.lk / home</span><b>full flow, try it</b></div>
+      <div class="stage" id="drec"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap"><p>Prototype for team review, Shen Tours Sri Lanka website. Places, tours, stops and months come from the site's data files.</p><p>The WhatsApp messages are previews: nothing is sent from this page.</p></div></footer>
+
+<script type="application/json" id="data">{"coast":"M97.3,16.6L91.0,18.2L86.6,18.1L81.0,20.5L70.0,18.5L71.5,19.2L64.9,20.1L59.4,22.0L56.7,24.6L53.0,25.5L52.2,27.4L55.2,30.7L57.2,36.9L59.5,38.0L61.3,35.3L62.2,31.6L61.2,36.6L63.2,38.5L64.5,37.5L65.8,38.0L65.8,40.4L68.0,43.0L72.0,44.2L73.0,43.6L80.2,48.1L85.5,49.9L86.0,49.4L83.5,48.9L80.5,45.8L77.6,44.4L77.5,42.2L86.3,47.0L95.5,53.6L96.7,52.8L93.2,51.5L91.5,45.6L90.0,45.6L89.1,44.3L89.9,43.2L91.7,42.8L99.5,46.3L111.3,53.1L118.1,57.9L122.6,63.5L123.9,62.4L125.8,63.1L123.5,63.2L124.5,64.8L123.4,67.7L117.9,70.1L116.1,69.2L115.9,71.1L115.0,71.9L112.0,70.9L111.1,71.5L112.2,73.0L111.1,72.6L111.2,73.8L110.5,71.8L109.1,71.4L109.1,72.4L108.2,72.6L108.5,71.8L105.4,71.3L100.8,69.1L102.2,68.7L103.9,69.6L105.1,68.7L106.9,69.0L103.6,67.1L102.5,65.7L102.6,64.5L104.4,65.8L107.5,66.1L99.0,60.3L98.5,61.4L95.1,59.8L94.9,58.8L91.2,59.0L87.1,56.8L84.7,54.1L82.8,54.5L81.3,52.6L75.8,50.9L75.2,49.2L73.8,51.0L79.3,53.9L87.7,60.2L93.5,67.5L92.6,69.5L91.1,70.2L87.4,74.6L74.0,81.4L75.4,89.9L79.2,90.7L84.2,94.8L82.3,98.3L83.7,100.3L83.2,102.7L83.8,107.2L81.6,109.4L80.8,114.8L77.3,119.6L77.5,123.3L76.3,125.2L76.7,126.6L73.2,133.7L71.8,135.2L72.2,135.6L68.4,136.2L68.3,137.0L64.7,138.6L64.2,141.5L61.4,142.5L58.4,145.7L54.5,145.9L53.1,146.9L56.1,150.2L55.4,150.9L56.7,152.4L55.5,152.2L55.7,156.4L53.6,165.2L60.2,178.1L58.8,179.9L59.1,184.5L57.7,188.7L58.4,191.4L57.4,193.8L54.4,197.0L54.1,203.1L49.7,205.2L47.7,204.8L47.2,205.4L45.8,214.3L46.1,217.7L43.7,219.3L43.1,221.8L43.6,232.3L42.5,233.0L41.5,236.0L42.3,238.0L39.3,244.4L38.3,248.6L35.2,249.4L37.2,249.8L37.4,250.8L36.4,250.9L35.8,250.0L35.8,250.6L39.2,252.9L40.0,255.6L39.7,259.7L41.8,261.3L42.0,263.4L39.8,265.5L39.0,268.7L36.7,271.4L35.5,271.0L36.4,272.8L35.2,272.3L40.5,278.3L42.0,281.2L41.7,283.1L39.6,283.7L40.6,287.6L40.0,289.4L40.5,294.9L39.6,295.6L39.8,288.9L38.7,290.4L38.1,290.2L39.9,288.0L40.1,286.3L34.4,286.3L30.4,285.1L28.9,284.2L27.4,281.3L28.7,278.1L28.2,275.7L30.2,274.1L27.5,272.7L26.7,271.0L27.4,266.9L26.0,265.4L26.6,262.7L27.8,262.4L28.9,259.1L28.4,257.7L29.3,256.9L27.6,254.0L30.3,250.7L31.4,251.9L32.4,251.2L31.7,248.2L33.3,245.3L31.9,245.2L27.9,249.8L26.7,250.1L28.0,248.1L27.8,246.9L29.8,247.3L31.4,244.3L30.4,243.7L30.3,244.9L29.5,244.9L30.7,243.1L30.0,241.1L32.0,239.5L30.7,239.2L33.6,232.7L34.6,229.5L33.7,228.5L34.7,227.5L33.3,228.2L32.7,229.8L32.5,233.5L28.4,243.5L27.2,249.1L24.0,251.7L21.4,252.7L23.4,251.6L22.5,251.4L21.0,252.7L22.9,261.9L22.3,266.6L23.1,269.6L22.9,275.0L28.7,292.9L34.4,316.0L36.5,327.5L36.7,337.6L36.3,339.6L34.7,340.5L35.0,348.5L43.0,389.1L42.5,396.1L40.9,398.4L42.6,398.6L42.1,400.2L43.8,399.6L44.5,400.2L46.4,403.9L47.0,411.5L47.7,412.0L46.3,412.2L46.0,410.3L45.2,413.2L44.6,413.1L45.0,413.9L43.3,412.4L43.7,411.1L42.5,409.4L42.4,407.4L40.1,402.0L41.2,399.2L40.5,398.3L39.2,399.0L42.9,412.2L47.1,431.7L46.7,433.1L44.6,434.2L45.1,435.3L43.7,437.6L43.7,437.0L43.0,437.3L43.5,435.6L42.6,434.3L43.3,435.1L43.0,436.5L42.7,435.9L42.5,436.6L40.2,436.5L40.2,434.8L41.3,433.5L40.1,434.7L40.1,436.6L42.7,437.5L45.2,447.2L46.0,454.0L48.5,461.9L56.6,480.7L63.4,499.5L62.6,500.4L63.6,504.5L62.2,505.5L62.4,507.1L65.2,511.4L67.6,520.4L70.3,525.8L70.3,528.2L71.7,531.3L71.0,534.7L73.7,539.5L75.4,546.1L79.1,549.7L80.6,552.3L80.8,554.8L84.2,557.7L84.6,559.3L91.7,564.8L94.2,567.6L96.9,568.6L98.1,570.4L98.8,568.6L100.1,568.8L99.8,569.4L101.2,569.1L101.8,569.8L100.6,571.3L101.8,573.1L102.8,572.5L105.0,574.1L112.4,575.1L120.6,578.6L127.5,580.4L128.7,578.2L130.5,577.8L132.8,579.2L132.5,581.4L131.3,581.6L132.8,582.4L133.3,581.9L135.8,582.9L138.7,582.5L142.5,583.2L146.0,582.1L148.0,582.3L151.0,583.4L151.9,585.5L153.0,585.6L153.6,584.6L157.2,583.7L156.8,583.0L157.6,581.8L159.6,581.4L160.2,582.0L161.6,580.4L168.6,579.2L168.9,579.8L172.3,579.7L171.5,579.0L172.4,577.0L173.3,576.8L174.5,577.9L174.3,576.5L176.3,575.5L175.6,575.2L176.1,574.1L180.9,572.9L182.2,571.2L183.9,570.6L183.5,569.4L184.7,568.4L190.6,567.3L192.6,567.7L194.2,565.4L203.7,563.0L204.7,561.7L209.7,561.2L213.2,559.1L221.4,557.8L226.0,557.4L226.9,558.0L227.3,557.2L228.4,557.4L227.4,557.2L228.0,556.7L227.3,555.3L228.6,555.3L228.7,556.9L231.8,556.4L232.2,554.7L237.8,552.7L240.6,550.8L246.3,549.9L247.7,547.8L260.7,545.0L263.0,542.7L263.1,542.0L262.5,542.2L263.2,541.4L272.1,537.4L277.5,531.1L283.8,528.7L284.1,527.1L285.8,526.1L287.0,523.0L296.3,519.7L296.4,518.4L304.0,513.3L303.4,512.4L304.2,511.0L308.5,509.1L310.2,506.4L314.9,503.2L316.6,501.0L321.8,490.4L325.2,487.2L324.8,485.4L327.3,479.9L326.4,478.0L326.6,476.3L330.6,471.0L331.0,467.3L334.4,462.8L333.4,459.3L334.0,455.6L336.5,452.3L335.6,451.6L335.3,450.1L337.4,447.2L337.3,441.6L340.6,432.6L340.3,430.7L342.2,425.3L340.7,421.5L339.0,410.9L340.1,391.1L340.9,388.6L340.3,381.4L336.3,368.3L334.1,365.1L328.6,341.4L324.2,332.4L315.8,319.2L308.9,315.4L304.1,308.2L302.0,308.9L298.5,305.8L296.6,302.1L295.9,298.0L296.7,295.2L298.7,294.9L297.6,293.9L295.9,293.9L294.9,291.5L292.6,293.9L289.7,294.0L288.4,295.8L289.7,293.0L292.0,293.2L293.7,291.9L292.5,287.6L294.3,285.0L293.4,284.2L291.1,285.7L289.0,283.8L287.9,283.8L285.2,281.5L282.5,277.1L280.3,268.9L281.4,267.2L279.8,266.9L278.7,265.5L277.0,260.9L277.1,257.5L275.6,255.9L273.6,249.9L270.2,235.7L270.9,231.1L269.1,228.5L264.9,211.1L259.7,207.0L259.1,208.4L257.5,209.3L254.3,209.6L255.4,212.6L254.0,215.7L248.9,216.2L249.7,216.5L249.0,217.0L248.6,216.4L248.9,217.0L248.0,217.3L248.8,216.2L245.8,216.4L243.0,215.1L241.6,212.7L241.1,209.8L239.2,208.9L235.1,209.6L233.5,212.3L231.6,211.2L230.9,209.4L232.7,208.9L235.8,204.1L239.2,206.9L239.5,205.4L240.5,205.7L240.4,208.8L241.3,209.4L244.3,209.3L243.2,206.7L244.5,206.1L242.6,206.4L243.3,205.5L242.2,204.9L242.9,204.5L241.2,204.2L243.4,202.7L241.2,202.4L241.2,201.5L242.5,201.5L242.3,200.5L241.3,200.3L242.5,199.2L242.9,200.7L245.4,198.4L243.6,201.2L246.0,199.6L247.4,201.3L245.7,204.2L247.2,203.7L246.5,205.5L249.0,204.2L249.3,202.0L248.2,200.3L249.2,198.7L248.4,199.6L247.3,199.0L245.3,194.5L245.3,193.2L246.4,192.0L246.2,188.4L243.2,185.2L238.9,176.7L236.7,175.0L234.9,171.8L234.1,171.8L230.8,168.5L227.8,164.0L225.7,158.3L224.6,158.0L224.8,157.2L223.0,158.7L220.1,156.6L217.5,153.7L214.1,147.1L212.6,146.5L208.4,140.4L207.2,141.4L207.7,145.3L206.2,145.0L204.3,146.5L205.3,147.0L205.0,148.1L203.8,148.3L203.0,147.1L202.0,148.4L201.7,147.1L200.4,147.1L200.1,145.1L199.1,145.6L199.8,144.3L199.3,142.6L202.2,143.2L202.9,142.2L200.8,141.4L202.4,139.4L201.1,139.2L201.9,137.3L201.5,136.5L200.9,136.3L199.5,138.2L194.9,134.3L195.2,133.4L197.1,132.6L197.2,131.1L198.6,131.0L205.8,139.6L207.8,139.6L195.3,118.6L192.4,112.3L190.2,104.5L185.3,95.4L175.6,87.6L164.7,77.0L164.8,78.3L172.4,86.4L172.2,87.1L171.3,86.6L170.4,84.3L163.9,79.2L164.6,76.9L119.2,41.5L108.5,27.6L103.4,18.4L97.3,16.6ZM36.5,124.0L29.4,122.6L23.5,122.8L20.5,124.7L21.6,126.2L19.7,126.6L26.3,127.3L32.9,129.7L40.8,134.6L45.7,138.8L50.1,144.5L49.4,143.1L50.6,143.5L50.9,142.7L55.3,141.6L55.3,140.6L51.6,138.6L48.5,135.7L44.5,129.1L47.1,132.6L54.1,136.5L55.3,136.2L45.9,127.5L36.5,124.0ZM46.3,36.1L42.8,35.8L44.0,37.6L43.4,38.1L43.6,39.8L45.8,42.4L46.8,42.3L47.4,40.7L48.2,41.2L46.2,43.0L46.8,45.2L51.7,48.5L52.6,48.3L54.1,46.1L56.6,46.4L61.8,49.0L63.4,47.7L63.9,49.1L62.7,50.1L61.0,49.7L64.2,51.3L66.2,50.3L67.4,46.7L65.3,43.5L64.8,44.9L64.0,44.6L64.3,47.2L63.3,47.6L63.7,45.6L63.3,46.2L60.7,45.9L54.8,42.0L56.1,41.3L55.5,40.8L56.6,39.7L55.7,39.2L54.2,39.2L54.8,39.7L52.4,40.4L53.6,43.4L50.9,40.1L51.3,38.6L50.0,36.8L49.2,36.4L47.4,37.3L46.3,36.1ZM16.4,57.5L14.8,58.6L15.4,64.6L22.7,68.9L25.0,69.1L26.3,67.9L25.8,62.0L24.7,61.1L21.0,60.9L17.8,57.6L16.4,57.5ZM39.2,47.8L38.3,47.2L37.5,50.6L38.3,51.0L38.0,52.4L37.2,52.3L37.0,53.7L38.2,54.5L45.1,55.5L45.8,55.0L45.9,49.8L43.1,48.0L42.9,49.9L44.7,50.3L42.9,50.0L44.1,51.5L42.1,51.0L41.8,52.1L39.7,50.6L39.8,47.7L39.7,47.0L39.2,47.8Z","dest":[{"slug":"sigiriya","name":"Sigiriya","region":"Cultural Triangle","tag":"The Lion Rock fortress","days":"1\u20132 days","months":[1,2,3,4,5,6,7,8,9],"area":"culture","img":"img/sigiriyaSunset.webp","xy":[177.8,289.5]},{"slug":"polonnaruwa","name":"Polonnaruwa","region":"Cultural Triangle","tag":"The medieval royal capital","days":"1 day","months":[1,2,3,4,5,6,7,8,9],"area":"culture","img":"img/wmGalVihara.webp","xy":[213.1,292.0]},{"slug":"minneriya","name":"Minneriya","region":"Elephant safari","tag":"The Gathering of elephants","days":"Half a day","months":[7,8,9,10],"area":"wildlife","img":"img/wmGathering.webp","xy":[198.4,278.9]},{"slug":"kandy","name":"Kandy","region":"Hill capital","tag":"The last royal capital","days":"2\u20134 days","months":[12,1,2,3,4],"area":"hills","img":"img/wmTooth.webp","xy":[158.7,386.4]},{"slug":"ella","name":"Ella","region":"Hill Country","tag":"Tea country, hikes and the famous train","days":"2\u20133 days","months":[1,2,3,4],"area":"hills","img":"img/wmNineArch.webp","xy":[220.4,447.5]},{"slug":"udawalawe","name":"Udawalawe","region":"Elephant safari","tag":"Wild elephants all year","days":"1 day","months":[1,2,3,4,5,6,7,8,9,10,11,12],"area":"wildlife","img":"img/wmUdaElephant.webp","xy":[196.9,505.6]},{"slug":"yala","name":"Yala","region":"Leopard country","tag":"Leopard country","days":"1\u20132 days","months":[2,3,4,5,6,7],"area":"wildlife","img":"img/wmLeopard.webp","xy":[271.8,520.1]},{"slug":"galle","name":"Galle","region":"South coast","tag":"Dutch fort town on the south coast","days":"2\u20133 days","months":[11,12,1,2,3,4],"area":"coast","img":"img/wmGalle.webp","xy":[98.4,569.5]},{"slug":"mirissa","name":"Mirissa","region":"South coast","tag":"Whale watching and a quiet bay","days":"2\u20133 days","months":[11,12,1,2,3,4],"area":"coast","img":"img/wmTangalle.webp","xy":[133.7,581.1]}],"tours":[{"slug":"cultural-triangle","title":"Cultural Triangle","days":5,"tags":["culture"],"stops":["sigiriya","polonnaruwa"],"route":["cmb","sigiriya","polonnaruwa","anuradhapura","cmb"],"price":375,"img":"img/sigiriya.webp","best":"January to September","summary":"Sigiriya, Polonnaruwa, Anuradhapura and Dambulla in 5 days","diff":"Moderate"},{"slug":"hill-country","title":"Hill Country","days":6,"tags":["hills"],"stops":["kandy","ella"],"route":["cmb","kandy","nuwara-eliya","horton","ella","cmb"],"price":390,"img":"img/tea.webp","best":"January to April","summary":"Kandy, Nuwara Eliya, Horton Plains and Ella in 6 days","diff":"Easy"},{"slug":"south-coast","title":"South Coast","days":4,"tags":["beach"],"stops":["galle","mirissa"],"route":["cmb","galle","unawatuna","koggala","cmb"],"price":260,"img":"img/stilt.webp","best":"November to April","summary":"Galle Fort, Unawatuna and Mirissa in 4 days","diff":"Easy"},{"slug":"wildlife-safari","title":"Wildlife Safari","days":5,"tags":["wildlife"],"stops":["udawalawe","yala"],"route":["cmb","udawalawe","yala","cmb"],"price":325,"img":"img/wmUdaCalf.webp","best":"February to July","summary":"Udawalawe and Yala national parks in 5 days","diff":"Easy"},{"slug":"complete-sri-lanka","title":"Complete Sri Lanka","days":10,"tags":["culture","hills","wildlife","beach"],"stops":["sigiriya","polonnaruwa","kandy","ella","yala","galle"],"route":["cmb","colombo","sigiriya","polonnaruwa","kandy","nuwara-eliya","ella","yala","galle","mirissa","cmb"],"price":650,"img":"img/nineArch.webp","best":"December to April","summary":"Culture, tea country, safari and beaches in 10 days","diff":"Moderate"}],"P":{"cmb":[48.5,402.4],"colombo":[44.1,438.7],"sigiriya":[177.8,289.5],"dambulla":[161.6,303.6],"polonnaruwa":[213.1,292.0],"anuradhapura":[124.9,238.3],"minneriya":[198.4,278.9],"kandy":[158.7,386.4],"nuwara-eliya":[180.7,435.8],"horton":[183.7,457.6],"ella":[220.4,447.5],"udawalawe":[196.9,505.6],"yala":[271.8,520.1],"galle":[98.4,569.5],"unawatuna":[102.9,572.4],"koggala":[113.1,575.3],"mirissa":[133.7,581.1],"negombo":[42.0,398.3],"bentota":[65.5,512.0]},"N":{"cmb":"Colombo airport (CMB)","colombo":"Colombo","sigiriya":"Sigiriya","dambulla":"Dambulla","polonnaruwa":"Polonnaruwa","anuradhapura":"Anuradhapura","minneriya":"Minneriya","kandy":"Kandy","nuwara-eliya":"Nuwara Eliya","horton":"Horton Plains","ella":"Ella","udawalawe":"Udawalawe","yala":"Yala","galle":"Galle","unawatuna":"Unawatuna","koggala":"Koggala","mirissa":"Mirissa","negombo":"Negombo","bentota":"Bentota"}}</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById('data').textContent);
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const byDest = Object.fromEntries(D.dest.map(d => [d.slug, d]));
+const name = k => (byDest[k]?.name) || D.N[k] || k;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; };
+const NOW = new Date().getMonth() + 1;
+const REGIONS = [['all','All'],['culture','Cultural Triangle'],['hills','Hill Country'],['wildlife','Wildlife'],['beach','South Coast']];
+const areaOf = d => ({ culture:'culture', hills:'hills', wildlife:'wildlife', beach:'beach', south:'beach', coast:'beach' }[d.area] || d.area);
+const stopsIn = t => t.route.filter(k => k !== 'cmb');
+const seasonFit = (t, m) => { const s = t.stops.filter(k => byDest[k]); const ok = s.filter(k => byDest[k].months.includes(m)); return s.length ? ok.length / s.length : 0; };
+const STAMP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v7"/><path d="M8 10h8l1 5H7z"/><path d="M5 19h14"/></svg>';
+
+function placeCard(d, { stamp = false, month = null } = {}) {
+  const good = month ? d.months.includes(month) : null;
+  return `<article class="pcard" data-slug="${d.slug}">
+    <div class="ph"><img src="${d.img}" alt="" loading="lazy" width="640" height="427">
+      ${month ? `<span class="badge ${good ? '' : 'off'}">${good ? 'Good in ' + MONTHS[month-1] : 'Off season'}</span>` : ''}
+      ${stamp ? `<button class="stamp-btn" type="button" aria-pressed="false" aria-label="Stamp ${esc(d.name)}">${STAMP}</button><span class="stamped-mark">Stamped</span>` : ''}
+    </div>
+    <div class="bd"><span class="rg">${esc(d.region)}</span><span class="nm">${esc(d.name)}</span><span class="tg">${esc(d.tag)} · ${esc(d.days)}</span></div>
+  </article>`;
+}
+function tourCard(t, { on = [], fit = null, month = null } = {}) {
+  return `<article class="tcard" data-slug="${t.slug}">
+    <div class="ph"><img src="${t.img}" alt="" loading="lazy" width="640" height="427"><span class="days">${t.days} days</span></div>
+    <div class="bd"><h4>${esc(t.title)}</h4><p>${esc(t.summary)}</p>
+      <div class="stops">${stopsIn(t).map(k => `<span class="stopchip ${on.includes(k) ? 'is-on' : ''}" data-k="${k}">${esc(name(k))}</span>`).join('')}</div>
+      ${fit !== null ? `<div class="fitlabel"><span>Weather in ${MONTHS[month-1]}</span><span>${Math.round(fit*100)}% of stops good</span></div><div class="fit"><i style="width:${fit*100}%"></i></div>` : ''}
+      <span class="price">from <b>$${t.price}</b> per person</span>
+    </div></article>`;
+}
+const LEFT = ['sigiriya','galle','colombo','nuwara-eliya','udawalawe'], UP = ['minneriya'];
+function mapSVG({ routes = [], pins = D.dest.map(d => d.slug), id = '' } = {}) {
+  const [cx, cy] = D.P.cmb;
+  return `<svg class="map" viewBox="60 40 260 540" role="img" aria-label="Map of Sri Lanka with places and tour routes" ${id ? `id="${id}"` : ''}>
+    <path class="coast" d="${D.coast}"/>
+    <ellipse class="hill" cx="${D.P.kandy[0]+18}" cy="${D.P.kandy[1]+48}" rx="46" ry="62"/>
+    ${routes.map(t => `<polyline class="rt" data-t="${t.slug}" points="${t.route.map(k => D.P[k].join(',')).join(' ')}"/>`).join('')}
+    <g class="pin cmb"><circle cx="${cx}" cy="${cy}" r="5"/><text x="${cx-8}" y="${cy+4}" text-anchor="end">CMB</text></g>
+    ${pins.map(k => { const [x, y] = D.P[k]; const left = x > 230 || LEFT.includes(k); const up = UP.includes(k); return `<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${esc(name(k))}"><circle cx="${x}" cy="${y}" r="6"/><text x="${up ? x : left ? x-10 : x+10}" y="${up ? y-10 : y+4}" text-anchor="${up ? 'middle' : left ? 'end' : 'start'}">${esc(name(k))}</text></g>`; }).join('')}
+  </svg>`;
+}
+function matchTours(stamped) {
+  if (!stamped.length) return [];
+  return D.tours.map(t => { const r = new Set(stopsIn(t)); const hit = stamped.filter(k => r.has(k)); return { t, hit, miss: stamped.filter(k => !r.has(k)), score: hit.length / stamped.length - t.days / 1000 }; })
+    .filter(x => x.hit.length).sort((a, b) => b.score - a.score);
+}
+function waMessage({ month, stamped = [], tour = null, people = 2, days = null }) {
+  const lines = ["Hi Shen, I'm planning a trip to Sri Lanka."];
+  if (month) lines.push(`When: ${MONTHS_FULL[month-1]}`);
+  if (days) lines.push(`Days: about ${days}`);
+  lines.push(`People: ${people}`);
+  if (stamped.length) lines.push(`Places I'd like: ${stamped.map(name).join(', ')}`);
+  if (tour) lines.push(`Closest tour: ${tour.title} (${tour.days} days)`);
+  else if (stamped.length) lines.push('A custom route, please');
+  lines.push('Could you suggest a route and confirm the price?');
+  return lines.join('\n');
+}
+const monthRow = (sel) => `<div class="months" role="group" aria-label="Travel month">${MONTHS.map((m, i) => `<button type="button" class="chip" data-m="${i+1}" aria-pressed="${sel === i+1}">${m}</button>`).join('')}</div>`;
+
+/* 1 · Stamps */
+(() => {
+  const el = document.getElementById('d1'); let stamped = [];
+  el.append(h(`<div class="stage-head"><h3>Where to go in Sri Lanka</h3><span class="hand">stamp what you want to see</span></div>
+    <div class="pgrid">${D.dest.map(d => placeCard(d, { stamp: true })).join('')}</div>
+    <div class="tray" aria-live="polite"><div class="tray-row"><div class="slots"></div><div class="msg"></div></div><div class="m"></div></div>`));
+  const slots = el.querySelector('.slots'), msg = el.querySelector('.msg'), m = el.querySelector('.m');
+  const draw = () => {
+    slots.innerHTML = [0,1,2,3].map(i => stamped[i] ? `<span class="slot on"><img src="${byDest[stamped[i]].img}" alt=""></span>` : `<span class="slot">${i+1}</span>`).join('');
+    const res = matchTours(stamped);
+    if (!stamped.length) { msg.innerHTML = '<span class="hand">Your passport is empty.</span> Stamp a place to start.'; m.innerHTML = ''; return; }
+    const best = res[0];
+    if (best && !best.miss.length) msg.innerHTML = `All ${stamped.length} of your places are on <b>${best.t.title}</b>.`;
+    else if (best) msg.innerHTML = `<b>${best.hit.length} of ${stamped.length}</b> places are on ${best.t.title}. Shen can add ${best.miss.map(name).join(' and ')}.`;
+    else msg.innerHTML = 'No tour covers these yet. Build your own route.';
+    m.innerHTML = best ? `<div class="match"><img src="${best.t.img}" alt=""><div class="t"><b>${best.t.title}</b><small>${best.t.days} days · from $${best.t.price} pp</small></div><button class="btn btn-red" type="button">See the tour</button></div>` : `<div class="match"><div class="t"><b>Your own route</b><small>${stamped.map(name).join(' · ')}</small></div><button class="btn btn-yellow" type="button">Open the planner</button></div>`;
+  };
+  el.addEventListener('click', e => { const b = e.target.closest('.stamp-btn'); if (!b) return; const card = b.closest('.pcard'); const k = card.dataset.slug;
+    stamped = stamped.includes(k) ? stamped.filter(x => x !== k) : [...stamped, k].slice(-4);
+    el.querySelectorAll('.pcard').forEach(c => { const on = stamped.includes(c.dataset.slug); c.classList.toggle('is-stamped', on); c.querySelector('.stamp-btn').setAttribute('aria-pressed', on); });
+    draw(); });
+  ['sigiriya','ella'].forEach(k => el.querySelector(`[data-slug="${k}"] .stamp-btn`).click());
+})();
+
+/* 2 · Month */
+(() => {
+  const el = document.getElementById('d2'); let month = 7;
+  el.append(h(`<div class="stage-head"><h3>When are you coming?</h3><span class="hand">one choice, both sections follow</span></div>${monthRow(month)}
+    <div class="sec-title"><h4>Places</h4><span class="note" data-n></span></div><div class="pgrid" data-p></div>
+    <div class="sec-title"><h4>Tours, best weather first</h4></div><div class="tgrid" data-t></div>`));
+  const draw = () => {
+    el.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === month));
+    const ps = [...D.dest].sort((a, b) => b.months.includes(month) - a.months.includes(month));
+    el.querySelector('[data-p]').innerHTML = ps.map(d => placeCard(d, { month })).join('');
+    el.querySelectorAll('[data-p] .pcard').forEach(c => c.classList.toggle('is-dim', !byDest[c.dataset.slug].months.includes(month)));
+    el.querySelector('[data-n]').textContent = `${D.dest.filter(d => d.months.includes(month)).length} of ${D.dest.length} places at their best in ${MONTHS_FULL[month-1]}`;
+    const ts = [...D.tours].sort((a, b) => seasonFit(b, month) - seasonFit(a, month));
+    el.querySelector('[data-t]').innerHTML = ts.map(t => tourCard(t, { fit: seasonFit(t, month), month })).join('');
+  };
+  el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { month = +b.dataset.m; draw(); } });
+  draw();
+})();
+
+/* 3 · Questions */
+(() => {
+  const el = document.getElementById('d3'); const st = { days: 'mid', love: 'hills', month: 2 };
+  const DAYS = [['short','Up to 5'],['mid','6 to 9'],['long','10 or more']];
+  const LOVE = [['culture','Temples & ruins'],['hills','Tea & trains'],['wildlife','Elephants & leopards'],['beach','Beaches']];
+  el.append(h(`<div class="stage-head"><h3>Find your tour in three taps</h3><a class="hand" href="#v3">or see all tours →</a></div>
+    <div class="quiz">
+      <div class="q"><div class="qh"><b>1</b><span>How many days do you have?</span></div><div class="chips" data-q="days">${DAYS.map(([k,l]) => `<button type="button" class="chip" data-v="${k}">${l}</button>`).join('')}</div></div>
+      <div class="q"><div class="qh"><b>2</b><span>What do you love most?</span></div><div class="chips" data-q="love">${LOVE.map(([k,l]) => `<button type="button" class="chip" data-v="${k}">${l}</button>`).join('')}</div></div>
+      <div class="q"><div class="qh"><b>3</b><span>When are you coming?</span></div><div data-q="month">${monthRow(st.month)}</div></div>
+      <div class="answer" aria-live="polite"></div>
+    </div>`));
+  const fitsDays = t => st.days === 'short' ? t.days <= 5 : st.days === 'mid' ? t.days >= 5 && t.days <= 9 : t.days >= 9;
+  const draw = () => {
+    el.querySelectorAll('[data-q="days"] .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.days));
+    el.querySelectorAll('[data-q="love"] .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.love));
+    el.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === st.month));
+    const scored = D.tours.map(t => ({ t, s: (t.tags.includes(st.love) ? 2 : 0) + (fitsDays(t) ? 1.5 : 0) + seasonFit(t, st.month) - (t.tags.length > 1 ? .2 : 0) })).sort((a, b) => b.s - a.s);
+    const t = scored[0].t, fit = seasonFit(t, st.month);
+    const good = t.stops.filter(k => byDest[k]?.months.includes(st.month)).map(name);
+    const why = [];
+    if (t.tags.includes(st.love)) why.push(`Built around ${LOVE.find(l => l[0] === st.love)[1].toLowerCase()}`);
+    why.push(`${t.days} days${fitsDays(t) ? ', fits your time' : ', the closest length we have'}`);
+    why.push(good.length ? `${good.join(' and ')} ${good.length > 1 ? 'are' : 'is'} at ${good.length > 1 ? 'their' : 'its'} best in ${MONTHS_FULL[st.month-1]}` : `${MONTHS_FULL[st.month-1]} is off season here: ask Shen for a better match`);
+    el.querySelector('.answer').innerHTML = `<img src="${t.img}" alt=""><div><span class="label">Our pick for you</span><h4>${t.title}</h4><ul class="why">${why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+      <div class="chips"><button class="btn btn-red" type="button">See this tour</button><button class="btn btn-ghost" type="button">Next best: ${scored[1].t.title}</button></div></div>`;
+  };
+  el.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const q = b.closest('[data-q]')?.dataset.q; if (q === 'month' || b.dataset.m) st.month = +b.dataset.m; else if (q) st[q] = b.dataset.v; draw(); });
+  draw();
+})();
+
+/* 4 · Route lines */
+(() => {
+  const el = document.getElementById('d4'); const COLORS = ['#b4532a','#4b7a4f','#1f3a93','#8e3b1c','#16231b'];
+  const extra = ['nuwara-eliya','horton','anuradhapura','unawatuna','koggala','colombo'];
+  el.append(h(`<div class="stage-head"><h3>Every tour on one map</h3><span class="hand">lines are tours, dots are places</span></div>
+    <div class="metro"><div><div class="lines">${D.tours.map((t, i) => `<button type="button" class="line-btn" data-t="${t.slug}" aria-pressed="false"><span class="sw" style="background:${COLORS[i]}"></span><span><b>${t.title}</b><small>${stopsIn(t).length} stops</small></span><span class="d">${t.days} d</span></button>`).join('')}</div><p class="metro-hint" aria-live="polite"></p></div>
+    <div>${mapSVG({ routes: D.tours, pins: [...D.dest.map(d => d.slug), ...extra] })}</div></div>`));
+  el.querySelectorAll('.rt').forEach((p, i) => p.style.setProperty('stroke', COLORS[i] + '40'));
+  const hint = el.querySelector('.metro-hint');
+  const showTour = (slug) => {
+    el.querySelectorAll('.line-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === slug));
+    const t = D.tours.find(x => x.slug === slug); const i = D.tours.indexOf(t);
+    el.querySelectorAll('.rt').forEach((p, j) => { p.classList.toggle('is-on', p.dataset.t === slug); p.classList.toggle('is-dim', p.dataset.t !== slug); p.style.stroke = p.dataset.t === slug ? COLORS[i] : COLORS[j] + '40'; });
+    el.querySelectorAll('.pin[data-k]').forEach(g => g.classList.toggle('is-on', t.route.includes(g.dataset.k)));
+    hint.innerHTML = `<b>${t.title}</b>: ${stopsIn(t).map(name).join(' → ')}`;
+  };
+  const showPlace = (k) => {
+    const ts = D.tours.filter(t => t.route.includes(k));
+    el.querySelectorAll('.line-btn').forEach(b => b.setAttribute('aria-pressed', ts.some(t => t.slug === b.dataset.t)));
+    el.querySelectorAll('.rt').forEach((p, j) => { const on = ts.some(t => t.slug === p.dataset.t); p.classList.toggle('is-on', on); p.classList.toggle('is-dim', !on); p.style.stroke = on ? COLORS[j] : COLORS[j] + '40'; });
+    el.querySelectorAll('.pin[data-k]').forEach(g => g.classList.toggle('is-on', g.dataset.k === k));
+    hint.innerHTML = ts.length ? `<b>${name(k)}</b> is on ${ts.map(t => t.title).join(', ')}.` : `<b>${name(k)}</b> isn't on a tour yet: add it to your own route.`;
+  };
+  el.addEventListener('click', e => { const b = e.target.closest('.line-btn'); if (b) return showTour(b.dataset.t); const g = e.target.closest('.pin[data-k]'); if (g) showPlace(g.dataset.k); });
+  el.addEventListener('keydown', e => { const g = e.target.closest('.pin[data-k]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showPlace(g.dataset.k); } });
+  showTour('complete-sri-lanka');
+})();
+
+/* 5 · Days */
+(() => {
+  const el = document.getElementById('d5'); let days = 6;
+  el.append(h(`<div class="stage-head"><h3>Tours that fit your days</h3><span class="hand">roads are slow: 3–4 hours between most stops</span></div>
+    <div class="budget"><div class="budget-top"><label class="label" for="days5">I have</label><b data-v></b><span class="label">days in Sri Lanka</span></div>
+      <input id="days5" type="range" min="3" max="14" value="${days}"><div class="ticks"><span>3</span><span>5</span><span>7</span><span>10</span><span>14</span></div></div>
+    <p class="nudge" aria-live="polite"></p><div class="tgrid" data-t></div>`));
+  const draw = () => {
+    el.querySelector('[data-v]').textContent = days;
+    el.querySelector('[data-t]').innerHTML = [...D.tours].sort((a, b) => a.days - b.days).map(t => tourCard(t)).join('');
+    el.querySelectorAll('.tcard').forEach(c => c.classList.toggle('is-dim', D.tours.find(t => t.slug === c.dataset.slug).days > days));
+    const fit = D.tours.filter(t => t.days <= days), next = D.tours.filter(t => t.days > days).sort((a, b) => a.days - b.days)[0];
+    const nudge = el.querySelector('.nudge');
+    nudge.textContent = next ? `${fit.length} tour${fit.length === 1 ? '' : 's'} fit. Add ${next.days - days} day${next.days - days > 1 ? 's' : ''} and ${next.title} fits too.` : fit.length ? `Every tour fits. With ${days - 10} spare day${days - 10 === 1 ? '' : 's'}, add a beach stop at the end.` : '';
+    if (!fit.length) nudge.textContent = `Nothing fits ${days} days yet. Add ${next.days - days} and ${next.title} fits, or ask for a day trip.`;
+  };
+  el.querySelector('input').addEventListener('input', e => { days = +e.target.value; draw(); });
+  draw();
+})();
+
+/* 6 · Tabs */
+(() => {
+  const el = document.getElementById('d6'); let view = 'place', region = 'hills';
+  el.append(h(`<div class="stage-head"><h3>Choose your Sri Lanka</h3><div class="tabs" role="tablist"><button role="tab" type="button" data-v="place">By place</button><button role="tab" type="button" data-v="tour">By tour</button></div></div>
+    <div class="chips" data-r>${REGIONS.map(([k, l]) => `<button type="button" class="chip" data-v="${k}">${l}</button>`).join('')}</div><div data-body></div>`));
+  const draw = () => {
+    el.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === view));
+    el.querySelectorAll('[data-r] .chip').forEach(b => { b.setAttribute('aria-pressed', b.dataset.v === region);
+      const n = view === 'place' ? D.dest.filter(d => b.dataset.v === 'all' || areaOf(d) === b.dataset.v).length : D.tours.filter(t => b.dataset.v === 'all' || t.tags.includes(b.dataset.v)).length;
+      b.innerHTML = `${REGIONS.find(r => r[0] === b.dataset.v)[1]}<small>${n}</small>`; });
+    const body = el.querySelector('[data-body]');
+    body.innerHTML = view === 'place'
+      ? `<div class="pgrid swap">${D.dest.filter(d => region === 'all' || areaOf(d) === region).map(d => placeCard(d)).join('')}</div>`
+      : `<div class="tgrid swap">${D.tours.filter(t => region === 'all' || t.tags.includes(region)).map(t => tourCard(t)).join('')}</div>`;
+  };
+  el.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) { view = t.dataset.v; draw(); } const c = e.target.closest('[data-r] .chip'); if (c) { region = c.dataset.v; draw(); } });
+  draw();
+})();
+
+/* 7 · Enquiry */
+(() => {
+  const el = document.getElementById('d7'); const st = { month: 2, people: 2, stamped: ['kandy','ella','yala'] };
+  el.append(h(`<div class="stage-head"><h3>Ask Shen, already filled in</h3><span class="hand">the message writes itself</span></div>
+    <div class="wa"><div class="picks">
+      <div class="row"><span>Month</span>${monthRow(st.month)}</div>
+      <div class="row"><span>Places</span><div class="chips" data-pl>${D.dest.map(d => `<button type="button" class="chip" data-k="${d.slug}">${esc(d.name)}</button>`).join('')}</div></div>
+      <div class="row"><span>People</span><div class="stepper"><button type="button" data-s="-1" aria-label="Fewer people">−</button><output>${st.people}</output><button type="button" data-s="1" aria-label="More people">+</button></div></div>
+    </div>
+    <div class="phone"><div class="phone-top"><img src="img/emblem.webp" alt=""><div><b>Shen Tours</b><small>WhatsApp · replies within 2–3 hours</small></div></div><div class="bubble" data-b></div></div></div>
+    <div><button class="btn btn-red" type="button">Send on WhatsApp</button> <span class="note">Preview only on this page.</span></div>`));
+  const draw = () => {
+    el.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === st.month));
+    el.querySelectorAll('[data-pl] .chip').forEach(b => b.setAttribute('aria-pressed', st.stamped.includes(b.dataset.k)));
+    el.querySelector('output').textContent = st.people;
+    const best = matchTours(st.stamped)[0];
+    el.querySelector('[data-b]').textContent = waMessage({ month: st.month, stamped: st.stamped, people: st.people, tour: best && !best.miss.length ? best.t : null });
+  };
+  el.addEventListener('click', e => { const m = e.target.closest('[data-m]'); if (m) st.month = +m.dataset.m;
+    const k = e.target.closest('[data-pl] .chip'); if (k) st.stamped = st.stamped.includes(k.dataset.k) ? st.stamped.filter(x => x !== k.dataset.k) : [...st.stamped, k.dataset.k];
+    const s = e.target.closest('[data-s]'); if (s) st.people = Math.min(12, Math.max(1, st.people + +s.dataset.s));
+    if (m || k || s) draw(); });
+  draw();
+})();
+
+/* ★ Recommended */
+(() => {
+  const el = document.getElementById('drec'); const st = { month: NOW, stamped: [], people: 2, sent: false };
+  el.append(h(`<div class="stage-head"><h3>Plan your Sri Lanka</h3><span class="hand">month, places, done</span></div>
+    <div class="rec-grid"><div style="display:grid;gap:1.1rem;min-width:0">
+      <div class="q"><div class="qh"><b style="font-family:var(--display);color:var(--laterite);font-size:1.4rem">1</b><span style="font-weight:600">When are you coming?</span></div>${monthRow(st.month)}</div>
+      <div class="q"><div class="qh"><b style="font-family:var(--display);color:var(--laterite);font-size:1.4rem">2</b><span style="font-weight:600">Stamp the places you want to see</span><span class="note" data-n></span></div><div class="pgrid" data-p></div></div>
+      <div class="tray" aria-live="polite"><div class="tray-row"><div class="slots"></div><div class="msg"></div></div><div class="m"></div></div>
+      <div class="q"><div class="qh"><b style="font-family:var(--display);color:var(--laterite);font-size:1.4rem">3</b><span style="font-weight:600">Tours, best match first</span></div><div class="tgrid" data-t></div></div>
+    </div>
+    <aside class="rec-side"><span class="label">Your trip so far</span>${mapSVG({ routes: D.tours, pins: D.dest.map(d => d.slug), id: 'recmap' })}
+      <ol class="steps"><li data-s="1">Month chosen</li><li data-s="2">Places stamped</li><li data-s="3">Tour matched</li><li data-s="4">Message ready</li></ol>
+      <div class="phone" style="min-height:0;border-width:6px"><div class="phone-top"><img src="img/emblem.webp" alt=""><div><b>Shen Tours</b><small>WhatsApp preview</small></div></div><div class="bubble" data-b></div></div>
+    </aside></div>`));
+  el.querySelectorAll('#recmap .rt').forEach(p => p.style.opacity = 0);
+  const draw = () => {
+    const m = st.month;
+    el.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === m));
+    const ps = [...D.dest].sort((a, b) => b.months.includes(m) - a.months.includes(m));
+    const grid = el.querySelector('[data-p]');
+    grid.innerHTML = ps.map(d => placeCard(d, { stamp: true, month: m })).join('');
+    grid.querySelectorAll('.pcard').forEach(c => { const on = st.stamped.includes(c.dataset.slug); c.classList.toggle('is-stamped', on); c.querySelector('.stamp-btn').setAttribute('aria-pressed', on); });
+    el.querySelector('[data-n]').textContent = `· ${D.dest.filter(d => d.months.includes(m)).length} in season`;
+    const res = matchTours(st.stamped), best = res[0];
+    const slots = el.querySelector('.slots'), msg = el.querySelector('.msg'), mm = el.querySelector('.m');
+    slots.innerHTML = [0,1,2,3].map(i => st.stamped[i] ? `<span class="slot on"><img src="${byDest[st.stamped[i]].img}" alt=""></span>` : `<span class="slot">${i+1}</span>`).join('');
+    if (!st.stamped.length) { msg.innerHTML = '<span class="hand">Your trip passport.</span> Stamp places above and we find the tour that goes there.'; mm.innerHTML = ''; }
+    else {
+      const off = st.stamped.filter(k => !byDest[k].months.includes(m)).map(name);
+      let line = best && !best.miss.length ? `All ${st.stamped.length} places are on <b>${best.t.title}</b>.` : best ? `<b>${best.hit.length} of ${st.stamped.length}</b> are on ${best.t.title}. Shen can add ${best.miss.map(name).join(' and ')}.` : 'No tour covers these. Shen will plan your own route.';
+      if (off.length) line += ` <span class="hand">${off.join(', ')}: off season in ${MONTHS[m-1]}.</span>`;
+      msg.innerHTML = line;
+      mm.innerHTML = best ? `<div class="match"><img src="${best.t.img}" alt=""><div class="t"><b>${best.t.title}</b><small>${best.t.days} days · ${Math.round(seasonFit(best.t, m)*100)}% of stops good in ${MONTHS[m-1]} · from $${best.t.price} pp</small></div><button class="btn btn-red" type="button" data-send>Ask Shen about this</button></div>`
+        : `<div class="match"><div class="t"><b>Your own route</b><small>${st.stamped.map(name).join(' · ')}</small></div><button class="btn btn-yellow" type="button" data-send>Ask Shen to plan it</button></div>`;
+    }
+    const ordered = st.stamped.length ? res.map(r => r.t).concat(D.tours.filter(t => !res.some(r => r.t === t))) : [...D.tours].sort((a, b) => seasonFit(b, m) - seasonFit(a, m));
+    el.querySelector('[data-t]').innerHTML = ordered.map(t => tourCard(t, { on: st.stamped, fit: seasonFit(t, m), month: m })).join('');
+    el.querySelectorAll('[data-t] .tcard').forEach(c => { c.classList.toggle('is-hi', best && c.dataset.slug === best.t.slug); c.classList.toggle('is-dim', st.stamped.length && !res.some(r => r.t.slug === c.dataset.slug)); });
+    el.querySelectorAll('#recmap .rt').forEach(p => { const on = best && p.dataset.t === best.t.slug; p.classList.toggle('is-on', !!on); p.style.opacity = on ? 1 : 0; });
+    el.querySelectorAll('#recmap .pin[data-k]').forEach(g => { g.classList.toggle('is-on', st.stamped.includes(g.dataset.k)); g.classList.toggle('is-in', !st.stamped.includes(g.dataset.k) && byDest[g.dataset.k].months.includes(m)); });
+    const done = [true, st.stamped.length > 0, !!best, st.stamped.length > 0];
+    el.querySelectorAll('.steps li').forEach((li, i) => li.classList.toggle('done', done[i]));
+    el.querySelector('[data-b]').textContent = waMessage({ month: m, stamped: st.stamped, people: st.people, tour: best && !best.miss.length ? best.t : null });
+  };
+  el.addEventListener('click', e => {
+    const mb = e.target.closest('[data-m]'); if (mb) { st.month = +mb.dataset.m; draw(); return; }
+    const sb = e.target.closest('.stamp-btn'); if (sb) { const k = sb.closest('.pcard').dataset.slug; st.stamped = st.stamped.includes(k) ? st.stamped.filter(x => x !== k) : [...st.stamped, k].slice(-4); draw(); return; }
+    const send = e.target.closest('[data-send]'); if (send) { const b = el.querySelector('[data-b]'); b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 400 }); }
+  });
+  st.stamped = ['sigiriya', 'kandy', 'ella'];
+  draw();
+})();
+})();
+</script>
