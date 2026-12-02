@@ -180,6 +180,12 @@ export function initPassport(section) {
         see.hidden = true;
         ask.textContent = t('pass.askOwn', 'Ask Shen to plan it');
       }
+      const book = match.querySelector('[data-pass-book]');
+      if (book) {
+        const qs = new URLSearchParams({ places: st.stamped.join(','), month: String(m) });
+        if (best && !best.miss.length) qs.set('tour', best.tour.slug);
+        book.href = `${book.getAttribute('href').split('?')[0]}?${qs}`;
+      }
       if (root.dataset.wa) ask.href = `https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(message(best && !best.miss.length ? best : null))}`;
     }
 

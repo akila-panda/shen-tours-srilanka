@@ -59,7 +59,7 @@
           </div>
           <div class="routemap-side">
             <ol class="routemap-list">
-              {{#each map.stops}}<li data-route-item="{{key}}"><span class="routemap-n">{{n}}</span><span><b>{{name}}</b>{{#if days.length}}<small>{{t 'tp.daysAt'}} {{#each days}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</small>{{/if}}</span></li>{{/each}}
+              {{#each map.list}}<li data-route-item="{{key}}"{{#if isAirport}} class="is-airport"{{/if}}><span class="routemap-n">{{#if isAirport}}<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-plane" /></svg>{{else}}{{n}}{{/if}}</span><span><b>{{name}}</b>{{#if note}}<small>{{note}}</small>{{else}}{{#if days.length}}<small>{{t 'tp.daysAt'}} {{#each days}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</small>{{/if}}{{/if}}</span></li>{{/each}}
             </ol>
             <ol class="routemap-legend" aria-label="{{t 'tp.legend'}}">
               {{#each map.dayLegs}}<li><button type="button" data-route-day="{{day}}" style="--c: var(--color-{{color}})"><span class="routemap-legend-n">{{day}}</span>{{#if km}}{{t 'tp.dayKm' km=km}}{{else}}{{t 'tp.dayStay'}}{{/if}}</button></li>{{/each}}

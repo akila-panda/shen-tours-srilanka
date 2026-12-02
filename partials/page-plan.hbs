@@ -10,7 +10,7 @@
         <path class="routemap-line" data-plan-line d="" />
         <g class="routemap-van" data-plan-van aria-hidden="true"><g transform="scale(1.3) translate(-7 -4)"><rect width="14" height="8" rx="2.4" fill="#c9ced3" stroke="#16231b" stroke-width=".9" /><rect x="9.6" y="1.1" width="3.2" height="5.8" rx="1.2" fill="#2a3a46" /><rect x="2" y="1.4" width="6.6" height="5.2" rx="1" fill="#e9ecef" /></g></g>
         <g class="routemap-stop is-on" transform="translate({{airport.[0]}} {{airport.[1]}})"><circle r="6" /><text x="10" y="4">CMB</text></g>
-        {{#each list}}<g class="plan-pin" data-plan-pin="{{slug}}" transform="translate({{x}} {{y}})"><circle r="7" /><text x="11" y="4">{{tr name}}</text><text class="plan-pin-n" x="0" y="4" text-anchor="middle" data-plan-n></text></g>{{/each}}
+        {{#each list}}<g class="plan-pin" data-plan-pin="{{slug}}" transform="translate({{x}} {{y}})"><circle r="7" /><text x="{{ldx}}" y="{{ldy}}" text-anchor="{{lanchor}}">{{tr name}}</text><text class="plan-pin-n" x="0" y="4" text-anchor="middle" data-plan-n></text></g>{{/each}}
       </svg>
     </div>
     <div class="plan-side">
@@ -45,6 +45,7 @@
         <p class="fare-est" data-plan-est data-tpl="{{t 'pp.estimate'}}" data-short="{{t 'pp.estimateShort'}}" aria-live="polite">{{t 'pp.pick'}}</p>
         <p class="fare-note">{{t 'pp.note'}}</p>
         <button type="submit" class="btn-solid is-laterite">{{t 'form.send'}}</button>
+        <a class="link-hand plan-book" href="{{@root.links.book}}" data-plan-book>{{t 'bk.prefer'}}</a>
       </form>
     </div>
   </section>

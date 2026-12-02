@@ -82,6 +82,12 @@ export function init(root) {
     const n = items.length;
 
     // Slip contents.
+    const bookLink = $('[data-trip-book]');
+    if (bookLink) {
+      const tour = items.find((i) => String(i.id).startsWith('tour:'));
+      const base = bookLink.getAttribute('href').split('?')[0];
+      bookLink.href = tour ? `${base}?tour=${String(tour.id).slice(5)}` : `${base}?what=${items.some((i) => String(i.id).startsWith('transfer') || i.kind === 'transfer') ? 'airport' : 'tailor'}`;
+    }
     empty.hidden = n > 0;
     filled.hidden = n === 0;
     list.replaceChildren(

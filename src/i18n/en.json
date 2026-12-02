@@ -693,5 +693,22 @@
  "pass.q2b": "on the places you want to see",
  "pass.stampIt": "+ Stamp it",
  "pass.stampedBtn": "✓ Stamped",
- "pass.slotLabel": "Go to the places to stamp"
+ "pass.slotLabel": "Go to the places to stamp",
+ "bk.prefer": "Prefer email? Send a booking request",
+ "bk.picks": "Your trip so far",
+ "bk.edit": "Change it",
+ "bk.doneHand": "Thank you!",
+ "bk.doneH": "Your request is with Shen",
+ "bk.done1h": "Shen reads it",
+ "bk.done1p": "You get a reply within {time}, by email or WhatsApp.",
+ "bk.done1pNoTime": "You get a reply by email or WhatsApp.",
+ "bk.done2h": "Route and price",
+ "bk.done2p": "He sends a suggested route and a firm price. Change anything you like.",
+ "bk.done3h": "No payment here",
+ "bk.done3p": "No payment is taken on this website.",
+ "bk.doneWa": "Something urgent? WhatsApp",
+ "bk.again": "Send another request",
+ "tp.cmbStart": "Pickup when you land, day 1",
+ "tp.cmbEnd": "Drop-off for your flight, day {n}",
+ "ti.planMonth": "Plan a trip for {month}"
 }

@@ -16,7 +16,7 @@
   <path class="mx-relief is-1" d="{{@root.mapArt.knuckles}}" />
   <path class="mx-relief is-2" d="{{lookup @root.mapArt.relief 1}}" />
   <path class="mx-relief is-3" d="{{lookup @root.mapArt.relief 2}}" />
-  {{#each @root.mapArt.parks}}<path class="mx-park" d="{{d}}" /><text class="mx-park-label" x="{{x}}" y="{{y}}">{{label}}</text>{{/each}}
+  {{#each @root.mapArt.parks}}<path class="mx-park" d="{{d}}" /><text class="mx-park-label is-{{key}}" x="{{x}}" y="{{y}}">{{label}}</text>{{/each}}
   <text class="mx-tea" x="{{@root.mapArt.tea.x}}" y="{{@root.mapArt.tea.y}}">tea country</text>
   <path class="mx-coast" d="{{@root.mapArt.coast}}" />
 </g>

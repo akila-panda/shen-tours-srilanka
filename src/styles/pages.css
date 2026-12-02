@@ -248,8 +248,23 @@
   @media (min-width: 760px) {
     .routemap {
       grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-      align-items: center;
+      align-items: start;
     }
+    /* The map stays in view while the stop list and day legend scroll beside it. */
+    .routemap > .routemap-frame {
+      position: sticky;
+      top: calc(var(--spacing-header) + 4.5rem);
+      align-self: start;
+    }
+  }
+  .routemap-list li.is-airport .routemap-n {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-ink);
+  }
+  .routemap-list li.is-airport .routemap-n svg {
+    width: 1rem;
+    height: 1rem;
   }
   .routemap > svg {
     width: 100%;
@@ -2140,6 +2155,19 @@
     stroke-dasharray: 2 2;
     opacity: 0.9;
   }
+  /* Park names that repeat a pinned place hide on maps that show pins (set --pinned-park on the svg;
+     custom properties reach into the shared <use> art). */
+  .mx-park-label.is-minneriya,
+  .mx-park-label.is-udawalawe,
+  .mx-park-label.is-yala {
+    opacity: var(--pinned-park, 1);
+  }
+  .plan-map,
+  .dh-map,
+  .pass-map,
+  .hm-map svg {
+    --pinned-park: 0;
+  }
   .mx-park-label {
     font-family: var(--font-ticket);
     font-weight: 700;
@@ -2486,34 +2514,41 @@
   }
   @media (min-width: 900px) {
     .smap-frame {
-      grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
-      gap: 2.5rem;
+      grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
       align-items: center;
       justify-items: start;
     }
   }
   .smap-frame > svg {
     width: 100%;
-    max-width: 32rem;
+    max-width: 26rem;
     border-radius: var(--radius-lg);
     box-shadow: 0 1px 0 var(--color-line), 0 20px 40px -34px rgb(22 35 27 / 0.6);
   }
+  .smap-map {
+    --pinned-park: 0;
+  }
   .smap-region {
-    fill: var(--color-line);
-    opacity: 0.35;
-    stroke: var(--color-paper);
-    stroke-width: 1;
-    transition: fill var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out);
+    fill: var(--color-laterite);
+    fill-opacity: 0;
+    stroke: var(--color-ink);
+    stroke-opacity: 0.3;
+    stroke-width: 0.8;
+    stroke-dasharray: 3 3;
+    transition: fill-opacity var(--duration-base) var(--ease-out), stroke-opacity var(--duration-base) var(--ease-out);
   }
   .smap-region.is-good {
-    fill: var(--color-laterite);
-    opacity: 0.55;
+    fill-opacity: 0.5;
+    stroke: var(--color-laterite-deep);
+    stroke-opacity: 1;
+    stroke-dasharray: none;
   }
   .smap-label {
     font-family: var(--font-ticket);
     font-weight: 700;
-    font-size: 9px;
-    text-anchor: middle;
+    font-size: 10px;
     text-transform: uppercase;
     fill: var(--color-ink);
     paint-order: stroke;
@@ -2527,6 +2562,23 @@
   .smap-side {
     display: grid;
     gap: 1rem;
+    align-content: start;
+  }
+  @media (min-width: 900px) {
+    .smap-side {
+      position: sticky;
+      top: calc(var(--spacing-header) + 1.5rem);
+      padding-top: 1rem;
+    }
+  }
+  .smap-label-sub {
+    font-size: 0.8em;
+    font-weight: 500;
+    text-transform: none;
+  }
+  .smap-plan {
+    justify-self: start;
+    margin-top: 0.5rem;
   }
   .smap-list {
     display: grid;
@@ -3298,6 +3350,89 @@
     }
     .pass-slot.is-on {
       animation: none;
+    }
+  }
+}
+
+/* ---------- Booking request: trip summary, confirmation, links in ---------- */
+@layer components {
+  .breq-trip {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-md);
+    background: var(--color-ticket-green);
+  }
+  .breq-trip[hidden] {
+    display: none;
+  }
+  .breq-trip-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .breq-trip-head .label {
+    color: var(--color-ink-soft);
+  }
+  .breq-trip-list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1rem;
+    margin: 0;
+  }
+  .breq-trip-list dt {
+    font-family: var(--font-ticket);
+    font-weight: 700;
+    font-size: var(--text-label);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    padding-top: 0.15rem;
+  }
+  .breq-trip-list dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .breq-done {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+    box-shadow: 0 1px 0 var(--color-line), 0 24px 50px -40px rgb(22 35 27 / 0.6);
+  }
+  .breq-done[hidden] {
+    display: none;
+  }
+  .breq-done:focus {
+    outline: none;
+  }
+  .breq-done .hand {
+    font-size: var(--text-hand-lg);
+    color: var(--color-ballpoint);
+  }
+  .pass-book {
+    justify-self: start;
+    color: var(--color-ticket-yellow);
+    font-size: var(--text-small);
+  }
+  .plan-book,
+  .trip-book,
+  .book2-email {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: var(--text-small);
+  }
+  .pass-match .pass-book {
+    flex-basis: 100%;
+  }
+  @media (max-width: 767.98px) {
+    .pass-match .pass-book {
+      display: none;
     }
   }
 }

@@ -29,6 +29,7 @@
         </ol>
         <p class="trip-empty">{{t 'trip.empty'}}</p>
         {{#if quoteUrl}}<a class="btn-ticket" href="{{quoteUrl}}" data-trip-ask>{{t 'trip.ask'}}</a>{{/if}}
+        <a class="link-hand trip-book" href="{{links.book}}">{{t 'bk.prefer'}}</a>
       </div>
 
       <div data-trip-filled hidden>
@@ -44,6 +45,7 @@
         </form>
 
         <a class="btn-ticket trip-send" href="#" rel="noopener" data-trip-send>{{t 'trip.send'}}</a>
+        <a class="link-hand trip-book" href="{{links.book}}" data-trip-book>{{t 'bk.prefer'}}</a>
         <button type="button" class="trip-clear" data-trip-clear>{{t 'trip.clear'}}</button>
       </div>
     </div>

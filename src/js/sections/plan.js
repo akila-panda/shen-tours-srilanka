@@ -114,6 +114,23 @@ export function init(root) {
       list.append(li);
     });
     const a = stepValue(adults);
+    const book = root.querySelector('[data-plan-book]');
+    if (book) {
+      const qs = new URLSearchParams({ adults: String(a), kids: String(stepValue(kids)) });
+      if (order.length) {
+        qs.set('places', order.map((el) => el.dataset.planPlace).join(','));
+        qs.set('nights', order.map((el) => nights(el)).join(','));
+      }
+      const date = root.querySelector('[data-plan-form] [name="date"]')?.value;
+      if (date) qs.set('date', date);
+      else {
+        try {
+          const { month } = JSON.parse(sessionStorage.getItem('shen-passport') || '{}');
+          if (month) qs.set('month', String(month));
+        } catch {}
+      }
+      book.href = `${book.getAttribute('href').split('?')[0]}?${qs}`;
+    }
     if (!order.length) est.textContent = est.dataset.short;
     else if (total >= 7) est.textContent = est.dataset.tpl.replace('{price}', fmt(perDay)).replace('{days}', total).replace('{n}', a) + ` = ${fmt(perDay * total * a)}`;
     else est.textContent = est.dataset.short;
@@ -133,7 +150,14 @@ export function init(root) {
   });
   Object.values(pins).forEach((p) => p.addEventListener('click', () => places.find((el) => el.dataset.planPlace === p.dataset.planPin)?.querySelector('[data-plan-toggle]').click()));
   initSteppers(root, render);
+  root.querySelector('[data-plan-form] [name="date"]')?.addEventListener('change', render);
   render();
+
+  // Places stamped in the homepage passport arrive already picked, in the same order.
+  try {
+    const { stamped = [] } = JSON.parse(sessionStorage.getItem('shen-passport') || '{}');
+    if (!order.length) stamped.forEach((k) => places.find((el) => el.dataset.planPlace === k)?.querySelector('[data-plan-toggle]').click());
+  } catch {}
 
   root.querySelector('[data-plan-form]').addEventListener('submit', (e) => {
     e.preventDefault();

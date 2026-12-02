@@ -14,18 +14,19 @@
       {{#with seasonMap}}
       <div class="smap" data-smap>
         <div class="smap-months" role="group" aria-label="{{t 'ti.pickMonth'}}">
-          {{#each months}}<button type="button" class="chip" data-smap-month="{{n}}" aria-pressed="false">{{short}}</button>{{/each}}
+          {{#each months}}<button type="button" class="chip" data-smap-month="{{n}}" data-long="{{long}}" aria-pressed="false">{{short}}</button>{{/each}}
         </div>
         <div class="smap-frame">
-          <svg viewBox="0 0 360 600" role="img" aria-label="{{t 'ti.mapLabel'}}">
+          <svg class="smap-map" viewBox="0 0 360 600" role="img" aria-label="{{t 'ti.mapLabel'}}">
             <defs><clipPath id="smap-clip"><path d="{{@root.mapArt.coast}}" /></clipPath></defs>
             {{> map-art mapArt=@root.mapArt}}
             <g clip-path="url(#smap-clip)">{{#each regions}}<path class="smap-region" d="{{d}}" data-months="{{months}}" />{{/each}}</g>
             <path class="mx-coast" d="{{@root.mapArt.coast}}" />
-            {{#each regions}}<text class="smap-label" x="{{cx}}" y="{{cy}}" data-smap-label="{{months}}">{{name}}</text>{{/each}}
+            {{#each regions}}<text class="smap-label" x="{{cx}}" y="{{cy}}" text-anchor="{{anchor}}" data-smap-label="{{months}}" data-name="{{name}}">{{l1}}{{#if l2}}<tspan x="{{cx}}" dy="1.15em" class="smap-label-sub">{{l2}}</tspan>{{/if}}</text>{{/each}}
           </svg>
           <div class="smap-side"><p class="smap-status hand" data-smap-status data-good="{{t 'ti.mapGood'}}" data-none="{{t 'before.none'}}" aria-live="polite"></p>
-          <ul class="smap-list" data-smap-list></ul></div>
+          <ul class="smap-list" data-smap-list></ul>
+          <a class="btn-line smap-plan" href="{{@root.links.home}}#tours" data-smap-plan data-tpl="{{t 'ti.planMonth'}}">{{t 'ti.planMonth' month=''}}</a></div>
         </div>
       </div>
       {{/with}}

@@ -436,6 +436,14 @@ function crumbsFor(page, lang, tk, D) {
   return [home];
 }
 
+// Island-wide maps (planner, destinations hub, passport): which side of its pin each place's label
+// sits on, so the Sigiriya / Minneriya / Polonnaruwa cluster and the south coast pairs don't collide.
+const LABEL_SIDE = { sigiriya: 'w', dambulla: 'w', minneriya: 'n', polonnaruwa: 'e', kandy: 'e', ella: 'e', udawalawe: 'w', yala: 'e', galle: 'w', mirissa: 'e', colombo: 'w', anuradhapura: 'e' };
+const labelAt = (slug, r = 7) => {
+  const g = r + 4;
+  return { e: { ldx: g, ldy: 4, lanchor: 'start' }, w: { ldx: -g, ldy: 4, lanchor: 'end' }, n: { ldx: 0, ldy: -g, lanchor: 'middle' }, s: { ldx: 0, ldy: g + 8, lanchor: 'middle' } }[LABEL_SIDE[slug] ?? 'e'];
+};
+
 // Destinations: every place on one map, and a page per place.
 const AREA_LABEL = { culture: 'dest.culture', hills: 'dest.hills', wildlife: 'dest.wildlife', coast: 'dest.coast' };
 function destList(D, lang) {
@@ -444,7 +452,7 @@ function destList(D, lang) {
   return readJson('destinations').map((d) => {
     const pl = places[d.slug];
     const [x, y] = pl ? proj(pl.lat, pl.lon) : [0, 0];
-    return { ...d, x, y, url: `${P}/destinations/${d.slug}/`, bestText: monthRange(d.bestMonths, lang), monthList: (d.bestMonths ?? []).join(' ') };
+    return { ...d, x, y, ...labelAt(d.slug), url: `${P}/destinations/${d.slug}/`, bestText: monthRange(d.bestMonths, lang), monthList: (d.bestMonths ?? []).join(' ') };
   });
 }
 function destHubContext(tours, D, lang) {
@@ -529,6 +537,7 @@ function destPageContext(slug, tours, D, lang, waLink) {
 
 // Tour detail: day media, route map, gallery and "pairs well with".
 function tourPageContext(tour, tours, D, lang) {
+  const tk = (key, vars) => translate(lang, key, vars);
   if (!tour) return null;
   const places = readJson('places');
   const dests = readJson('destinations');
@@ -569,6 +578,15 @@ function tourPageContext(tour, tours, D, lang) {
   map.full = roadPath(tour.route ?? []);
   // Each map stop lists the days spent there.
   map.stops = map.stops.map((st) => ({ ...st, days: days.filter((d) => d.point === st.key).map((d) => d.day) }));
+  // The stop list beside the map reads in travel order: pickup at the airport, the stops by day,
+  // then the drop-off (when the route ends at the airport).
+  const lastDay = days.at(-1)?.day;
+  const airport = map.stops.find((st) => st.key === 'cmb');
+  map.list = [
+    ...(airport ? [{ ...airport, isAirport: true, note: tk('tp.cmbStart') }] : []),
+    ...map.stops.filter((st) => st.key !== 'cmb').map((st, i) => ({ ...st, n: i + 1 })),
+    ...(airport && (tour.route ?? []).at(-1) === 'cmb' ? [{ ...airport, isAirport: true, note: tk('tp.cmbEnd', { n: lastDay }) }] : []),
+  ];
   const keys = new Set();
   days.forEach((d) => d.photo && keys.add(d.photo));
   (tour.stops ?? []).forEach((slug) => {
@@ -1079,6 +1097,9 @@ function context(pagePath) {
     // Destinations hub and place pages (doc 12, P4).
     destHub: page.type === 'destinations' ? destHubContext(tours, D, lang) : null,
     passport: !page.type ? passportContext(tours, D, lang) : null,
+    // Booking form: place names for the trip summary (?places=sigiriya,kandy).
+    placeNamesJson: JSON.stringify(Object.fromEntries(Object.entries(readJson('places')).map(([k, v]) => [k, D(v.name)]))).replace(/</g, '\\u003c'),
+    placeNamesEnJson: JSON.stringify(Object.fromEntries(Object.entries(readJson('places')).map(([k, v]) => [k, typeof v.name === 'string' ? v.name : v.name?.en ?? k]))).replace(/</g, '\\u003c'),
     destPage: page.type === 'dest' ? destPageContext(page.slug, tours, D, lang, waLink) : null,
     // Plan my trip, travel info (doc 12, P5–P6).
     planPlaces: page.type === 'plan' ? { list: destList(D, lang), map: { w: MAP.w, h: MAP.h, coast: COAST_PATH }, airport: proj(7.18, 79.88), legsJson: planLegs() } : null,
@@ -1092,22 +1113,25 @@ function context(pagePath) {
     })() : null,
     seasonMap: page.type === 'info' ? (() => {
       const data = readJson('seasons');
+      // Soft outlines that follow each area (lat, lon), with a label spot clear of the others.
       const R = {
-        'West and south coasts': [[7.35, 79.6], [7.35, 80.12], [6.9, 80.2], [6.55, 80.3], [6.25, 80.62], [6.05, 81.05], [5.7, 81.05], [5.7, 79.6]],
-        Colombo: [[7.05, 79.6], [7.05, 80.05], [6.75, 80.05], [6.75, 79.6]],
-        Kandy: [[7.55, 80.4], [7.55, 80.9], [7.12, 80.9], [7.12, 80.4]],
-        'Hill Country': [[7.12, 80.42], [7.12, 81.15], [6.55, 81.15], [6.55, 80.42]],
-        'East coast (Trincomalee, Arugam Bay)': [[9.1, 80.85], [9.1, 82.2], [6.5, 82.2], [6.5, 81.55], [7.4, 81.45], [8.4, 81.0]],
-        'Cultural Triangle': [[8.6, 80.15], [8.6, 81.0], [7.55, 81.3], [7.55, 80.4], [7.95, 80.2]],
+        'West and south coasts': { pts: [[7.45, 79.78], [7.45, 79.98], [6.95, 79.98], [6.5, 80.12], [6.18, 80.4], [6.08, 80.8], [6.0, 81.0], [5.88, 80.85], [5.92, 80.3], [6.4, 79.92], [7.0, 79.78]], label: [6.32, 79.62], anchor: 'start' },
+        Colombo: { pts: [[7.02, 79.82], [7.0, 79.95], [6.86, 79.97], [6.84, 79.84]], label: [7.05, 79.6], anchor: 'start' },
+        Kandy: { pts: [[7.42, 80.5], [7.4, 80.78], [7.2, 80.82], [7.12, 80.55], [7.22, 80.45]], label: [7.5, 80.64], anchor: 'middle' },
+        'Hill Country': { pts: [[7.08, 80.62], [7.02, 81.12], [6.72, 81.2], [6.62, 80.9], [6.75, 80.58]], label: [6.88, 80.9], anchor: 'middle' },
+        'East coast (Trincomalee, Arugam Bay)': { pts: [[8.8, 81.05], [8.75, 81.3], [7.9, 81.72], [7.2, 81.9], [6.75, 81.85], [6.72, 81.65], [7.3, 81.62], [8.1, 81.35], [8.6, 80.98]], label: [7.75, 81.45], anchor: 'middle' },
+        'Cultural Triangle': { pts: [[8.55, 80.25], [8.5, 80.75], [8.05, 81.1], [7.75, 80.95], [7.72, 80.55], [8.05, 80.3]], label: [8.2, 80.62], anchor: 'middle' },
       };
       const regions = data.regions.filter((r) => R[r.name]).map((r) => {
-        const pts = R[r.name].map(([a, b]) => proj(a, b));
-        const cx = pts.reduce((n, p) => n + p[0], 0) / pts.length;
-        const cy = pts.reduce((n, p) => n + p[1], 0) / pts.length;
-        return { name: D(r.name), months: r.months.join(' '), d: `M${pts.map((p) => p.join(',')).join('L')}Z`, cx: cx.toFixed(1), cy: cy.toFixed(1) };
+        const def = R[r.name];
+        const pts = def.pts.map(([la, lo]) => proj(la, lo));
+        const [lx, ly] = proj(...def.label);
+        const name = D(r.name);
+        const [l1, l2] = name.split(/ (?=\()/);
+        return { name, l1, l2, months: r.months.join(' '), d: smoothPath(pts, true), cx: lx, cy: ly, anchor: def.anchor };
       });
       const locale = lang === 'pl' ? 'pl-PL' : 'en-GB';
-      return { regions, months: Array.from({ length: 12 }, (_, i) => ({ n: i + 1, short: new Date(2026, i, 1).toLocaleString(locale, { month: 'short' }).replace('.', '') })) };
+      return { regions, months: Array.from({ length: 12 }, (_, i) => { const dt = new Date(2026, i, 1); const long = dt.toLocaleString(locale, { month: 'long' }); return { n: i + 1, short: dt.toLocaleString(locale, { month: 'short' }).replace('.', ''), long: long.charAt(0).toUpperCase() + long.slice(1) }; }) };
     })() : null,
     tripadvisorWrite: 'https://www.tripadvisor.co.uk/UserReviewEdit-g293962-d33357940-Ceylon_Shen_Tours-Colombo_Western_Province.html',
     mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${business.address.street}, ${business.address.locality} ${business.address.postalCode}, Sri Lanka`)}`,

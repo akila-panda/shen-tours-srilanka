@@ -60,6 +60,7 @@
               <a class="btn-line" href="#tours" data-pass-see>{{t 'pass.see'}}</a>
               <a class="btn-solid is-laterite" href="{{@root.quoteUrl}}" data-pass-ask target="_blank" rel="noopener">{{t 'pass.ask'}}</a>
             </div>
+            <a class="pass-book link-hand" href="{{@root.links.book}}" data-pass-book>{{t 'bk.prefer'}}</a>
           </div>
         </div>
 
@@ -80,7 +81,7 @@
           <use href="#mx-art" class="mx-use" />
           {{#each roads}}<path class="pass-road" data-pass-road="{{slug}}" d="{{road}}" />{{/each}}
           <g class="pass-cmb" transform="translate({{cmb.x}} {{cmb.y}})"><circle r="5" /><text x="-9" y="4" text-anchor="end">CMB</text></g>
-          {{#each places}}<g class="pass-pin" data-pass-pin="{{slug}}" transform="translate({{x}} {{y}})"><circle r="6.5" /><text x="{{#if (gt x 240)}}-11{{else}}11{{/if}}" y="4" text-anchor="{{#if (gt x 240)}}end{{else}}start{{/if}}">{{tr name}}</text></g>{{/each}}
+          {{#each places}}<g class="pass-pin" data-pass-pin="{{slug}}" transform="translate({{x}} {{y}})"><circle r="6.5" /><text x="{{ldx}}" y="{{ldy}}" text-anchor="{{lanchor}}">{{tr name}}</text></g>{{/each}}
         </svg>
         <ol class="pass-steps">
           <li data-pass-done="1">{{t 'pass.s1'}}</li>

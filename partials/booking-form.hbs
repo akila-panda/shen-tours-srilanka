@@ -1,8 +1,15 @@
 <!-- Booking request (doc 12): sent to a form service when business.booking.formEndpoint is set,
      otherwise by email (business.email) or WhatsApp. Nothing is stored on this site. -->
-<form class="breq" data-breq novalidate
+<div class="breq-wrap">
+<form class="breq" data-breq novalidate data-names="{{placeNamesJson}}" data-names-en="{{placeNamesEnJson}}"
   data-endpoint="{{business.booking.formEndpoint}}" data-key="{{business.booking.formAccessKey}}"
   data-email="{{business.email}}" data-whatsapp="{{digits business.whatsapp}}" data-ok="{{t 'bk.ok'}}" data-fail="{{t 'bk.fail'}}">
+  <div class="breq-trip" data-breq-trip hidden>
+    <div class="breq-trip-head"><p class="label">{{t 'bk.picks'}}</p><a class="link-hand" href="{{links.plan}}" data-breq-edit>{{t 'bk.edit'}}</a></div>
+    <dl class="breq-trip-list" data-breq-trip-list></dl>
+  </div>
+  <input type="hidden" name="places" />
+  <input type="hidden" name="month" />
   <fieldset class="breq-set">
     <legend>{{t 'bk.trip'}}</legend>
     <label class="field breq-wide"><span>{{t 'bk.what'}}</span>
@@ -36,3 +43,17 @@
   </div>
   <p class="breq-note">{{#if business.booking.replyTime}}{{t 'trust.reply' time=(tr business.booking.replyTime)}} · {{/if}}{{t 'bk.noPay'}}</p>
 </form>
+<div class="breq-done" data-breq-done hidden tabindex="-1">
+  <p class="hand">{{t 'bk.doneHand'}}</p>
+  <h2 class="tp-h3">{{t 'bk.doneH'}}</h2>
+  <ol class="bk-steps">
+    <li><b>{{t 'bk.done1h'}}</b>{{#if business.booking.replyTime}}{{t 'bk.done1p' time=(tr business.booking.replyTime)}}{{else}}{{t 'bk.done1pNoTime'}}{{/if}}</li>
+    <li><b>{{t 'bk.done2h'}}</b>{{t 'bk.done2p'}}</li>
+    <li><b>{{t 'bk.done3h'}}</b>{{t 'bk.done3p'}}</li>
+  </ol>
+  <div class="breq-actions">
+    {{#if business.whatsapp}}<a class="btn-solid is-laterite" href="https://wa.me/{{digits business.whatsapp}}" target="_blank" rel="noopener">{{t 'bk.doneWa'}}</a>{{/if}}
+    <button type="button" class="btn-line" data-breq-again>{{t 'bk.again'}}</button>
+  </div>
+</div>
+</div>
