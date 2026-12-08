@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:wp": "SHEN_WP=1 vite build && node tools/wp-export.mjs",
     "build:pages": "PAGES_BASE=/shen-tours-srilanka/ vite build && PAGES_BASE=/shen-tours-srilanka/ node tools/pages.mjs",
     "preview": "vite preview"
   },

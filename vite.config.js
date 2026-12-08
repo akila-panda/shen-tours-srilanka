@@ -204,6 +204,17 @@ for (const [key, ph] of Object.entries(PHOTOS)) {
     ph.srcset = `/media/img/${base}-640.webp 640w, /media/img/${base}-1280.webp 1280w`;
   }
 }
+// WordPress export (SHEN_WP=1, tools/wp-export.mjs): photos become tokens the plugin swaps for the
+// Media Library links set on its Images page. The list of photos is written for that page.
+if (process.env.SHEN_WP) {
+  const list = Object.entries(PHOTOS).map(([key, ph]) => ({ key, alt: typeof ph.alt === 'string' ? ph.alt : ph.alt?.en ?? '', file: ph.src?.startsWith('/media/') ? ph.src : null }));
+  mkdirSync(resolve(root, 'wordpress/shen-tours/data'), { recursive: true });
+  writeFileSync(resolve(root, 'wordpress/shen-tours/data/photos.json'), JSON.stringify(list, null, 1));
+  for (const [key, ph] of Object.entries(PHOTOS)) {
+    ph.src = `/__shen/photo/${key}`;
+    ph.srcset = `/__shen/srcset/${key}`;
+  }
+}
 
 // Picture credits (R6): Wikimedia photos that are actually used on the page need a visible credit
 // (author if known, licence, link). Used = the key appears in a partial, data file or section module.
@@ -1321,7 +1332,7 @@ const INNER = writeInner();
 export default defineConfig({
   // GitHub Pages preview (npm run build:pages): the site is served from /<repo>/, not the domain root.
   // tools/pages.mjs then prefixes the root-relative links the templates write.
-  base: process.env.PAGES_BASE || '/',
+  base: process.env.SHEN_WP ? './' : process.env.PAGES_BASE || '/',
   plugins: [
     tailwindcss(),
     handlebars({
@@ -1332,6 +1343,7 @@ export default defineConfig({
     }),
   ],
   build: {
+    ...(process.env.SHEN_WP ? { outDir: 'dist-wp', manifest: true } : {}),
     rollupOptions: {
       input: {
         main: resolve(root, 'index.html'),

@@ -9,3 +9,8 @@ assets-src/
 # Local archives and Python caches
 *.zip
 __pycache__/
+dist-wp
+wordpress/build
+wordpress/shen-tours/fragments
+wordpress/shen-tours/assets/dist
+wordpress/shen-tours/assets/brand

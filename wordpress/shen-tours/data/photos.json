@@ -1,0 +1,628 @@
+[
+ {
+  "key": "sigiriya",
+  "alt": "Sigiriya rock fortress rising out of the forest, seen from the air",
+  "file": "/media/img/sigiriya-1280.webp",
+  "pages": [
+   "404",
+   "about",
+   "airport-transfers",
+   "book",
+   "contact",
+   "day-trips",
+   "day-trips/colombo",
+   "day-trips/galle",
+   "day-trips/kandy",
+   "day-trips/negombo",
+   "destinations",
+   "destinations/ella",
+   "destinations/galle",
+   "destinations/kandy",
+   "destinations/minneriya",
+   "destinations/mirissa",
+   "destinations/polonnaruwa",
+   "destinations/sigiriya",
+   "destinations/udawalawe",
+   "destinations/yala",
+   "guides",
+   "guides/best-time-to-visit-sri-lanka",
+   "guides/sri-lanka-itineraries",
+   "guides/sri-lanka-visa-eta",
+   "home",
+   "payment-terms",
+   "plan-my-trip",
+   "privacy-policy",
+   "reviews",
+   "terms-of-service",
+   "tours",
+   "tours/complete-sri-lanka",
+   "tours/cultural-triangle",
+   "tours/hill-country",
+   "tours/south-coast",
+   "tours/wildlife-safari",
+   "travel-info"
+  ]
+ },
+ {
+  "key": "nineArch",
+  "alt": "Blue train crossing the Nine Arch Bridge near Ella",
+  "file": "/media/img/nineArch-1280.webp",
+  "pages": [
+   "destinations/ella",
+   "destinations/galle",
+   "destinations/kandy",
+   "destinations/polonnaruwa",
+   "destinations/sigiriya",
+   "destinations/yala",
+   "guides/sri-lanka-itineraries",
+   "guides/sri-lanka-visa-eta",
+   "home",
+   "tours",
+   "tours/complete-sri-lanka",
+   "tours/cultural-triangle",
+   "tours/hill-country",
+   "tours/south-coast",
+   "tours/wildlife-safari"
+  ]
+ },
+ {
+  "key": "nineArchField",
+  "alt": "Train on the Nine Arch Bridge above green fields, Ella",
+  "file": "/media/img/nineArchField-1280.webp",
+  "pages": [
+   "destinations/ella",
+   "home",
+   "tours/hill-country"
+  ]
+ },
+ {
+  "key": "stilt",
+  "alt": "Stilt fishermen on the south coast",
+  "file": "/media/img/stilt-1280.webp",
+  "pages": [
+   "404",
+   "about",
+   "airport-transfers",
+   "book",
+   "contact",
+   "day-trips",
+   "day-trips/colombo",
+   "day-trips/galle",
+   "day-trips/kandy",
+   "day-trips/negombo",
+   "destinations",
+   "destinations/ella",
+   "destinations/galle",
+   "destinations/kandy",
+   "destinations/minneriya",
+   "destinations/mirissa",
+   "destinations/polonnaruwa",
+   "destinations/sigiriya",
+   "destinations/udawalawe",
+   "destinations/yala",
+   "guides",
+   "guides/best-time-to-visit-sri-lanka",
+   "guides/sri-lanka-itineraries",
+   "guides/sri-lanka-visa-eta",
+   "home",
+   "payment-terms",
+   "plan-my-trip",
+   "privacy-policy",
+   "reviews",
+   "terms-of-service",
+   "tours",
+   "tours/complete-sri-lanka",
+   "tours/cultural-triangle",
+   "tours/hill-country",
+   "tours/south-coast",
+   "tours/wildlife-safari",
+   "travel-info"
+  ]
+ },
+ {
+  "key": "tea",
+  "alt": "Tea plantation on a misty hillside in the hill country",
+  "file": "/media/img/tea-1280.webp",
+  "pages": [
+   "404",
+   "about",
+   "airport-transfers",
+   "book",
+   "contact",
+   "day-trips",
+   "day-trips/colombo",
+   "day-trips/galle",
+   "day-trips/kandy",
+   "day-trips/negombo",
+   "destinations",
+   "destinations/ella",
+   "destinations/galle",
+   "destinations/kandy",
+   "destinations/minneriya",
+   "destinations/mirissa",
+   "destinations/polonnaruwa",
+   "destinations/sigiriya",
+   "destinations/udawalawe",
+   "destinations/yala",
+   "guides",
+   "guides/best-time-to-visit-sri-lanka",
+   "guides/sri-lanka-itineraries",
+   "guides/sri-lanka-visa-eta",
+   "home",
+   "payment-terms",
+   "plan-my-trip",
+   "privacy-policy",
+   "reviews",
+   "terms-of-service",
+   "tours",
+   "tours/complete-sri-lanka",
+   "tours/cultural-triangle",
+   "tours/hill-country",
+   "tours/south-coast",
+   "tours/wildlife-safari",
+   "travel-info"
+  ]
+ },
+ {
+  "key": "tooth",
+  "alt": "Temple of the Tooth beside the lake in Kandy",
+  "file": "/media/img/tooth-1280.webp",
+  "pages": [
+   "day-trips",
+   "day-trips/colombo",
+   "day-trips/kandy",
+   "destinations/kandy",
+   "home",
+   "tours/complete-sri-lanka",
+   "tours/hill-country"
+  ]
+ },
+ {
+  "key": "colombo",
+  "alt": "Train passing the Lotus Tower in Colombo",
+  "file": "/media/img/colombo-1280.webp",
+  "pages": [
+   "contact",
+   "day-trips",
+   "day-trips/colombo",
+   "day-trips/negombo",
+   "guides",
+   "guides/sri-lanka-visa-eta",
+   "tours/complete-sri-lanka"
+  ]
+ },
+ {
+  "key": "blueTrain",
+  "alt": "Blue train passing houses in the hills",
+  "file": "/media/img/blueTrain-1280.webp",
+  "pages": [
+   "destinations/ella",
+   "tours/hill-country"
+  ]
+ },
+ {
+  "key": "tuktuk",
+  "alt": "Tuk-tuk parked beside a lighthouse on the coast",
+  "file": "/media/img/tuktuk-1280.webp",
+  "pages": [
+   "about",
+   "day-trips",
+   "day-trips/negombo",
+   "destinations/galle",
+   "tours",
+   "tours/south-coast"
+  ]
+ },
+ {
+  "key": "polonnaruwa",
+  "alt": "Ancient stone ruins with a Buddha statue at Polonnaruwa",
+  "file": "/media/img/polonnaruwa-1280.webp",
+  "pages": [
+   "destinations/polonnaruwa",
+   "tours/cultural-triangle"
+  ]
+ },
+ {
+  "key": "galVihara",
+  "alt": "Buddha figure carved into the rock at Polonnaruwa",
+  "file": "/media/img/galVihara-1280.webp",
+  "pages": [
+   "destinations/polonnaruwa",
+   "tours/cultural-triangle"
+  ]
+ },
+ {
+  "key": "galleFort",
+  "alt": "People sitting on the Galle Fort walls beside the clock tower",
+  "file": "/media/img/galleFort-1280.webp",
+  "pages": [
+   "day-trips/colombo",
+   "destinations/galle",
+   "home",
+   "tours/south-coast"
+  ]
+ },
+ {
+  "key": "galleSteps",
+  "alt": "Stone steps up to the clock tower in Galle Fort",
+  "file": "/media/img/galleSteps-1280.webp",
+  "pages": [
+   "destinations/galle",
+   "tours/south-coast"
+  ]
+ },
+ {
+  "key": "minneriya",
+  "alt": "Two elephants on the grassland at Minneriya",
+  "file": "/media/img/minneriya-1280.webp",
+  "pages": [
+   "destinations/minneriya"
+  ]
+ },
+ {
+  "key": "yala",
+  "alt": "A leopard walking along a dirt track in Yala",
+  "file": "/media/img/yala-1280.webp",
+  "pages": [
+   "destinations/yala",
+   "tours/wildlife-safari"
+  ]
+ },
+ {
+  "key": "wmLeopard",
+  "alt": "A leopard watching from the road in Yala National Park",
+  "file": "/media/img/wmLeopard-1280.webp",
+  "pages": [
+   "destinations",
+   "destinations/minneriya",
+   "destinations/udawalawe",
+   "destinations/yala",
+   "home",
+   "plan-my-trip",
+   "tours/complete-sri-lanka",
+   "tours/wildlife-safari"
+  ]
+ },
+ {
+  "key": "wmGathering",
+  "alt": "Elephants gathering on the grassland at Minneriya National Park",
+  "file": "/media/img/wmGathering-1280.webp",
+  "pages": [
+   "day-trips/kandy",
+   "destinations",
+   "destinations/minneriya",
+   "destinations/udawalawe",
+   "destinations/yala",
+   "home",
+   "plan-my-trip"
+  ]
+ },
+ {
+  "key": "wmUdaCalf",
+  "alt": "A Sri Lankan elephant with her calf beside a waterhole in Udawalawe National Park",
+  "file": "/media/img/wmUdaCalf-1280.webp",
+  "pages": [
+   "day-trips/galle",
+   "destinations/udawalawe",
+   "destinations/yala",
+   "guides/best-time-to-visit-sri-lanka",
+   "home",
+   "tours",
+   "tours/wildlife-safari"
+  ]
+ },
+ {
+  "key": "wmUdaElephant",
+  "alt": "An elephant in the grass at Udawalawe National Park",
+  "file": "/media/img/wmUdaElephant-1280.webp",
+  "pages": [
+   "destinations",
+   "destinations/minneriya",
+   "destinations/udawalawe",
+   "destinations/yala",
+   "home",
+   "plan-my-trip",
+   "tours/wildlife-safari"
+  ]
+ },
+ {
+  "key": "wmGalVihara",
+  "alt": "The rock-cut Buddha figures of Gal Vihara, Polonnaruwa",
+  "file": "/media/img/wmGalVihara-1280.webp",
+  "pages": [
+   "day-trips/kandy",
+   "destinations",
+   "destinations/polonnaruwa",
+   "destinations/sigiriya",
+   "home",
+   "plan-my-trip",
+   "tours/cultural-triangle"
+  ]
+ },
+ {
+  "key": "wmGalle",
+  "alt": "Galle lighthouse inside the old Dutch fort",
+  "file": "/media/img/wmGalle-1280.webp",
+  "pages": [
+   "day-trips",
+   "day-trips/galle",
+   "day-trips/negombo",
+   "destinations",
+   "destinations/galle",
+   "destinations/mirissa",
+   "home",
+   "plan-my-trip",
+   "tours/south-coast"
+  ]
+ },
+ {
+  "key": "wmTooth",
+  "alt": "The Temple of the Sacred Tooth Relic in Kandy",
+  "file": "/media/img/wmTooth-1280.webp",
+  "pages": [
+   "day-trips/negombo",
+   "destinations",
+   "destinations/ella",
+   "destinations/kandy",
+   "home",
+   "plan-my-trip",
+   "tours/hill-country"
+  ]
+ },
+ {
+  "key": "udaHerd",
+  "alt": "A herd of elephants crossing the green grassland at Udawalawe",
+  "file": "/media/img/udaHerd-1280.webp",
+  "pages": [
+   "destinations/udawalawe",
+   "tours/wildlife-safari"
+  ]
+ },
+ {
+  "key": "udaGrazing",
+  "alt": "An elephant pulling up grass at Udawalawe",
+  "file": "/media/img/udaGrazing-1280.webp",
+  "pages": [
+   "destinations/udawalawe",
+   "tours/wildlife-safari"
+  ]
+ },
+ {
+  "key": "udaGrass",
+  "alt": "An elephant standing in the green grass at Udawalawe",
+  "file": "/media/img/udaGrass-1280.webp",
+  "pages": [
+   "destinations/udawalawe",
+   "tours/wildlife-safari"
+  ]
+ },
+ {
+  "key": "sigiriyaSunset",
+  "alt": "Sunset light on Sigiriya, seen from Pidurangala",
+  "file": "/media/img/sigiriyaSunset-1280.webp",
+  "pages": [
+   "day-trips/kandy",
+   "destinations",
+   "destinations/polonnaruwa",
+   "destinations/sigiriya",
+   "home",
+   "plan-my-trip",
+   "tours/complete-sri-lanka",
+   "tours/cultural-triangle"
+  ]
+ },
+ {
+  "key": "wmWaterGarden",
+  "alt": "The water gardens at the foot of Sigiriya rock",
+  "file": "/media/img/wmWaterGarden-1280.webp",
+  "pages": [
+   "destinations/sigiriya",
+   "home",
+   "tours/complete-sri-lanka",
+   "tours/cultural-triangle"
+  ]
+ },
+ {
+  "key": "wmLionsPaw",
+  "alt": "The Lion's Paw terrace on Sigiriya rock",
+  "file": "/media/img/wmLionsPaw-1280.webp",
+  "pages": [
+   "destinations/sigiriya",
+   "home",
+   "tours/complete-sri-lanka",
+   "tours/cultural-triangle"
+  ]
+ },
+ {
+  "key": "wmPidurangala",
+  "alt": "Sigiriya rock seen from the top of Pidurangala",
+  "file": "/media/img/wmPidurangala-1280.webp",
+  "pages": [
+   "day-trips/negombo",
+   "destinations/sigiriya",
+   "tours/complete-sri-lanka",
+   "tours/cultural-triangle"
+  ]
+ },
+ {
+  "key": "wmWorldsEnd",
+  "alt": "Mist over the cliff at World's End, Horton Plains",
+  "file": "/media/img/wmWorldsEnd-1280.webp",
+  "pages": [
+   "tours/hill-country"
+  ]
+ },
+ {
+  "key": "wmTangalle",
+  "alt": "Goyambokka Beach near Tangalle on the south coast",
+  "file": "/media/img/wmTangalle-1280.webp",
+  "pages": [
+   "day-trips/galle",
+   "destinations",
+   "destinations/galle",
+   "destinations/mirissa",
+   "home",
+   "plan-my-trip",
+   "tours/south-coast"
+  ]
+ },
+ {
+  "key": "wmStilt",
+  "alt": "Stilt fishermen at Koggala on the south coast",
+  "file": "/media/img/wmStilt-1280.webp",
+  "pages": [
+   "day-trips/galle",
+   "destinations/mirissa",
+   "home",
+   "tours/complete-sri-lanka",
+   "tours/south-coast"
+  ]
+ },
+ {
+  "key": "wmNineArch",
+  "alt": "A train crossing the Nine Arch Bridge near Ella",
+  "file": "/media/img/wmNineArch-1280.webp",
+  "pages": [
+   "destinations",
+   "destinations/ella",
+   "destinations/kandy",
+   "guides",
+   "guides/sri-lanka-itineraries",
+   "home",
+   "plan-my-trip",
+   "tours/hill-country"
+  ]
+ },
+ {
+  "key": "wmHaputaleFog",
+  "alt": "Tea fields in fog near Haputale",
+  "file": "/media/img/wmHaputaleFog-1280.webp",
+  "pages": [
+   "guides",
+   "guides/best-time-to-visit-sri-lanka",
+   "travel-info"
+  ]
+ },
+ {
+  "key": "wmSlothBear",
+  "alt": "A sloth bear in Yala National Park",
+  "file": "/media/img/wmSlothBear-1280.webp",
+  "pages": [
+   "destinations/yala",
+   "tours/wildlife-safari"
+  ]
+ },
+ {
+  "key": "yalaLeopard2",
+  "alt": "A leopard crossing the road in Yala",
+  "file": "/media/img/yalaLeopard2-1280.webp",
+  "pages": [
+   "day-trips/galle",
+   "destinations",
+   "destinations/yala",
+   "home",
+   "tours/wildlife-safari"
+  ]
+ },
+ {
+  "key": "wmBoulder",
+  "alt": "The boulder gardens below Sigiriya rock",
+  "file": "/media/img/wmBoulder-1280.webp",
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "key": "wmFrescoes",
+  "alt": "The painted maidens (apsaras) on the Sigiriya rock face",
+  "file": "/media/img/wmFrescoes-1280.webp",
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "key": "bends18",
+  "alt": "The 18 Bends hairpin road from above",
+  "file": "/media/img/bends18-1280.webp",
+  "pages": [
+   "404"
+  ]
+ },
+ {
+  "key": "adamsPeakFog",
+  "alt": "The Adam's Peak range in fog",
+  "file": "/media/img/adamsPeakFog-1280.webp",
+  "pages": [
+   "guides"
+  ]
+ },
+ {
+  "key": "roadPoster",
+  "alt": "A white car on a hill road through tea and forest in Sri Lanka's hill country",
+  "file": "/media/road/poster-d.webp",
+  "pages": [
+   "airport-transfers"
+  ]
+ },
+ {
+  "key": "wmDambulla",
+  "alt": "Buddha statues inside the Dambulla cave temple",
+  "file": "/media/img/wmDambulla-1280.webp",
+  "pages": [
+   "tours/complete-sri-lanka",
+   "tours/cultural-triangle"
+  ]
+ },
+ {
+  "key": "wmMinneriyaTank",
+  "alt": "An elephant walking back to the herd at Minneriya",
+  "file": "/media/img/wmMinneriyaTank-1280.webp",
+  "pages": [
+   "destinations/minneriya"
+  ]
+ },
+ {
+  "key": "wmBakers",
+  "alt": "Baker's Falls in Horton Plains National Park",
+  "file": "/media/img/wmBakers-1280.webp",
+  "pages": [
+   "terms-of-service"
+  ]
+ },
+ {
+  "key": "wmRavana",
+  "alt": "Ravana Falls near Ella",
+  "file": "/media/img/wmRavana-1280.webp",
+  "pages": [
+   "destinations/ella",
+   "tours/hill-country"
+  ]
+ },
+ {
+  "key": "wmStClairs",
+  "alt": "St Clair's Falls near Talawakelle in the tea country",
+  "file": "/media/img/wmStClairs-1280.webp",
+  "pages": [
+   "payment-terms"
+  ]
+ },
+ {
+  "key": "wmLittleAdams",
+  "alt": "The view from Little Adam's Peak near Ella",
+  "file": "/media/img/wmLittleAdams-1280.webp",
+  "pages": [
+   "book",
+   "destinations/ella",
+   "reviews",
+   "tours/hill-country"
+  ]
+ },
+ {
+  "key": "wmHaputaleClouds",
+  "alt": "Tea plantations in the clouds near Haputale",
+  "file": "/media/img/wmHaputaleClouds-1280.webp",
+  "pages": [
+   "privacy-policy"
+  ]
+ }
+]

@@ -1,0 +1,11 @@
+.shen-images .shen-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:12px 0 4px}
+.shen-images .shen-table{margin-bottom:8px}
+.shen-images .shen-table td{vertical-align:middle}
+.shen-images .shen-thumb{width:96px}
+.shen-images .shen-thumb img{width:88px;height:60px;object-fit:cover;border-radius:4px;background:#dce6df;display:block}
+.shen-images .shen-name{width:38%}
+.shen-images .shen-name span{color:#50575e}
+.shen-images .shen-url input{width:min(100%,420px)}
+.shen-images .shen-bad{color:#b32d2e;margin:4px 0 0}
+.shen-images tr.is-bad input{border-color:#b32d2e}
+.shen-images .shen-io textarea{width:min(100%,640px);font-family:monospace}

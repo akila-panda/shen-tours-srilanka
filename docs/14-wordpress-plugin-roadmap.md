@@ -1,6 +1,6 @@
 # 14 — WordPress plugin: roadmap and checklist
 
-Status: **planning done, Phase 1 not started** (2026-12-08).
+Status: **Phase 1 built, not yet tested in WordPress** (2026-12-08).
 
 The site moves to WordPress as one custom plugin, **Shen Tours**, with a shortcode per page. It
 follows the structure of the eligible-vehicles plugin (GarageApex): one main file, one file per
@@ -19,13 +19,14 @@ Tick items as they land (`- [x]`) and add a line to the progress log at the bott
 | How a page is built | One Elementor Shortcode widget, one page shortcode (`[shen_home]`). Section shortcodes also exist for mixing with Elementor content. |
 | Header, footer, preloader, iris | Added automatically on any page that uses a Shen shortcode. Never placed by hand. |
 | Content (tours, places, day trips, guides, reviews) | Ships inside the plugin as the current JSON data. No editing in wp-admin for now. |
-| Business facts | Plugin settings page (replaces `business.json`). |
+| Business facts | Still from `business.json` at build time. Settings page holds the media pack folder and the booking email. |
 | Photos (52) | Uploaded by hand to the Media Library; links pasted on the plugin's **Images** page. |
 | Scroll frames and loops (~700 frames, ~33 clips, 72 MB) | One **media pack** folder uploaded once to `wp-content/uploads/shen-media/`; one URL field plus a Check button. Missing pack falls back to stills. |
 | Polish | Pages created by hand under `/pl/` with the same shortcodes. The plugin reads the language from the page address and uses `src/i18n/pl.json`. No translation plugin. |
 | Booking | Posts to the plugin's own REST endpoint (nonce, honeypot, rate limit), sent with `wp_mail`, saved as a "Booking request" in wp-admin. |
 | Styles | Everything scoped under a `.shen` wrapper; no Tailwind preflight leaking into Elementor or the theme. |
 | Front-end code | The existing JS (GSAP, Lenis) and CSS, built by Vite into the plugin's `assets/`, loaded per shortcode from the Vite manifest. |
+| Rendering | Pages are prepared at build time (`npm run build:wp`): Vite renders every page in `en` and `pl`, `tools/wp-export.mjs` stores each body and head as a fragment, and the shortcode prints it. PHP swaps photo tokens, media-pack and brand paths, and adds the home path when WordPress runs in a subfolder. No template is rewritten in PHP. |
 | Where the plugin lives | This repo, `wordpress/shen-tours/`, so it reuses the data, strings and build. A script zips it for upload. |
 
 ---
@@ -91,19 +92,19 @@ Section shortcodes (homepage): `[shen_hero_map]`, `[shen_trust]`, `[shen_booking
 Result: a Canvas page with `[shen_home]` (empty body for now) shows the real header, footer,
 preloader and iris, styled, in English and Polish.
 
-- [ ] Plugin skeleton in `wordpress/shen-tours/` (header, constants, requires, activation / deactivation)
-- [ ] Build: Vite outputs into `assets/dist/` with a manifest; npm script copies data + strings and zips the plugin
-- [ ] Asset loader: enqueue CSS/JS only on pages with a Shen shortcode; fonts from Google Fonts
+- [x] Plugin skeleton in `wordpress/shen-tours/` (header, constants, requires, activation / deactivation)
+- [x] Build: Vite outputs into `assets/dist/` with a manifest; npm script copies data + strings and zips the plugin
+- [x] Asset loader: enqueue CSS/JS only on pages with a Shen shortcode; fonts from Google Fonts
 - [ ] `.shen` style scope; check nothing leaks into Elementor or Hello Elementor
-- [ ] i18n: load `en.json` / `pl.json`; language from `/pl/` in the URL; `t()`, `tn()`, `tr()`
-- [ ] Settings page: page mapping (one dropdown per page type), business facts, booking email, WhatsApp
-- [ ] Rewrite rules flushed when page mapping changes
-- [ ] Images page: grouped rows (preview, name, where used, URL, Media Library button, alt)
-- [ ] Images page: "38 of 52 set" counter, Show missing only, search, red flag for broken links
-- [ ] Images page: Export / Import of all links (JSON)
-- [ ] Photo helper: link → attachment ID → WordPress srcset; neutral placeholder when unset
-- [ ] Media pack: folder URL field, Check button, still-photo fallback
-- [ ] Header, footer, preloader, iris injected on Shen pages (Canvas template)
+- [x] i18n: load `en.json` / `pl.json`; language from `/pl/` in the URL; `t()`, `tn()`, `tr()`
+- [x] Settings page: media pack folder + check, booking email, list of pages to create (slugs, ✓ / missing)
+- [x] Rewrite rules flushed when page mapping changes
+- [x] Images page: grouped rows (preview, name, where used, URL, Media Library button, alt)
+- [x] Images page: "38 of 52 set" counter, Show missing only, search, red flag for broken links
+- [x] Images page: Export / Import of all links (JSON)
+- [x] Photo helper: link → attachment ID → WordPress srcset; neutral placeholder when unset
+- [x] Media pack: folder URL field, Check button, still-photo fallback
+- [x] Header, footer, preloader, iris injected on Shen pages (Canvas template)
 - [ ] Language switch links EN ⇄ PL between mapped pages
 - [ ] Test on a clean WordPress + Elementor + Hello Elementor install (local)
 
@@ -174,4 +175,5 @@ Result: `[shen_home]` matches the current homepage.
 
 | Date | Phase | Change |
 |---|---|---|
+| 2026-12-08 | 1 | Plugin built: prepared pages (74), Images page (48 photos), Settings, routing, assets. `wordpress/build/shen-tours.zip` (2.3 MB) and `shen-media.zip` (92 MB). Untested in WordPress. |
 | 2026-12-08 | — | Plan agreed: Elementor + Hello Elementor, Canvas pages, page shortcodes, Images page, media pack, `/pl/` pages without a translation plugin. |

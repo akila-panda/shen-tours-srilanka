@@ -12,10 +12,12 @@ import { createFrameSequence, canLoadFrames } from '../lib/frames.js';
 
 // `film` = frames in that chapter's block of the sequence (0 = holds the previous frame).
 // `len` = relative scroll length of the chapter.
+// WordPress serves the frames from the media pack folder (window.SHEN_MEDIA); the static site from /media.
+const MEDIA = window.SHEN_MEDIA || '/media';
 const SETS = {
   desktop: {
-    base: '/media/sig/d/',
-    hd: { base: '/media/sig/hd/', step: 2 },
+    base: `${MEDIA}/sig/d/`,
+    hd: { base: `${MEDIA}/sig/hd/`, step: 2 },
     pin: '+=560%',
     chapters: [
       { film: 30, len: 1 },
@@ -27,7 +29,7 @@ const SETS = {
     ],
   },
   mobile: {
-    base: '/media/sig/m/',
+    base: `${MEDIA}/sig/m/`,
     pin: '+=380%',
     chapters: [
       { film: 24, len: 0.9 },
