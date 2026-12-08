@@ -1,0 +1,12 @@
+{
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.2", "wp": "latest" },
+  "steps": [
+    { "step": "login", "username": "admin", "password": "password" },
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "elementor" } },
+    { "step": "installTheme", "themeData": { "resource": "wordpress.org/themes", "slug": "hello-elementor" }, "options": { "activate": true } },
+    { "step": "activatePlugin", "pluginPath": "shen-tours/shen-tours.php" },
+    { "step": "setSiteOptions", "options": { "permalink_structure": "/%postname%/" } },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; $mk = function ($title, $slug, $code, $parent = 0) { $id = wp_insert_post(array('post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => $code, 'post_parent' => $parent)); update_post_meta($id, '_wp_page_template', 'elementor_canvas'); return $id; }; $home = $mk('Home', 'home', '[shen_home]'); $pl = $mk('Polski', 'pl', '[shen_home]'); foreach (array('tours' => 'shen_tours', 'destinations' => 'shen_destinations', 'book' => 'shen_book', 'plan-my-trip' => 'shen_plan', 'travel-info' => 'shen_travel_info') as $slug => $sc) { $mk(ucfirst($slug), $slug, '[' . $sc . ']'); $mk(ucfirst($slug), $slug, '[' . $sc . ']', $pl); } update_option('show_on_front', 'page'); update_option('page_on_front', $home); shen_activate();" }
+  ]
+}
