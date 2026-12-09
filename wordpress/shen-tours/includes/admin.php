@@ -97,17 +97,19 @@ function shen_check_media_pack() {
 /* ---------- Images ---------- */
 
 function shen_photo_group( $pages ) {
-	$first = $pages[0] ?? '';
-	$map   = array(
-		'home'         => 'Homepage',
-		'tours'        => 'Tours',
-		'destinations' => 'Destinations',
-		'day-trips'    => 'Day trips',
-		'guides'       => 'Travel guides',
+	// The most prominent place a photo appears decides its group.
+	$order = array(
+		'Homepage'      => 'home',
+		'Tours'         => 'tours',
+		'Destinations'  => 'destinations',
+		'Day trips'     => 'day-trips',
+		'Travel guides' => 'guides',
 	);
-	foreach ( $map as $k => $label ) {
-		if ( $first === $k || 0 === strpos( $first, $k . '/' ) ) {
-			return $label;
+	foreach ( $order as $label => $k ) {
+		foreach ( $pages as $p ) {
+			if ( $p === $k || 0 === strpos( $p, $k . '/' ) ) {
+				return $label;
+			}
 		}
 	}
 	return 'Other pages';
@@ -139,10 +141,11 @@ function shen_admin_images() {
 	}
 
 	$saved  = shen_images();
-	$groups = array();
+	$groups = array_fill_keys( array( 'Homepage', 'Tours', 'Destinations', 'Day trips', 'Travel guides', 'Other pages' ), array() );
 	foreach ( shen_photo_list() as $p ) {
 		$groups[ shen_photo_group( $p['pages'] ) ][] = $p;
 	}
+	$groups = array_filter( $groups );
 	$total  = count( shen_photo_list() );
 	$export = wp_json_encode( array_map( function ( $v ) { return $v['url']; }, $saved ) );
 	?>

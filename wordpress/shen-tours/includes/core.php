@@ -100,6 +100,21 @@ function shen_enqueue() {
 	wp_enqueue_script_module( 'shen-main', SHEN_URL . 'assets/dist/' . $entry['js'], array(), SHEN_VERSION );
 }
 
+/**
+ * Theme and block styles are unlayered, so they beat the site's layered CSS (buttons, links).
+ * Shen pages run on Elementor Canvas and need none of them.
+ */
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! shen_is_page() ) {
+		return;
+	}
+	foreach ( wp_styles()->queue as $h ) {
+		if ( 0 === strpos( $h, 'hello-elementor' ) || in_array( $h, array( 'wp-block-library', 'global-styles', 'classic-theme-styles', 'wp-block-library-theme' ), true ) ) {
+			wp_dequeue_style( $h );
+		}
+	}
+}, 100 );
+
 /** <head>: the page's critical inline style and curtain script, and where the media pack lives. */
 add_action( 'wp_head', 'shen_head', 1 );
 function shen_head() {

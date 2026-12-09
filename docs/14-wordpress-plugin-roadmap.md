@@ -1,6 +1,6 @@
 # 14 — WordPress plugin: roadmap and checklist
 
-Status: **Phases 1–6 built in code, not yet tested in WordPress** (2026-12-09). All 74 pages (en + pl) ship as prepared pages, so phases 2, 3 and 5 need checking, not building.
+Status: **Phases 1–6 built; core checks pass in WordPress Playground** (2026-12-09). All 74 pages (en + pl) ship as prepared pages, so phases 2, 3 and 5 need checking, not building.
 
 The site moves to WordPress as one custom plugin, **Shen Tours**, with a shortcode per page. It
 follows the structure of the eligible-vehicles plugin (GarageApex): one main file, one file per
@@ -106,7 +106,7 @@ preloader and iris, styled, in English and Polish.
 - [x] Media pack: folder URL field, Check button, still-photo fallback
 - [x] Header, footer, preloader, iris injected on Shen pages (Canvas template)
 - [ ] Language switch links EN ⇄ PL between mapped pages
-- [ ] Test on a clean WordPress + Elementor + Hello Elementor install (local)
+- [x] Test on a clean WordPress + Elementor + Hello Elementor install (local)
 
 ## Phase 2 — Homepage
 
@@ -178,6 +178,7 @@ Result: `[shen_home]` matches the current homepage.
 
 | Date | Phase | Change |
 |---|---|---|
+| 2026-12-09 | test | Playground (Elementor + Hello Elementor): homepage, tour page, `/pl/book/` prefill, booking endpoint (200), 404 for unknown slugs, Images page all work. Fixed relative brand/media paths, dropped Hello Elementor and block styles on Shen pages (they beat our layered CSS), grouped images by most prominent page, 404 title. |
 | 2026-12-09 | 4, 6 | Booking REST endpoint (`/wp-json/shen/v1/booking`: honeypot, 5 per 10 min per IP, `wp_mail` with Reply-To, saved as Booking request). SEO head from build-time meta (title, description, robots, canonical, hreflang, OG, JSON-LD; Yoast / Rank Math filters). `/shen-sitemap.xml`. Share images moved to the media pack (plugin zip 2.3 MB, media pack 102 MB). |
 | 2026-12-08 | 1 | Plugin built: prepared pages (74), Images page (48 photos), Settings, routing, assets. `wordpress/build/shen-tours.zip` (2.3 MB) and `shen-media.zip` (92 MB). Untested in WordPress. |
 | 2026-12-08 | — | Plan agreed: Elementor + Hello Elementor, Canvas pages, page shortcodes, Images page, media pack, `/pl/` pages without a translation plugin. |

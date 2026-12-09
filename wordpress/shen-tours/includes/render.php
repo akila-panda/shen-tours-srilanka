@@ -87,6 +87,8 @@ function shen_fragment( $key, $lang, $head = false ) {
 		},
 		$html
 	);
+	// The build's relative public paths ("./media/", "../../brand/") become root paths first.
+	$html = preg_replace( '#(["(\s,])(?:\.\./|\./)+(media|brand|og)/#', '$1/$2/', $html );
 	$html = str_replace( array( '"/media/', "'/media/", '(/media/', ' /media/' ), array( '"' . shen_media_base() . '/', "'" . shen_media_base() . '/', '(' . shen_media_base() . '/', ' ' . shen_media_base() . '/' ), $html );
 	// Booking form: post to this site's own endpoint instead of an outside form service.
 	$html = str_replace( 'data-endpoint=""', 'data-endpoint="' . esc_url( rest_url( 'shen/v1/booking' ) ) . '"', $html );
