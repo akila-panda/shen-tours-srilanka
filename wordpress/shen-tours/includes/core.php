@@ -123,7 +123,8 @@ function shen_head() {
 	}
 	$media = untrailingslashit( (string) get_option( 'shen_media_url', '' ) );
 	echo '<script>window.SHEN_MEDIA=' . wp_json_encode( $media ? $media : SHEN_URL . 'media' ) . ';</script>' . "\n";
-	echo shen_fragment( shen_current_key(), shen_lang(), true ); // phpcs:ignore WordPress.Security.EscapeOutput -- prepared at build time
+	$head_key = shen_fragment_file( shen_current_key(), shen_lang(), true ) ? shen_current_key() : 'home';
+	echo shen_fragment( $head_key, shen_lang(), true ); // phpcs:ignore WordPress.Security.EscapeOutput -- prepared at build time
 	// Elementor's wrappers add padding around the shortcode; Shen pages run edge to edge.
 	echo '<style>.shen-page .elementor-widget-shortcode .elementor-widget-container,.shen-page .e-con,.shen-page .elementor-section .elementor-container{padding:0!important;max-width:none!important;gap:0!important}.shen-page .elementor-shortcode{display:contents}</style>' . "\n";
 }

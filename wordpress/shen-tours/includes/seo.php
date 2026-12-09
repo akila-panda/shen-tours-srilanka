@@ -10,6 +10,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function shen_meta() {
 	static $meta = null;
+	if ( shen_sections_only() ) {
+		return array(); // a page built from sections keeps its own WordPress / SEO-plugin title
+	}
 	if ( null === $meta ) {
 		$file = shen_fragment_file( shen_current_key(), shen_lang() );
 		$file = $file ? $file : shen_fragment_file( '404', shen_lang() );
@@ -48,7 +51,7 @@ foreach ( array( 'wpseo_canonical', 'rank_math/frontend/canonical' ) as $f ) {
 	} );
 }
 add_filter( 'get_canonical_url', function ( $c ) {
-	return shen_is_page() ? shen_url_for( shen_lang() ) : $c;
+	return shen_is_page() && ! shen_sections_only() ? shen_url_for( shen_lang() ) : $c;
 } );
 
 add_filter( 'wp_robots', function ( $r ) {
@@ -79,10 +82,12 @@ add_action( 'wp_head', function () {
 			echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
 		}
 	}
-	foreach ( array( 'en', 'pl' ) as $lang ) {
+	foreach ( shen_sections_only() ? array() : array( 'en', 'pl' ) as $lang ) {
 		printf( '<link rel="alternate" hreflang="%s" href="%s" />' . "\n", esc_attr( $lang ), esc_url( shen_url_for( $lang ) ) );
 	}
-	printf( '<link rel="alternate" hreflang="x-default" href="%s" />' . "\n", esc_url( shen_url_for( 'en' ) ) );
+	if ( ! shen_sections_only() ) {
+		printf( '<link rel="alternate" hreflang="x-default" href="%s" />' . "\n", esc_url( shen_url_for( 'en' ) ) );
+	}
 	foreach ( (array) ( $m['ld'] ?? array() ) as $ld ) {
 		echo '<script type="application/ld+json">' . wp_strip_all_tags( $ld ) . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 	}

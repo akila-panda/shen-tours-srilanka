@@ -7,6 +7,7 @@ add_action( 'admin_menu', function () {
 	add_menu_page( 'Shen Tours', 'Shen Tours', 'manage_options', 'shen-tours', 'shen_admin_settings', 'dashicons-palmtree', 58 );
 	add_submenu_page( 'shen-tours', 'Settings', 'Settings', 'manage_options', 'shen-tours', 'shen_admin_settings' );
 	add_submenu_page( 'shen-tours', 'Images', 'Images', 'manage_options', 'shen-images', 'shen_admin_images' );
+	add_submenu_page( 'shen-tours', 'Help', 'Help', 'manage_options', 'shen-help', 'shen_admin_help' );
 } );
 
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
@@ -276,6 +277,31 @@ function shen_admin_images() {
 			</details>
 			<?php submit_button( 'Save image links' ); ?>
 		</form>
+	</div>
+	<?php
+}
+
+/* ---------- Help ---------- */
+
+function shen_admin_help() {
+	$sections = implode( '</code>, <code>[', array_keys( shen_sections() ) );
+	?>
+	<div class="wrap">
+		<h1>Shen Tours: setup</h1>
+		<ol style="max-width:760px;font-size:14px;line-height:1.7">
+			<li><strong>Theme and builder.</strong> Activate Hello Elementor and Elementor.</li>
+			<li><strong>Media pack.</strong> Unzip <code>shen-media.zip</code> into <code>wp-content/uploads/shen-media/</code> with your host's file manager (folders img, loops, sig, road, hills, og). Then <a href="<?php echo esc_url( admin_url( 'admin.php?page=shen-tours' ) ); ?>">Settings</a> › <em>Save and check</em>.</li>
+			<li><strong>Pages.</strong> Settings › <em>Create missing pages</em>. Every English page and its Polish copy under <code>/pl/</code> is made on the Elementor Canvas template with its shortcode, and Home becomes the front page.</li>
+			<li><strong>Business details.</strong> Settings › WhatsApp, phone, social links and "from" prices. Changes show on every page at once.</li>
+			<li><strong>Booking email.</strong> Settings › <em>Booking requests go to</em>. Every request is also kept under Shen Tours › Booking requests. Send one test request and check it arrives.</li>
+			<li><strong>Photos.</strong> Upload each photo to the Media Library, then paste its link on the <a href="<?php echo esc_url( admin_url( 'admin.php?page=shen-images' ) ); ?>">Images</a> page or press <em>Choose</em>. A photo with no link uses the copy in the media pack.</li>
+			<li><strong>Permalinks.</strong> Settings › Permalinks must be <em>Post name</em> (the page setup sets it if it was plain).</li>
+			<li><strong>SEO.</strong> Yoast or Rank Math work as they are: Shen pages give them their titles, descriptions and canonical links. Sitemap: <code><?php echo esc_html( home_url( '/shen-sitemap.xml' ) ); ?></code>.</li>
+		</ol>
+		<h2>Mixing with Elementor content</h2>
+		<p style="max-width:760px">Homepage sections also work on their own, between your own Elementor widgets: <code>[<?php echo wp_kses_post( $sections ); ?>]</code>. The header and footer are added once. Such a page keeps the title and SEO settings you give it in WordPress.</p>
+		<h2>Updating</h2>
+		<p style="max-width:760px">Tours, places and text are built into the plugin. To change them, edit the project, run <code>npm run build:wp</code>, and upload the new <code>shen-tours.zip</code> (Plugins › Add New › Upload, replace current). Settings, images and booking requests are kept.</p>
 	</div>
 	<?php
 }

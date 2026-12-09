@@ -47,6 +47,29 @@ for (const file of walk(src).filter((f) => f.endsWith('.html'))) {
     og: attr(/<meta property="og:image" content="([^"]*)"/).replace(/^https?:\/\/[^/]+/, '').replace(/^(\.\.?\/)+/, '/'),
     ld: [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]),
   }));
+  // Homepage sections for the section shortcodes, plus the site chrome around <main> for pages
+  // that use only sections.
+  if (key === 'home') {
+    const b = body.trim();
+    const open = b.indexOf('<main');
+    const inner = b.indexOf('>', open) + 1;
+    const close = b.lastIndexOf('</main>');
+    const dir = join(frag, lang, '_sections');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, '_top.html'), b.slice(0, open));
+    writeFileSync(join(dir, '_bottom.html'), b.slice(close + 7));
+    const main = b.slice(inner, close);
+    let depth = 0, start = -1;
+    for (const m of main.matchAll(/<section\b[^>]*>|<\/section>/g)) {
+      if (m[0] !== '</section>') {
+        if (depth++ === 0) start = m.index;
+      } else if (--depth === 0) {
+        const html = main.slice(start, m.index + m[0].length);
+        const name = html.match(/data-section="([a-z0-9]+)"/)?.[1];
+        if (name) writeFileSync(join(dir, `${name}.html`), html);
+      }
+    }
+  }
   if (lang === 'en') for (const m of body.matchAll(/\/__shen\/photo\/([A-Za-z0-9]+)/g)) (usage[m[1]] ??= new Set()).add(key);
   pages++;
 }

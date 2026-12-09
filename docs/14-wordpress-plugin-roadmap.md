@@ -119,7 +119,7 @@ Result: `[shen_home]` matches the current homepage.
 - [ ] Sigiriya climb (scroll frames from the media pack)
 - [ ] Reel, How it works, Guide team, Before you land, FAQ
 - [ ] Trip slip
-- [ ] Section shortcodes work on their own
+- [x] Section shortcodes work on their own
 - [ ] Polish homepage
 - [ ] JS budget check (homepage under 90 KB gzip)
 
@@ -177,6 +177,7 @@ Result: `[shen_home]` matches the current homepage.
 
 | Date | Phase | Change |
 |---|---|---|
+| 2026-12-09 | 2 | **Section shortcodes** (10 homepage sections; header/footer added once via `wp_body_open` / `wp_footer`; page keeps its own WP/SEO title). **Help** admin page with setup steps. Tested in Playground on a mixed Elementor page. |
 | 2026-12-09 | 1 | **Create missing pages** button (all en + pl pages on Canvas, front page, permalinks). **Business details** in Settings (WhatsApp, phone, socials, from-prices incl. planner rate and worked example). Tested in Playground: 17 pages created, WhatsApp/price swaps on body and meta. |
 | 2026-12-09 | 4 | Visitor confirmation email (language from the sending page, switch in Settings). Elementor's Roboto fonts dropped on Shen pages. Sweep: 25 pages (en/pl, tours, destinations) and 129 files all 200. |
 | 2026-12-09 | test | Playground (Elementor + Hello Elementor): homepage, tour page, `/pl/book/` prefill, booking endpoint (200), 404 for unknown slugs, Images page all work. Fixed relative brand/media paths, dropped Hello Elementor and block styles on Shen pages (they beat our layered CSS), grouped images by most prominent page, 404 title. |

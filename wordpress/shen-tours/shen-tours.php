@@ -22,6 +22,7 @@ require_once SHEN_DIR . 'includes/core.php';
 require_once SHEN_DIR . 'includes/business.php';
 require_once SHEN_DIR . 'includes/render.php';
 require_once SHEN_DIR . 'includes/shortcodes.php';
+require_once SHEN_DIR . 'includes/sections.php';
 require_once SHEN_DIR . 'includes/admin.php';
 require_once SHEN_DIR . 'includes/booking.php';
 require_once SHEN_DIR . 'includes/seo.php';

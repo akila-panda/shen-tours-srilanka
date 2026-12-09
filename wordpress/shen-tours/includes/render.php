@@ -78,7 +78,11 @@ function shen_fragment( $key, $lang, $head = false ) {
 	if ( ! $file ) {
 		return '';
 	}
-	$html = (string) file_get_contents( $file );
+	return shen_fragment_text( (string) file_get_contents( $file ) );
+}
+
+/** Resolve photo tokens, media, brand and link paths, and business details in prepared HTML. */
+function shen_fragment_text( $html ) {
 	$html = preg_replace_callback(
 		'#/__shen/(photo|srcset)/([A-Za-z0-9]+)#',
 		function ( $m ) {

@@ -23,7 +23,7 @@ function shen_render_page() {
 }
 
 add_action( 'template_redirect', function () {
-	if ( shen_is_page() && ! shen_fragment_file( shen_current_key(), shen_lang() ) ) {
+	if ( shen_is_page() && ! shen_sections_only() && ! shen_fragment_file( shen_current_key(), shen_lang() ) ) {
 		status_header( 404 );
 		nocache_headers();
 	}
