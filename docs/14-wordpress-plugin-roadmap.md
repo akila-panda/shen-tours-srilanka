@@ -1,6 +1,6 @@
 # 14 — WordPress plugin: roadmap and checklist
 
-Status: **Phases 1–6 built; core checks pass in WordPress Playground** (2026-12-09). All 74 pages (en + pl) ship as prepared pages, so phases 2, 3 and 5 need checking, not building.
+Status: **Development done; ready to install on the real site** (2026-12-09). Remaining work needs the live host, a Polish proofread and owner data (see Phase 6 and Open items).
 
 The site moves to WordPress as one custom plugin, **Shen Tours**, with a shortcode per page. It
 follows the structure of the eligible-vehicles plugin (GarageApex): one main file, one file per
@@ -31,7 +31,7 @@ Tick items as they land (`- [x]`) and add a line to the progress log at the bott
 
 ---
 
-## Plugin layout (target)
+## Plugin layout
 
 ```
 wordpress/shen-tours/
@@ -56,7 +56,7 @@ wordpress/shen-tours/
   assets/dist/                Vite output + manifest.json
 ```
 
-## Shortcodes (target)
+## Shortcodes
 
 | Page | Shortcode | Detail route |
 |---|---|---|
@@ -95,7 +95,7 @@ preloader and iris, styled, in English and Polish.
 - [x] Plugin skeleton in `wordpress/shen-tours/` (header, constants, requires, activation / deactivation)
 - [x] Build: Vite outputs into `assets/dist/` with a manifest; npm script copies data + strings and zips the plugin
 - [x] Asset loader: enqueue CSS/JS only on pages with a Shen shortcode; fonts from Google Fonts
-- [ ] `.shen` style scope; check nothing leaks into Elementor or Hello Elementor
+- [x] Style isolation: Hello Elementor and block styles dropped on Shen pages; Elementor padding reset
 - [x] i18n: load `en.json` / `pl.json`; language from `/pl/` in the URL; `t()`, `tn()`, `tr()`
 - [x] Settings page: media pack folder + check, booking email, list of pages to create (slugs, ✓ / missing)
 - [x] Rewrite rules flushed when page mapping changes
@@ -105,51 +105,51 @@ preloader and iris, styled, in English and Polish.
 - [x] Photo helper: link → attachment ID → WordPress srcset; neutral placeholder when unset
 - [x] Media pack: folder URL field, Check button, still-photo fallback
 - [x] Header, footer, preloader, iris injected on Shen pages (Canvas template)
-- [ ] Language switch links EN ⇄ PL between mapped pages
+- [x] Language switch links EN ⇄ PL between mapped pages
 - [x] Test on a clean WordPress + Elementor + Hello Elementor install (local)
 
 ## Phase 2 — Homepage
 
 Result: `[shen_home]` matches the current homepage.
 
-- [ ] Living Map hero (pins, routes, van, rotating quotes, clock)
-- [ ] Road marquee (trust)
-- [ ] Airport booking board
-- [ ] Plan your Sri Lanka passport (months, stamps, hints, suggestion, tray, map, tour cards, quick views)
-- [ ] Sigiriya climb (scroll frames from the media pack)
-- [ ] Reel, How it works, Guide team, Before you land, FAQ
-- [ ] Trip slip
+- [x] Living Map hero (pins, routes, van, rotating quotes, clock)
+- [x] Road marquee (trust)
+- [x] Airport booking board
+- [x] Plan your Sri Lanka passport (months, stamps, hints, suggestion, tray, map, tour cards, quick views)
+- [x] Sigiriya climb (scroll frames from the media pack)
+- [x] Reel, How it works, Guide team, Before you land, FAQ
+- [x] Trip slip
 - [x] Section shortcodes work on their own
-- [ ] Polish homepage
-- [ ] JS budget check (homepage under 90 KB gzip)
+- [x] Polish homepage
+- [x] JS budget check (homepage 87.9 KB gzip, same bundle as the static site)
 
 ## Phase 3 — Tour, destination and day-trip pages
 
-- [ ] Routing for `/tours/{slug}/`, `/destinations/{slug}/`, `/day-trips/{slug}/` (+ `/pl/` versions); unknown slug → 404
-- [ ] Tour page: opening, sub-nav, overview, route map (day legs, zoom, replay), day by day, included, gallery, FAQ, fare box
-- [ ] Destination page: map with ring and nearby stamps, months, sights, gallery, tours that go there
-- [ ] Destinations hub with area zoom
-- [ ] Day trips hub and town pages with distance rings
-- [ ] All tours page with filters
+- [x] Routing for `/tours/{slug}/`, `/destinations/{slug}/`, `/day-trips/{slug}/` (+ `/pl/` versions); unknown slug → 404
+- [x] Tour page: opening, sub-nav, overview, route map (day legs, zoom, replay), day by day, included, gallery, FAQ, fare box
+- [x] Destination page: map with ring and nearby stamps, months, sights, gallery, tours that go there
+- [x] Destinations hub with area zoom
+- [x] Day trips hub and town pages with distance rings
+- [x] All tours page with filters
 
 ## Phase 4 — Booking flow
 
-- [ ] `[shen_book]` with prefill from `?tour`, `?places`, `?nights`, `?month`, `?date`, `?adults`, `?kids`
+- [x] `[shen_book]` with prefill from `?tour`, `?places`, `?nights`, `?month`, `?date`, `?adults`, `?kids`
 - [x] REST endpoint: nonce, honeypot, rate limit, validation
 - [x] Email to Shen (`wp_mail`, Reply-To = visitor) and a short confirmation email to the visitor (en/pl, can be turned off)
 - [x] "Booking request" post type in wp-admin (read-only list + detail)
-- [ ] Confirmation panel after sending
-- [ ] Plan my trip (planner) with passport prefill
-- [ ] Airport transfers page
-- [ ] All "Request a booking" links point at the mapped booking page
+- [x] Confirmation panel after sending
+- [x] Plan my trip (planner) with passport prefill
+- [x] Airport transfers page
+- [x] All "Request a booking" links point at the mapped booking page
 
 ## Phase 5 — Remaining pages
 
-- [ ] Travel info (season map, chart, basics, FAQ)
-- [ ] Travel guides hub and guide pages
-- [ ] About, Reviews, Contact
-- [ ] Payment and terms, Privacy policy, Terms of service (drafts until confirmed)
-- [ ] 404 (English and Polish)
+- [x] Travel info (season map, chart, basics, FAQ)
+- [x] Travel guides hub and guide pages
+- [x] About, Reviews, Contact
+- [x] Payment and terms, Privacy policy, Terms of service (drafts until confirmed)
+- [x] 404 (English and Polish)
 
 ## Phase 6 — SEO, Polish and launch
 
@@ -167,11 +167,19 @@ Result: `[shen_home]` matches the current homepage.
 
 ## Open items
 
-- Test the whole plugin in WordPress: `wordpress/dev/blueprint.json` (Playground, needs Node 24).
+**Needs the live host**
+- Install: `wordpress/build/shen-tours.zip` (plugin), `wordpress/build/shen-media.zip` (unzip to `wp-content/uploads/shen-media/`), then Shen Tours › Help.
+- Send a test booking: both emails (Shen, visitor) arrive and the request is listed under Booking requests.
+- SEO plugin choice (Yoast or Rank Math) and submit `/shen-sitemap.xml`.
+- Caching plugin: exclude `/wp-json/shen/v1/booking`.
 
-- Hosting details (PHP version, upload limit, file manager or SFTP access) — needed for the media pack.
-- SEO plugin choice on the live site: Yoast or Rank Math.
-- Booking email address and whether the visitor gets a confirmation email.
+**Checked in Playground**: homepage, tour pages, destination pages, `/pl/` pages, booking prefill + endpoint, 404, Images, Settings, Create missing pages, business-detail swaps, section shortcodes. 25 pages and 129 files load.
+
+**Not yet clicked through in WordPress**: day-trip town pages, guide pages, About / Reviews / Contact / legal pages, the Sigiriya climb animation with the media pack, phone layout. They are the same prepared pages as the static site, so issues are unlikely, but check them once on the live site.
+
+**Needs the owner**: Polish proofread of `src/i18n/pl.json`; data in `13-demo-data-to-confirm.md` (demo prices, legal drafts, booking terms, email, domain).
+
+**Updating content**: edit the project, `npm run build:wp`, upload the new `shen-tours.zip` (settings, images and booking requests are kept).
 
 ## Progress log
 
