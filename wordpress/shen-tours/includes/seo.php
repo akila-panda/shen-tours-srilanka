@@ -14,7 +14,7 @@ function shen_meta() {
 		$file = shen_fragment_file( shen_current_key(), shen_lang() );
 		$file = $file ? $file : shen_fragment_file( '404', shen_lang() );
 		$json = $file ? @file_get_contents( substr( $file, 0, -5 ) . '.meta.json' ) : '';
-		$meta = $json ? json_decode( $json, true ) : array();
+		$meta = $json ? json_decode( shen_apply_business( $json ), true ) : array();
 	}
 	return is_array( $meta ) ? $meta : array();
 }

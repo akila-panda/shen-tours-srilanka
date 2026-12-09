@@ -19,7 +19,7 @@ Tick items as they land (`- [x]`) and add a line to the progress log at the bott
 | How a page is built | One Elementor Shortcode widget, one page shortcode (`[shen_home]`). Section shortcodes also exist for mixing with Elementor content. |
 | Header, footer, preloader, iris | Added automatically on any page that uses a Shen shortcode. Never placed by hand. |
 | Content (tours, places, day trips, guides, reviews) | Ships inside the plugin as the current JSON data. No editing in wp-admin for now. |
-| Business facts | Still from `business.json` at build time. Settings page holds the media pack folder and the booking email. |
+| Business facts | Built from `business.json`; Settings › Business details overrides WhatsApp, phone, social links and the four "from" prices, swapped in when a page is printed (body and SEO meta). |
 | Photos (52) | Uploaded by hand to the Media Library; links pasted on the plugin's **Images** page. |
 | Scroll frames and loops (~700 frames, ~33 clips, 72 MB) | One **media pack** folder uploaded once to `wp-content/uploads/shen-media/`; one URL field plus a Check button. Missing pack falls back to stills. |
 | Polish | Pages created by hand under `/pl/` with the same shortcodes. The plugin reads the language from the page address and uses `src/i18n/pl.json`. No translation plugin. |
@@ -177,6 +177,7 @@ Result: `[shen_home]` matches the current homepage.
 
 | Date | Phase | Change |
 |---|---|---|
+| 2026-12-09 | 1 | **Create missing pages** button (all en + pl pages on Canvas, front page, permalinks). **Business details** in Settings (WhatsApp, phone, socials, from-prices incl. planner rate and worked example). Tested in Playground: 17 pages created, WhatsApp/price swaps on body and meta. |
 | 2026-12-09 | 4 | Visitor confirmation email (language from the sending page, switch in Settings). Elementor's Roboto fonts dropped on Shen pages. Sweep: 25 pages (en/pl, tours, destinations) and 129 files all 200. |
 | 2026-12-09 | test | Playground (Elementor + Hello Elementor): homepage, tour page, `/pl/book/` prefill, booking endpoint (200), 404 for unknown slugs, Images page all work. Fixed relative brand/media paths, dropped Hello Elementor and block styles on Shen pages (they beat our layered CSS), grouped images by most prominent page, 404 title. |
 | 2026-12-09 | 4, 6 | Booking REST endpoint (`/wp-json/shen/v1/booking`: honeypot, 5 per 10 min per IP, `wp_mail` with Reply-To, saved as Booking request). SEO head from build-time meta (title, description, robots, canonical, hreflang, OG, JSON-LD; Yoast / Rank Math filters). `/shen-sitemap.xml`. Share images moved to the media pack (plugin zip 2.3 MB, media pack 102 MB). |

@@ -93,6 +93,7 @@ function shen_fragment( $key, $lang, $head = false ) {
 	// Booking form: post to this site's own endpoint instead of an outside form service.
 	$html = str_replace( 'data-endpoint=""', 'data-endpoint="' . esc_url( rest_url( 'shen/v1/booking' ) ) . '"', $html );
 	$html = str_replace( array( '"/brand/', '(/brand/' ), array( '"' . SHEN_URL . 'assets/brand/', '(' . SHEN_URL . 'assets/brand/' ), $html );
+	$html = shen_apply_business( $html );
 	// WordPress in a subfolder: root-relative site links get the home path.
 	$home = untrailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) );
 	if ( '' !== $home ) {

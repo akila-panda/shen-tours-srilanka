@@ -19,6 +19,7 @@ define( 'SHEN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SHEN_URL', plugin_dir_url( __FILE__ ) );
 
 require_once SHEN_DIR . 'includes/core.php';
+require_once SHEN_DIR . 'includes/business.php';
 require_once SHEN_DIR . 'includes/render.php';
 require_once SHEN_DIR . 'includes/shortcodes.php';
 require_once SHEN_DIR . 'includes/admin.php';

@@ -29,9 +29,25 @@ function shen_admin_settings() {
 		update_option( 'shen_media_url', esc_url_raw( wp_unslash( $_POST['shen_media_url'] ?? '' ) ) );
 		update_option( 'shen_booking_email', sanitize_email( wp_unslash( $_POST['shen_booking_email'] ?? '' ) ) );
 		update_option( 'shen_confirm_email', empty( $_POST['shen_confirm_email'] ) ? '' : '1' );
+		$biz = array();
+		foreach ( shen_business_fields() as $k => $f ) {
+			$v = trim( (string) wp_unslash( $_POST['shen_biz'][ $k ] ?? '' ) );
+			if ( 'price' === $f['type'] ) {
+				$v = '' === $v ? '' : (string) absint( $v );
+			} elseif ( 'url' === $f['type'] ) {
+				$v = esc_url_raw( $v );
+			} else {
+				$v = sanitize_text_field( $v );
+			}
+			$biz[ $k ] = $v;
+		}
+		update_option( 'shen_business', $biz );
 		shen_rewrite_rules();
 		flush_rewrite_rules();
 		$notice = 'Saved.';
+		if ( isset( $_POST['shen_create_pages'] ) ) {
+			$notice = shen_create_pages();
+		}
 		if ( isset( $_POST['shen_check'] ) ) {
 			$notice = shen_check_media_pack();
 		}
@@ -61,11 +77,33 @@ function shen_admin_settings() {
 						<p><label><input type="checkbox" name="shen_confirm_email" value="1" <?php checked( $confirm ); ?> /> Send the visitor a copy of their request</label></p></td>
 				</tr>
 			</table>
+			<h2>Business details</h2>
+			<p>Shown across the site. Leave a field as it is to keep the built value.</p>
+			<table class="form-table" role="presentation">
+				<?php $biz = shen_business(); ?>
+				<?php foreach ( shen_business_fields() as $k => $f ) : ?>
+					<tr>
+						<th scope="row"><label for="shen_biz_<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $f['label'] ); ?></label></th>
+						<td>
+							<input type="<?php echo 'price' === $f['type'] ? 'number' : esc_attr( $f['type'] ); ?>" class="<?php echo 'price' === $f['type'] ? 'small-text' : 'regular-text'; ?>" id="shen_biz_<?php echo esc_attr( $k ); ?>" name="shen_biz[<?php echo esc_attr( $k ); ?>]" value="<?php echo esc_attr( $biz[ $k ] ); ?>" <?php echo 'price' === $f['type'] ? 'min="0" step="1"' : ''; ?> />
+							<?php if ( ! empty( $f['hint'] ) ) : ?><p class="description"><?php echo esc_html( $f['hint'] ); ?></p><?php endif; ?>
+						</td>
+					</tr>
+				<?php endforeach; ?>
+			</table>
 			<?php submit_button( 'Save' ); ?>
 		</form>
 
 		<h2>Pages</h2>
-		<p>Create each page with this slug, set the template to <strong>Elementor Canvas</strong>, and add one Shortcode widget. Polish pages go under a parent page with the slug <code>pl</code>.</p>
+		<p>Each page uses the <strong>Elementor Canvas</strong> template and one shortcode. <em>Create missing pages</em> makes every English page and its Polish copy under <code>/pl/</code>, and sets the homepage. Existing pages are left alone.</p>
+		<form method="post" style="margin:0 0 12px">
+			<?php wp_nonce_field( 'shen_settings', 'shen_settings_nonce' ); ?>
+			<input type="hidden" name="shen_media_url" value="<?php echo esc_attr( $media ); ?>" />
+			<input type="hidden" name="shen_booking_email" value="<?php echo esc_attr( $email ); ?>" />
+			<?php if ( $confirm ) : ?><input type="hidden" name="shen_confirm_email" value="1" /><?php endif; ?>
+			<?php foreach ( shen_business() as $k => $v ) : ?><input type="hidden" name="shen_biz[<?php echo esc_attr( $k ); ?>]" value="<?php echo esc_attr( $v ); ?>" /><?php endforeach; ?>
+			<button type="submit" name="shen_create_pages" value="1" class="button button-primary">Create missing pages</button>
+		</form>
 		<table class="widefat striped" style="max-width:820px">
 			<thead><tr><th>Shortcode</th><th>English page</th><th>Polish page</th></tr></thead>
 			<tbody>
@@ -88,6 +126,53 @@ function shen_admin_settings() {
 		</table>
 	</div>
 	<?php
+}
+
+/** Every page in English and Polish, on Canvas, with its shortcode; the English home becomes the front page. */
+function shen_create_pages() {
+	$made = 0;
+	$mk   = function ( $title, $slug, $tag, $parent = 0 ) use ( &$made ) {
+		$path = ( $parent ? get_post_field( 'post_name', $parent ) . '/' : '' ) . $slug;
+		$have = get_page_by_path( $path );
+		if ( $have ) {
+			return $have->ID;
+		}
+		$id = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => $title,
+				'post_name'    => $slug,
+				'post_content' => '[' . $tag . ']',
+				'post_parent'  => $parent,
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			update_post_meta( $id, '_wp_page_template', 'elementor_canvas' );
+			$made++;
+		}
+		return $id;
+	};
+	$home = $mk( 'Home', 'home', 'shen_home' );
+	$pl   = $mk( 'Polski', 'pl', 'shen_home' );
+	foreach ( shen_pages() as $tag => $p ) {
+		if ( in_array( $p['path'], array( 'home', '404' ), true ) ) {
+			continue;
+		}
+		$title = ucwords( str_replace( '-', ' ', $p['path'] ) );
+		$mk( $title, $p['path'], $tag );
+		$mk( $title, $p['path'], $tag, $pl );
+	}
+	if ( ! get_option( 'page_on_front' ) || 'page' !== get_option( 'show_on_front' ) ) {
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $home );
+	}
+	if ( ! get_option( 'permalink_structure' ) ) {
+		update_option( 'permalink_structure', '/%postname%/' );
+	}
+	shen_rewrite_rules();
+	flush_rewrite_rules();
+	return $made ? 'Created ' . $made . ' pages.' : 'All pages already exist.';
 }
 
 function shen_check_media_pack() {

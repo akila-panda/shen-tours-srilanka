@@ -66,6 +66,9 @@ const photosFile = join(plugin, 'data/photos.json');
 const photos = JSON.parse(readFileSync(photosFile, 'utf8')).map((p) => ({ ...p, pages: [...(usage[p.key] ?? [])].sort() })).filter((p) => p.pages.length);
 writeFileSync(photosFile, JSON.stringify(photos, null, 1));
 
+// Business facts as built, so the plugin can swap in what the Settings page changes.
+cpSync(join(root, 'src/data/business.json'), join(plugin, 'data/business.json'));
+
 // Media pack: frames and loops (photos go to the Media Library instead). One sample file for the Check button.
 writeFileSync(join(plugin, 'data/media-pack.json'), JSON.stringify({ sample: 'sig/d/0001.webp', folders: ['img', 'loops', 'sig', 'road', 'hills', 'og'] }));
 
