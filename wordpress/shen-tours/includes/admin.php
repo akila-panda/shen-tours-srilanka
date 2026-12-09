@@ -28,6 +28,7 @@ function shen_admin_settings() {
 	if ( isset( $_POST['shen_settings_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['shen_settings_nonce'] ) ), 'shen_settings' ) ) {
 		update_option( 'shen_media_url', esc_url_raw( wp_unslash( $_POST['shen_media_url'] ?? '' ) ) );
 		update_option( 'shen_booking_email', sanitize_email( wp_unslash( $_POST['shen_booking_email'] ?? '' ) ) );
+		update_option( 'shen_confirm_email', empty( $_POST['shen_confirm_email'] ) ? '' : '1' );
 		shen_rewrite_rules();
 		flush_rewrite_rules();
 		$notice = 'Saved.';
@@ -36,7 +37,8 @@ function shen_admin_settings() {
 		}
 	}
 	$media = (string) get_option( 'shen_media_url', '' );
-	$email = (string) get_option( 'shen_booking_email', '' );
+	$email   = (string) get_option( 'shen_booking_email', '' );
+	$confirm = (bool) get_option( 'shen_confirm_email', '1' );
 	?>
 	<div class="wrap">
 		<h1>Shen Tours</h1>
@@ -54,7 +56,9 @@ function shen_admin_settings() {
 				</tr>
 				<tr>
 					<th scope="row"><label for="shen_booking_email">Booking requests go to</label></th>
-					<td><input type="email" class="regular-text" id="shen_booking_email" name="shen_booking_email" value="<?php echo esc_attr( $email ); ?>" /></td>
+					<td><input type="email" class="regular-text" id="shen_booking_email" name="shen_booking_email" value="<?php echo esc_attr( $email ); ?>" />
+						<p class="description">Empty: the site admin email. Every request is also kept under Shen Tours › Booking requests.</p>
+						<p><label><input type="checkbox" name="shen_confirm_email" value="1" <?php checked( $confirm ); ?> /> Send the visitor a copy of their request</label></p></td>
 				</tr>
 			</table>
 			<?php submit_button( 'Save' ); ?>

@@ -71,5 +71,16 @@ function shen_booking_submit( WP_REST_Request $req ) {
 	if ( $id ) {
 		update_post_meta( $id, '_shen_mailed', $sent ? 'yes' : 'no' );
 	}
+
+	// A short copy for the visitor, in the language of the page they sent it from.
+	if ( get_option( 'shen_confirm_email', '1' ) ) {
+		$ref = (string) $req->get_header( 'referer' );
+		$pl  = false !== strpos( (string) wp_parse_url( $ref, PHP_URL_PATH ), '/pl/' );
+		$sub = $pl ? 'Otrzymaliśmy Twoją prośbę o rezerwację — Shen Tours' : 'We have your booking request — Shen Tours';
+		$top = $pl
+			? "Dziękujemy! Shen odpowie e-mailem lub na WhatsAppie z propozycją trasy i ceną. Na stronie nie pobieramy żadnych płatności.\n\nTwoja prośba:\n\n"
+			: "Thank you! Shen will reply by email or WhatsApp with a suggested route and price. No payment is taken on the website.\n\nYour request:\n\n";
+		wp_mail( $email, $sub, $top . $message, array( 'Reply-To: ' . $to ) );
+	}
 	return new WP_REST_Response( array( 'success' => true ), 200 );
 }

@@ -136,7 +136,7 @@ Result: `[shen_home]` matches the current homepage.
 
 - [ ] `[shen_book]` with prefill from `?tour`, `?places`, `?nights`, `?month`, `?date`, `?adults`, `?kids`
 - [x] REST endpoint: nonce, honeypot, rate limit, validation
-- [ ] Email to Shen (`wp_mail`, Reply-To = visitor) and a short confirmation email to the visitor
+- [x] Email to Shen (`wp_mail`, Reply-To = visitor) and a short confirmation email to the visitor (en/pl, can be turned off)
 - [x] "Booking request" post type in wp-admin (read-only list + detail)
 - [ ] Confirmation panel after sending
 - [ ] Plan my trip (planner) with passport prefill
@@ -168,7 +168,6 @@ Result: `[shen_home]` matches the current homepage.
 ## Open items
 
 - Test the whole plugin in WordPress: `wordpress/dev/blueprint.json` (Playground, needs Node 24).
-- Visitor confirmation email (Phase 4) not built: only Shen gets an email.
 
 - Hosting details (PHP version, upload limit, file manager or SFTP access) — needed for the media pack.
 - SEO plugin choice on the live site: Yoast or Rank Math.
@@ -178,6 +177,7 @@ Result: `[shen_home]` matches the current homepage.
 
 | Date | Phase | Change |
 |---|---|---|
+| 2026-12-09 | 4 | Visitor confirmation email (language from the sending page, switch in Settings). Elementor's Roboto fonts dropped on Shen pages. Sweep: 25 pages (en/pl, tours, destinations) and 129 files all 200. |
 | 2026-12-09 | test | Playground (Elementor + Hello Elementor): homepage, tour page, `/pl/book/` prefill, booking endpoint (200), 404 for unknown slugs, Images page all work. Fixed relative brand/media paths, dropped Hello Elementor and block styles on Shen pages (they beat our layered CSS), grouped images by most prominent page, 404 title. |
 | 2026-12-09 | 4, 6 | Booking REST endpoint (`/wp-json/shen/v1/booking`: honeypot, 5 per 10 min per IP, `wp_mail` with Reply-To, saved as Booking request). SEO head from build-time meta (title, description, robots, canonical, hreflang, OG, JSON-LD; Yoast / Rank Math filters). `/shen-sitemap.xml`. Share images moved to the media pack (plugin zip 2.3 MB, media pack 102 MB). |
 | 2026-12-08 | 1 | Plugin built: prepared pages (74), Images page (48 photos), Settings, routing, assets. `wordpress/build/shen-tours.zip` (2.3 MB) and `shen-media.zip` (92 MB). Untested in WordPress. |

@@ -128,6 +128,11 @@ function shen_head() {
 	echo '<style>.shen-page .elementor-widget-shortcode .elementor-widget-container,.shen-page .e-con,.shen-page .elementor-section .elementor-container{padding:0!important;max-width:none!important;gap:0!important}.shen-page .elementor-shortcode{display:contents}</style>' . "\n";
 }
 
+// Elementor's default Roboto fonts are unused on Shen pages.
+add_filter( 'elementor/frontend/print_google_fonts', function ( $print ) {
+	return shen_is_page() ? false : $print;
+} );
+
 add_filter( 'body_class', function ( $classes ) {
 	if ( shen_is_page() ) {
 		$classes[] = 'shen-page';
