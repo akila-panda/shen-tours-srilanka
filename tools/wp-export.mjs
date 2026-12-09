@@ -38,6 +38,15 @@ for (const file of walk(src).filter((f) => f.endsWith('.html'))) {
   mkdirSync(dirname(dest), { recursive: true });
   writeFileSync(dest, body.trim());
   writeFileSync(dest.replace(/\.html$/, '.head.html'), inline);
+  // SEO: title, description, robots, share image and JSON-LD for the plugin's <head> output.
+  const attr = (re) => head.match(re)?.[1]?.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'") ?? '';
+  writeFileSync(dest.replace(/\.html$/, '.meta.json'), JSON.stringify({
+    title: attr(/<title>([^<]*)<\/title>/),
+    description: attr(/<meta name="description" content="([^"]*)"/),
+    noindex: /<meta name="robots" content="noindex/.test(head),
+    og: attr(/<meta property="og:image" content="([^"]*)"/).replace(/^https?:\/\/[^/]+/, '').replace(/^(\.\.?\/)+/, '/'),
+    ld: [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]),
+  }));
   if (lang === 'en') for (const m of body.matchAll(/\/__shen\/photo\/([A-Za-z0-9]+)/g)) (usage[m[1]] ??= new Set()).add(key);
   pages++;
 }
@@ -58,11 +67,12 @@ const photos = JSON.parse(readFileSync(photosFile, 'utf8')).map((p) => ({ ...p, 
 writeFileSync(photosFile, JSON.stringify(photos, null, 1));
 
 // Media pack: frames and loops (photos go to the Media Library instead). One sample file for the Check button.
-writeFileSync(join(plugin, 'data/media-pack.json'), JSON.stringify({ sample: 'sig/d/0001.webp', folders: ['img', 'loops', 'sig', 'road', 'hills'] }));
+writeFileSync(join(plugin, 'data/media-pack.json'), JSON.stringify({ sample: 'sig/d/0001.webp', folders: ['img', 'loops', 'sig', 'road', 'hills', 'og'] }));
 
 const v = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version;
 execSync(`cd "${join(root, 'wordpress')}" && rm -f build/shen-tours.zip && zip -qr build/shen-tours.zip shen-tours -x '*.DS_Store'`);
 if (!existsSync(join(out, 'shen-media.zip'))) {
   execSync(`cd "${join(root, 'public/media')}" && zip -qr "${join(out, 'shen-media.zip')}" img loops sig road hills -x '*.DS_Store'`);
+  execSync(`cd "${join(root, 'public')}" && zip -qr "${join(out, 'shen-media.zip')}" og -x '*.DS_Store'`);
 }
 console.log(`wp: ${pages} pages, ${photos.length} photos, version ${v}`);

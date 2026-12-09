@@ -22,6 +22,8 @@ require_once SHEN_DIR . 'includes/core.php';
 require_once SHEN_DIR . 'includes/render.php';
 require_once SHEN_DIR . 'includes/shortcodes.php';
 require_once SHEN_DIR . 'includes/admin.php';
+require_once SHEN_DIR . 'includes/booking.php';
+require_once SHEN_DIR . 'includes/seo.php';
 
 register_activation_hook( SHEN_FILE, 'shen_activate' );
 register_deactivation_hook( SHEN_FILE, 'flush_rewrite_rules' );

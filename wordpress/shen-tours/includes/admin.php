@@ -49,7 +49,7 @@ function shen_admin_settings() {
 					<td>
 						<input type="url" class="regular-text code" id="shen_media_url" name="shen_media_url" value="<?php echo esc_attr( $media ); ?>" placeholder="<?php echo esc_attr( content_url( 'uploads/shen-media' ) ); ?>" />
 						<button type="submit" name="shen_check" value="1" class="button">Save and check</button>
-						<p class="description">Unzip <code>shen-media.zip</code> into <code>wp-content/uploads/shen-media/</code> (folders img, loops, sig, road, hills). Leave empty to use that folder.</p>
+						<p class="description">Unzip <code>shen-media.zip</code> into <code>wp-content/uploads/shen-media/</code> (folders img, loops, sig, road, hills, og). Leave empty to use that folder.</p>
 					</td>
 				</tr>
 				<tr>

@@ -1,6 +1,6 @@
 # 14 — WordPress plugin: roadmap and checklist
 
-Status: **Phase 1 built, not yet tested in WordPress** (2026-12-08).
+Status: **Phases 1–6 built in code, not yet tested in WordPress** (2026-12-09). All 74 pages (en + pl) ship as prepared pages, so phases 2, 3 and 5 need checking, not building.
 
 The site moves to WordPress as one custom plugin, **Shen Tours**, with a shortcode per page. It
 follows the structure of the eligible-vehicles plugin (GarageApex): one main file, one file per
@@ -135,9 +135,9 @@ Result: `[shen_home]` matches the current homepage.
 ## Phase 4 — Booking flow
 
 - [ ] `[shen_book]` with prefill from `?tour`, `?places`, `?nights`, `?month`, `?date`, `?adults`, `?kids`
-- [ ] REST endpoint: nonce, honeypot, rate limit, validation
+- [x] REST endpoint: nonce, honeypot, rate limit, validation
 - [ ] Email to Shen (`wp_mail`, Reply-To = visitor) and a short confirmation email to the visitor
-- [ ] "Booking request" post type in wp-admin (read-only list + detail)
+- [x] "Booking request" post type in wp-admin (read-only list + detail)
 - [ ] Confirmation panel after sending
 - [ ] Plan my trip (planner) with passport prefill
 - [ ] Airport transfers page
@@ -153,11 +153,11 @@ Result: `[shen_home]` matches the current homepage.
 
 ## Phase 6 — SEO, Polish and launch
 
-- [ ] Titles, descriptions, canonical, robots via Yoast / Rank Math filters, with a fallback when neither is active
-- [ ] hreflang pairs EN ⇄ PL
-- [ ] JSON-LD (TravelAgency, Product/Trip, BreadcrumbList, FAQPage, ItemList)
-- [ ] Sitemap (own route + Rank Math hook)
-- [ ] Share images (Open Graph) per page
+- [x] Titles, descriptions, canonical, robots via Yoast / Rank Math filters, with a fallback when neither is active
+- [x] hreflang pairs EN ⇄ PL
+- [x] JSON-LD (TravelAgency, Product/Trip, BreadcrumbList, FAQPage, ItemList)
+- [x] Sitemap (own route + Rank Math hook)
+- [x] Share images (Open Graph) per page
 - [ ] Polish pages created and checked; native proofread of `pl.json`
 - [ ] Performance pass (Lighthouse on a real connection), accessibility pass
 - [ ] Owner data from `13-demo-data-to-confirm.md` filled in
@@ -167,6 +167,9 @@ Result: `[shen_home]` matches the current homepage.
 
 ## Open items
 
+- Test the whole plugin in WordPress: `wordpress/dev/blueprint.json` (Playground, needs Node 24).
+- Visitor confirmation email (Phase 4) not built: only Shen gets an email.
+
 - Hosting details (PHP version, upload limit, file manager or SFTP access) — needed for the media pack.
 - SEO plugin choice on the live site: Yoast or Rank Math.
 - Booking email address and whether the visitor gets a confirmation email.
@@ -175,5 +178,6 @@ Result: `[shen_home]` matches the current homepage.
 
 | Date | Phase | Change |
 |---|---|---|
+| 2026-12-09 | 4, 6 | Booking REST endpoint (`/wp-json/shen/v1/booking`: honeypot, 5 per 10 min per IP, `wp_mail` with Reply-To, saved as Booking request). SEO head from build-time meta (title, description, robots, canonical, hreflang, OG, JSON-LD; Yoast / Rank Math filters). `/shen-sitemap.xml`. Share images moved to the media pack (plugin zip 2.3 MB, media pack 102 MB). |
 | 2026-12-08 | 1 | Plugin built: prepared pages (74), Images page (48 photos), Settings, routing, assets. `wordpress/build/shen-tours.zip` (2.3 MB) and `shen-media.zip` (92 MB). Untested in WordPress. |
 | 2026-12-08 | — | Plan agreed: Elementor + Hello Elementor, Canvas pages, page shortcodes, Images page, media pack, `/pl/` pages without a translation plugin. |
